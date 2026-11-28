@@ -1,0 +1,59 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إزاي تعرف حالة الهارد من ويندوز بدون برامج | موسوعة المعرفة</title>
+<meta name="description" content="أوامر ويندوز الأصلية لفحص صحة الهارد والملفات، وإيه علامات التلف، وإيه حدود الفحص ده، من صفحات مايكروسوفت.">
+<link rel="canonical" href="https://maarifa.rweb.site/t/check-hard-drive-health-windows/">
+<link rel="icon" href="../../assets/1-appicon192.png">
+<meta property="og:type" content="article"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="موسوعة المعرفة">
+<meta property="og:title" content="إزاي تعرف حالة الهارد من ويندوز بدون برامج"><meta property="og:description" content="أوامر ويندوز الأصلية لفحص صحة الهارد والملفات، وإيه علامات التلف، وإيه حدود الفحص ده، من صفحات مايكروسوفت."><meta property="og:url" content="https://maarifa.rweb.site/t/check-hard-drive-health-windows/"><meta property="og:image" content="https://maarifa.rweb.site/assets/2-appicon512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1230">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "إزاي تعرف حالة الهارد من ويندوز بدون برامج", "description": "أوامر ويندوز الأصلية لفحص صحة الهارد والملفات، وإيه علامات التلف، وإيه حدود الفحص ده، من صفحات مايكروسوفت.", "image": ["https://maarifa.rweb.site/assets/2-appicon512.png"], "inLanguage": "ar", "mainEntityOfPage": "https://maarifa.rweb.site/t/check-hard-drive-health-windows/"}</script>
+<style>body{margin:0;background:#050a18;color:#e8eefc;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9}main{max-width:760px;margin:0 auto;padding:20px 16px 40px}a{color:#60a5fa}h1{font-size:26px;line-height:1.5}h2{font-size:20px;border-right:4px solid #3b82f6;padding-right:10px;margin-top:28px}img.hero{max-width:100%;border-radius:12px;background:#fff}.open{display:inline-block;margin:14px 0;padding:10px 18px;border-radius:12px;background:#3b82f6;color:#fff;text-decoration:none}footer{margin-top:30px;color:#8b9bc4;font-size:13px}</style></head><body><main>
+<p><a href="../../">موسوعة المعرفة</a> › الكمبيوتر 💻</p>
+<h1>إزاي تعرف حالة الهارد من ويندوز بدون برامج</h1>
+
+<p><a class="open" href="../../#/t/check-hard-drive-health-windows">افتح الموضوع في الموسوعة</a></p>
+<p>ويندوز فيه أدوات جاهزة تدّيك فكرة عن حالة الهارد من غير ما تنزّل أي برنامج. الشرح ده من صفحات Microsoft الرسمية. وفي الآخر هقولك إيه اللي الأدوات دي مش بتقدر تقوله.</p>
+<p>قبل أي فحص فيه إصلاح: انسخ ملفاتك المهمة على جهاز أو هارد تاني. Microsoft بتقول لازم تاخد نسخة احتياطية قبل أي إصلاح أو تعديل على الأقراص.</p>
+<h2>1) حالة الهارد من PowerShell 🩺</h2>
+<p>1. اضغط كليك يمين على زرار Start واختار «Terminal (Admin)» أو افتح PowerShell بصلاحية Administrator.</p>
+<p>2. اكتب «Get-PhysicalDisk» واضغط Enter.</p>
+<p>3. بص على عمود «HealthStatus». Microsoft بتقول إن القيم الممكنة هي Healthy وWarning وUnhealthy وUnknown.</p>
+<p>4. لو عايز تفاصيل أكتر: «Get-PhysicalDisk | Get-StorageReliabilityCounter | Format-List». Microsoft بتوصف الأمر ده إنه بيجيب عدّادات زي الحرارة والأخطاء والتآكل ومدة التشغيل.</p>
+<p>Microsoft بتقول إن «Get-PhysicalDisk» محتاج storage management provider. يعني لو الهارد ما ظهرش أو ظهر Unknown، ده معناه إن ويندوز ما قدرش يقرا حالته، مش إنه سليم.</p>
+<p>الأمر القديم «wmic diskdrive get status» اللي بيتقال عنه في مواضيع كتير اتشال من ويندوز 11 حسب Microsoft، فمتعتمدش عليه.</p>
+<h2>2) فحص ملفات الهارد بـ chkdsk 🔍</h2>
+<p>1. افتح Command Prompt بصلاحية Administrator.</p>
+<p>2. ابدأ بالفحص بس من غير تعديل: «chkdsk /scan». Microsoft بتوصي بالبداية بوضع الفحص ده عشان تشوف المشاكل من غير ما يغيّر حاجة. وهو بيشتغل على أقراص NTFS بس.</p>
+<p>3. لو الهارد FAT32 أو exFAT، اكتب «chkdsk D:» (غيّر الحرف) من غير أي إضافة، وهيعرض الحالة من غير ما يصلّح.</p>
+<p>4. بعد ما تخلّص، شوف الكود اللي رجع (exit code). معانيه حسب Microsoft في النقط اللي تحت.</p>
+<ul>
+<li>🔹 الكود 0: ملقاش أخطاء.</li>
+<li>🔹 الكود 1: لقى أخطاء وصلّحها.</li>
+<li>🔹 الكود 2: عمل تنظيف، أو ما عملهوش لأنك ما كتبتش «/f».</li>
+<li>🔹 الكود 3: ما قدرش يفحص الدرايف، أو الأخطاء ما اتصلحتش.</li>
+<li>🔹 الخيار «/f» بيصلّح الأخطاء، ومحتاج يقفل الدرايف. لو مقدرش، بيسألك تفحص عند الريستارت.</li>
+<li>🔹 الخيار «/r» بيدوّر على bad sectors ويحاول يسترجع المقروء، وبيشمل «/f». على هارد كبير ممكن ياخد ساعات كتير حسب Microsoft.</li>
+<li>🔹 Microsoft مش بتنصح بإيقاف chkdsk في النص، لكنها بتقول إن إيقافه مش المفروض يخلّي الدرايف أسوأ، وتشغيله تاني يكمل الإصلاح.</li>
+<li>🔹 لو شغّلته من غير «/f» على درايف شغّال، ممكن يظهر أخطاء مش حقيقية لأنه ما يقدرش يقفله (Microsoft).</li>
+</ul>
+<p>على FAT، الإصلاح ممكن يسأل: «Convert lost chains to files?». لو وافقت، ويندوز بيحفظ الأجزاء الضايعة كملفات باسم File.chk في الدرايف عشان تشوفها. ولو رفضت، بيصلّح من غير ما يحفظ محتواها (Microsoft).</p>
+<h2>3) علامات إن الهارد أو الملفات فيها مشكلة ⚠️</h2>
+<ul>
+<li>🔹 Microsoft بتذكر من أعراض مشاكل الأقراص والملفات: درايف مش بيفتح، وملف أو فولدر تالف، وتغيّر مفاجئ في حالة الدرايف، وتطبيقات أو نسخ احتياطي بيفشل.</li>
+<li>🔹 افتح Event Viewer (اكتب eventvwr.msc في Run) وفلتر بالأرقام دي. حسب Microsoft: 55 يعني هيكل الملفات تالف وتشغّل chkdsk، و98 يعني محتاج Full Chkdsk، و157 يعني الهارد اتشال فجأة.</li>
+<li>🔹 الرقمين 129 و153 معناهم إن طلب للهارد اتأخر أو اتعاد. Microsoft بتقول إن 153 ممكن يكون سببه ضغط على نظام التخزين، يعني مش دايمًا معناه إن الهارد بايظ.</li>
+<li>🔹 نتيجة chkdsk نفسها بتتسجل: Event Viewer ثم «Windows Logs» ثم «Application» ثم «Filter Current Log» واختار المصدرين «Chkdsk» و«Wininit».</li>
+<li>🔹 في ويندوز 11 فيه صفحة «Disks &amp; volumes» في الإعدادات بتعرض تحذيرات صحة الدرايف. لكن Microsoft بتقول إن ويندوز بيراقب NVMe SSD بس، مش SATA SSD ولا الهارد العادي (HDD).</li>
+</ul>
+<h2>الحدود الحقيقية 🧱</h2>
+<p>الأدوات دي بتعرض اللي ويندوز يقدر يقراه من الجهاز، ومش بتضمن إن الهارد سليم 100% ولا بتتوقع إمتى هيبوظ. Microsoft نفسها بتقول إنه لو chkdsk ما صلّحش المشكلة، لازم ترجع للنسخة الاحتياطية. فالنسخة الاحتياطية هي الحماية الحقيقية.</p>
+<h2>المصادر 📚</h2>
+<p><a href="https://learn.microsoft.com/en-us/powershell/module/storage/get-physicaldisk?view=windowsserver2025-ps" rel="noopener">Microsoft: Get-PhysicalDisk</a></p>
+<p><a href="https://learn.microsoft.com/en-us/powershell/module/storage/get-storagereliabilitycounter?view=windowsserver2025-ps" rel="noopener">Microsoft: Get-StorageReliabilityCounter</a></p>
+<p><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk" rel="noopener">Microsoft: أمر chkdsk</a></p>
+<p><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/backup-and-storage/troubleshoot-data-corruption-and-disk-errors" rel="noopener">Microsoft: إرشادات مشاكل تلف البيانات وأخطاء الأقراص</a></p>
+<p><a href="https://support.microsoft.com/en-us/servicing/os/windows/docs/2025/09/windows-management-instrumentation-command-line-wmic-removal-from-windows" rel="noopener">Microsoft: إزالة WMIC من ويندوز</a></p>
+<p><a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/what-to-do-about-a-critical-warning-for-a-storage-device" rel="noopener">Microsoft: تحذير حرج لجهاز تخزين</a></p>
+<footer><a href="../../">كل المواضيع</a></footer>
+</main></body></html>
