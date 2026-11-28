@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maarifa.rweb.site/sitemap.xml
