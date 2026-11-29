@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="نافذة Format في ويندوز مع تحذير مسح البيانات">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b4d"/><stop offset="1" stop-color="#1b2a6b"/></linearGradient><style>.p{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.55}}@media (prefers-reduced-motion:reduce){.p{animation:none}}text{font-family:Arial,sans-serif;font-weight:700;fill:#f0f9ff}</style></defs><rect width="800" height="400" rx="24" fill="url(#bg)"/><g stroke="#60a5fa" stroke-opacity=".12" stroke-width="2"><path d="M40 90H760M40 210H760M40 330H760M160 20V380M400 20V380M640 20V380"/></g>
+<rect x="230" y="30" width="340" height="340" rx="18" fill="#0b1230" stroke="#7dd3fc" stroke-width="5"/><rect x="230" y="30" width="340" height="52" rx="18" fill="#1e3a8a"/><text x="256" y="66" font-size="22">Format USB Drive</text>
+<text x="256" y="120" font-size="18" style="fill:#bae6fd">File system</text><rect x="256" y="132" width="288" height="42" rx="8" fill="#16225c" stroke="#fde68a" stroke-width="5"/><text x="274" y="160" font-size="20">exFAT</text>
+<text x="256" y="206" font-size="18" style="fill:#bae6fd">Volume label</text><rect x="256" y="218" width="288" height="36" rx="8" fill="#16225c" stroke="#7dd3fc" stroke-width="3"/>
+<rect x="256" y="274" width="130" height="44" rx="10" fill="#1d4ed8"/><text x="321" y="303" font-size="20" text-anchor="middle">Start</text>
+<g class="p"><rect x="256" y="328" width="288" height="30" rx="8" fill="#7f1d1d" stroke="#fca5a5" stroke-width="3"/></g><text x="400" y="349" font-size="15" text-anchor="middle">Erases ALL data on the drive</text>
+</svg>
