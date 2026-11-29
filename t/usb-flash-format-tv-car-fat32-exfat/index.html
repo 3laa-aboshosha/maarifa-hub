@@ -1,0 +1,53 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فلاشة للتلفزيون أو العربية: FAT32 ولا exFAT ولا NTFS؟ | موسوعة المعرفة</title>
+<meta name="description" content="إزاي تختار نظام ملفات الفلاشة للتلفزيون والسيارة وأجهزة الصوت، ليه الأفلام الكبيرة بتفشل على FAT32، مقارنة بين FAT32 وexFAT وNTFS، وخطوات الفورمات في ويندوز.">
+<link rel="canonical" href="https://maarifa.rweb.site/t/usb-flash-format-tv-car-fat32-exfat/">
+<link rel="icon" href="../../assets/1-appicon192.png">
+<meta property="og:type" content="article"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="موسوعة المعرفة">
+<meta property="og:title" content="فلاشة للتلفزيون أو العربية: FAT32 ولا exFAT ولا NTFS؟"><meta property="og:description" content="إزاي تختار نظام ملفات الفلاشة للتلفزيون والسيارة وأجهزة الصوت، ليه الأفلام الكبيرة بتفشل على FAT32، مقارنة بين FAT32 وexFAT وNTFS، وخطوات الفورمات في ويندوز."><meta property="og:url" content="https://maarifa.rweb.site/t/usb-flash-format-tv-car-fat32-exfat/"><meta property="og:image" content="https://maarifa.rweb.site/assets/2-appicon512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1230">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "فلاشة للتلفزيون أو العربية: FAT32 ولا exFAT ولا NTFS؟", "description": "إزاي تختار نظام ملفات الفلاشة للتلفزيون والسيارة وأجهزة الصوت، ليه الأفلام الكبيرة بتفشل على FAT32، مقارنة بين FAT32 وexFAT وNTFS، وخطوات الفورمات في ويندوز.", "image": ["https://maarifa.rweb.site/assets/2-appicon512.png"], "inLanguage": "ar", "mainEntityOfPage": "https://maarifa.rweb.site/t/usb-flash-format-tv-car-fat32-exfat/"}</script>
+<style>body{margin:0;background:#050a18;color:#e8eefc;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9}main{max-width:760px;margin:0 auto;padding:20px 16px 40px}a{color:#60a5fa}h1{font-size:26px;line-height:1.5}h2{font-size:20px;border-right:4px solid #3b82f6;padding-right:10px;margin-top:28px}img.hero{max-width:100%;border-radius:12px;background:#fff}.open{display:inline-block;margin:14px 0;padding:10px 18px;border-radius:12px;background:#3b82f6;color:#fff;text-decoration:none}footer{margin-top:30px;color:#8b9bc4;font-size:13px}</style></head><body><main>
+<p><a href="../../">موسوعة المعرفة</a> › الكمبيوتر 💻</p>
+<h1>فلاشة للتلفزيون أو العربية: FAT32 ولا exFAT ولا NTFS؟</h1>
+
+<p><a class="open" href="../../#/t/usb-flash-format-tv-car-fat32-exfat">افتح الموضوع في الموسوعة</a></p>
+<p>الفلاشة اللي بتشتغل على كمبيوترك ممكن متشتغلش على التلفزيون أو في العربية. السبب غالبًا نظام الملفات (الفورمات) اللي عليها. مفيش قاعدة ثابتة لكل الأجهزة، لأن الدعم بيختلف حسب الشركة والموديل.</p>
+<h2>مفيش قاعدة واحدة لكل الأجهزة 🎯</h2>
+<ul>
+<li>🔹 ⁦LG⁩ بتقول في صفحتها الأمريكية إن الفلاشة تتفورمت ⁦FAT32⁩ أو ⁦NTFS⁩. وفي صفحة تانية لـLG سنغافورة (قديمة، 2016) إن ⁦exFAT⁩ مش مدعوم.</li>
+<li>🔹 ⁦Samsung⁩ بتقول في صفحة هونج كونج إن تلفزيونات ⁦Full HD⁩ بتدعم ⁦NTFS⁩ للقراءة بس، و⁦FAT16⁩ و⁦FAT32⁩.</li>
+<li>🔹 ⁦Ford⁩ بتقول إن نظام ⁦SYNC 3⁩ محتاج ⁦exFAT⁩، والإصدارات الأقدم محتاجة ⁦FAT32⁩.</li>
+</ul>
+<p>يعني بالنسبة للتلفزيونات والسيارات الحديثة، ممكن تلاقي دعم لـexFAT، وبعض التلفزيونات بتقرا NTFS قراءة بس. الأضمن إنك تفتح كتيب الجهاز أو صفحة الدعم بتاعته وتشوف النظام المدعوم.</p>
+<h2>أهم مشكلة: حد الـ4 جيجا في FAT32 ⚠️</h2>
+<p>نظام ⁦FAT32⁩ مش بيقبل ملف واحد أكبر من 4 جيجا (حسب Microsoft الحد هو 4 GiB). فلو فيلمك أكبر من كده، النقل هيفشل حتى لو الفلاشة فاضية. ده سبب شائع لمشكلة «الفيلم الكبير مش بيتنقل». الحل: فورمات الفلاشة بـ⁦exFAT⁩ لو جهازك بيقرأه، أو قسّم الفيلم أو اختار نسخة أصغر.</p>
+<h2>مقارنة بسيطة بين الأنظمة التلاتة 📊</h2>
+<ul>
+<li>🔹 ⁦FAT32⁩: أقدم نظام وأوسع دعم بين الأجهزة القديمة. حد الملف الواحد 4 جيجا.</li>
+<li>🔹 ⁦exFAT⁩: بديل شائع. مفيهوش حد الـ4 جيجا عمليًا (حد الملف 2^64 ناقص 1 بايت حسب Microsoft). بيشتغل على ويندوز وماك، ومدعوم في كتير من التلفزيونات والسيارات الحديثة، بس مش كلها.</li>
+<li>🔹 ⁦NTFS⁩: نظام ويندوز. حد الملف كبير جدًا وفيه ميزات أمان. بس كتير من التلفزيونات بتقراه قراءة بس، وأغلب أجهزة الصوت والسيارات مش بتدعمه.</li>
+</ul>
+<p>الجدول ده من صفحة المقارنة الرسمية لـMicrosoft بالنسبة للحدود. أما دعم التلفزيون والسيارة فبيختلف من موديل لموديل زي ما فوق.</p>
+<h2>إزاي تفورمت الفلاشة على ويندوز 🪟</h2>
+<p>تحذير: الفورمات بيمسح كل حاجة على الفلاشة ومبيرجعش. انسخ ملفاتك في مكان تاني الأول.</p>
+<p>1. افتح ⁦File Explorer⁩ واختار الفلاشة من ⁦This PC⁩.</p>
+<p>2. اضغط كليك يمين على الفلاشة واختار ⁦Format⁩.</p>
+<p>3. من ⁦File system⁩ اختار النظام اللي جهازك بيدعمه (⁦FAT32⁩ أو ⁦exFAT⁩ أو ⁦NTFS⁩).</p>
+<p>4. اضغط ⁦Start⁩ ثم ⁦OK⁩ وانتظر لحد ما يخلص.</p>
+<p>ملحوظة: ممكن متلاقيش خيار ⁦FAT32⁩ في القايمة لو الفلاشة كبيرة. Microsoft كانت بتحدد FAT32 بـ32 جيجا في نافذة الفورمات، وتقارير صحفية ذكرت إن ده بيتغير في إصدارات حديثة من ويندوز 11. فلو مظهرش الخيار، جرّب exFAT لو جهازك بيقراه.</p>
+<h2>الكروت والفلاشات الغير أصلية 🚫</h2>
+<p>الكروت والفلاشات الغير أصلية بتكون غالبًا بطيئة، أو سعتها مزيفة (مكتوب عليها سعة أكبر من الحقيقية). وده ممكن يخلي الملفات تتبوظ أو متتشغلش كويس على التلفزيون والسيارة. اشتري من مكان موثوق، وشوف إرشادات الشركة المصنّعة للتأكد من الأصلي (زي دليل SanDisk للشراء الآمن)، وجرّب سعتها الحقيقية بأداة اختبار قبل ما تخزّن عليها حاجة مهمة.</p>
+<p>لو عايز تفهم هارد USB على الموبايل أو حماية NTFS، شوف <a href="../../#/t/usb-hard-drive-android-ntfs" rel="noopener">إزاي تشغّل هارد USB على موبايل أندرويد</a>.</p>
+<h2>المصادر 📚</h2>
+<p><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison" rel="noopener">Microsoft: مقارنة أنظمة الملفات (حد حجم الملف)</a></p>
+<p><a href="https://www.lg.com/us/support/help-library/lg-tv-viewing-content-on-a-usb-device--20153192465296" rel="noopener">LG: عرض محتوى فلاشة على التلفزيون</a></p>
+<p><a href="https://www.lg.com/sg/support/product-support/troubleshoot/help-library/cs-CT52001362-20150161626681/" rel="noopener">LG سنغافورة: التلفزيون مش بيتعرف على الفلاشة</a></p>
+<p><a href="https://www.samsung.com/hk_en/support/tv-audio-video/samsung-tv-how-do-i-play-media-files-in-usb-devices/" rel="noopener">Samsung: تشغيل الملفات من USB على التلفزيون</a></p>
+<p><a href="https://www.ford.co.uk/support/how-tos/sync/sync-updates/sync-usb-specifications" rel="noopener">Ford: مواصفات فلاشة SYNC</a></p>
+<p><a href="https://support-en.sandisk.com/app/answers/detailweb/a_id/51125/~/quick-steps-to-format-an-external%252C-usb-flash-drive%252C-and-memory-card-on-windows" rel="noopener">SanDisk: خطوات الفورمات على ويندوز</a></p>
+<p><a href="https://support-eu.sandisk.com/app/answers/detailweb/a_id/50760/~/sandisk-safe-buying-guide" rel="noopener">SanDisk: دليل الشراء الآمن</a></p>
+<p><a href="https://www.theverge.com/2024/8/16/24221635/microsoft-fat32-partition-size-limit-windows-11" rel="noopener">The Verge: حد FAT32 في ويندوز 11</a></p>
+<footer><a href="../../">كل المواضيع</a></footer>
+</main></body></html>
