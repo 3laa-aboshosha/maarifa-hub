@@ -538,7 +538,7 @@ window.addEventListener("hashchange",show);show();
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;pwaBtn.classList.add("on")});
 pwaBtn.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;pwaBtn.classList.remove("on")};
-addEventListener("appinstalled",()=>pwaBtn.classList.remove("on"));
+addEventListener("appinstalled",()=>pwaBtn.classList.remove("on"));setInterval(()=>{const c=document.querySelector("[data-cp]");let h=false;if(c&&pwaBtn.classList.contains("on")){const r=c.getBoundingClientRect(),t=pwaBtn.getBoundingClientRect();h=r.bottom>innerHeight-76&&r.top<innerHeight&&r.right>t.left-8&&r.left<t.right+8}pwaBtn.style.visibility=h?"hidden":""},250);
 </script><script>(function(){
 const Q=[
 {q:"أي كلمة سر من دول هي الأقوى؟",o:["Ahmed1991","جملة طويلة من 4 كلمات عشوائية أو أكتر، زي: قهوة-جبل-قمر-سلم","12345678","اسم ابنك + رقم تليفونك"],a:1,e:"الطول هو العامل الأهم. جملة من كلمات عشوائية صعب تتخمن وسهل تحفظها، أما الأسماء والتواريخ والأرقام المتسلسلة بتتخمن بسرعة."},
