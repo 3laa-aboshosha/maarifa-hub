@@ -159,6 +159,14 @@ footer a:hover{color:#9cc6ff}
 .btn-web:active{transform:translateY(5px);box-shadow:0 1px 0 #0b7a5f,0 3px 0 -1px rgba(0,0,0,.4),0 8px 16px -12px rgba(52,211,153,.8),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(8,80,62,.3)}
 .btn-web small{font-weight:700;opacity:.72;font-size:12.5px;letter-spacing:.2px;white-space:nowrap}
 @media(max-width:720px){.webopt{padding:17px 16px 16px}.webopt b{font-size:16px}.btn-web{font-size:15.5px;gap:9px}}
+</style><style>
+.phones{height:calc(var(--ch) + 46px)}
+.phones::after{top:calc(var(--ch) - 14px);bottom:auto}
+.phones .cap{top:calc(var(--ch) + 16px);bottom:auto;font-size:12px;letter-spacing:.2px;white-space:nowrap}
+.phones .cap.c1{left:calc(50% - var(--off))}
+.phones .cap.c2{left:50%}
+.phones .cap.c3{left:calc(50% + var(--off))}
+@media(max-width:720px){.phones{height:calc(var(--ch) + 44px)}.phones .cap{font-size:11px}}
 </style></head><body>
 <header class="top"><div class="topin">
   <img src="2-wirdi-icon.png" alt="أيقونة تطبيق وِردي">
@@ -184,6 +192,16 @@ footer a:hover{color:#9cc6ff}
     </div>
     <p class="under">الإصدار <b>١.٠.٠</b> · التحميل من الموقع مباشرة، من غير جوجل بلاي.</p>
   </section>
+
+  <div class="phones">
+    <div class="phone pl"><div class="scr"><img src="2-shot-adhkar.jpg" alt="شاشة الأذكار في تطبيق وِردي"></div></div>
+    <div class="phone pr"><div class="scr"><img src="3-shot-times.jpg" alt="شاشة مواقيت الصلاة في تطبيق وِردي"></div></div>
+    <div class="phone pc"><div class="scr"><img src="1-shot-tasbeeh.jpg" alt="شاشة المسبحة والعداد في تطبيق وِردي"></div></div>
+    <div class="cap c1">الأذكار</div>
+    <div class="cap c2">المسبحة</div>
+    <div class="cap c3">المواقيت</div>
+  </div>
+  <p class="shots-cap">شاشات من التطبيق نفسه</p>
 
   <div class="stats">
     <div class="stat"><b class="w">بدون</b><span>حساب</span></div>
