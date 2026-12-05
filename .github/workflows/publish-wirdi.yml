@@ -1,0 +1,65 @@
+name: publish-wirdi
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-wirdi
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *wirdi-publish*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 4745d82a488f8196a1205997e15b04ba35397ad350109d4a5ea8009ea8d7189f
+          mkdir -p "$RUNNER_TEMP/w"
+          unzip -q "$zip" -d "$RUNNER_TEMP/w"
+          cd "$RUNNER_TEMP/w"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; echo "got  $got"; echo "want $2"; exit 1; }; }
+          check get/wirdi/index.html 7b0e9cd03d7243bc5ed45fb03f5a71fdf7fe7e519b6cf520ff299d1717f82466
+          check get/wirdi/wirdi-icon.png 108e8eae76c2d049e473c30af1dc80ae43496477bbf1288eff12efb6e3bc5b58
+          check get/wirdi/shot-tasbeeh.jpg 4232f63b79982d9b824262e205bf39452197b238e4c841785e9ce896f0725443
+          check get/wirdi/shot-adhkar.jpg 079585e0cc5d434532f4a5cd7cef139500013690184c588c183a555e75ea1ba3
+          check get/wirdi/shot-times.jpg 5ef79570d9193fe52a65f7bc674a61705b6d0da431e1723d6bcaf58c5200c864
+          check get/wirdi/wirdi-1.0.0.apk 9ae22c35ace5dea7c664e76155cf45d1a1ac9bb50051062f899cfd155a1c85a1
+          check apps/index.html f63014d2bb53a55446a2a3d930bb49668cdee69040ce4b101acef507f24485af
+          echo bundle-ok
+      - name: Rollback branch, then write the files
+        run: |
+          set -euo pipefail
+          git config user.name "wirdi-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-wirdi-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          mkdir -p get/wirdi
+          cp -v "$RUNNER_TEMP/w/get/wirdi/index.html" get/wirdi/index.html
+          cp -v "$RUNNER_TEMP/w/get/wirdi/wirdi-icon.png" get/wirdi/wirdi-icon.png
+          cp -v "$RUNNER_TEMP/w/get/wirdi/shot-tasbeeh.jpg" get/wirdi/shot-tasbeeh.jpg
+          cp -v "$RUNNER_TEMP/w/get/wirdi/shot-adhkar.jpg" get/wirdi/shot-adhkar.jpg
+          cp -v "$RUNNER_TEMP/w/get/wirdi/shot-times.jpg" get/wirdi/shot-times.jpg
+          cp -v "$RUNNER_TEMP/w/get/wirdi/wirdi-1.0.0.apk" get/wirdi/wirdi-1.0.0.apk
+          cp -v "$RUNNER_TEMP/w/apps/index.html" apps/index.html
+          test "$(sha256sum get/wirdi/index.html | cut -d' ' -f1)" = 7b0e9cd03d7243bc5ed45fb03f5a71fdf7fe7e519b6cf520ff299d1717f82466
+          test "$(sha256sum get/wirdi/wirdi-1.0.0.apk | cut -d' ' -f1)" = 9ae22c35ace5dea7c664e76155cf45d1a1ac9bb50051062f899cfd155a1c85a1
+          test "$(sha256sum apps/index.html | cut -d' ' -f1)" = f63014d2bb53a55446a2a3d930bb49668cdee69040ce4b101acef507f24485af
+          echo files-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-wirdi.yml
+          git add -- get/wirdi apps/index.html
+          git commit -m "صفحة وِردي: تحميل APK وربطها في صفحة برامجي"
+          git push origin HEAD:main
