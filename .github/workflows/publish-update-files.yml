@@ -1,0 +1,54 @@
+name: publish-update-files
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-update-files
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *upd-publish*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 446f255f3b5efea9b129f0b4606f356147e6f07b2efdd0eb401e5500862c9e95
+          mkdir -p "$RUNNER_TEMP/u"
+          unzip -q "$zip" -d "$RUNNER_TEMP/u"
+          cd "$RUNNER_TEMP/u"
+          test "$(sha256sum medapp-latest.json | cut -d' ' -f1)" = 1d1ba7574ad689bedab11f664a311b35ec8a30b0d6c271c81772b0164be4b894
+          test "$(sha256sum doctors-app/version.json | cut -d' ' -f1)" = d8c92cf89ed5b888b7ce4917896585e69a6a69869bbc217b168ca3d940a746f6
+          python3 -c "import json;d=json.load(open('medapp-latest.json'));assert d['versionCode']==27 and d['versionName']=='0.6.3' and d['url'].startswith('https://maarifa.rweb.site/'), d"
+          python3 -c "import json;d=json.load(open('doctors-app/version.json'));assert d['version']=='0.6.3' and d['build_number']=='27', d"
+          echo bundle-ok
+      - name: Rollback branch, then write the files
+        run: |
+          set -euo pipefail
+          git config user.name "update-files-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-updfiles-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          cp -v "$RUNNER_TEMP/u/medapp-latest.json" medapp-latest.json
+          cp -v "$RUNNER_TEMP/u/doctors-app/version.json" doctors-app/version.json
+          test "$(sha256sum medapp-latest.json | cut -d' ' -f1)" = 1d1ba7574ad689bedab11f664a311b35ec8a30b0d6c271c81772b0164be4b894
+          test "$(sha256sum doctors-app/version.json | cut -d' ' -f1)" = d8c92cf89ed5b888b7ce4917896585e69a6a69869bbc217b168ca3d940a746f6
+          echo files-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-update-files.yml
+          git add -- medapp-latest.json doctors-app/version.json
+          git commit -m "ملفات التحديث: دليل الأطباء 0.6.3 من الموقع"
+          git push origin HEAD:main
