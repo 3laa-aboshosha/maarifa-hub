@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "doctors-web-v26-1";
+const CACHE = "doctors-web-v26-2";
 const CORE = ["./", "index.html", "main.dart.js", "flutter.js", "flutter_bootstrap.js", "manifest.json", "version.json", "favicon.png", "icons/Icon-192.png", "icons/Icon-512.png", "icons/apple-touch-icon.png", "assets/AssetManifest.bin.json", "assets/FontManifest.json", "assets/assets/directory.json", "assets/assets/config.json", "assets/AssetManifest.bin", "assets/packages/material_ui/shaders/ink_sparkle.frag", "assets/shaders/stretch_effect.frag", "assets/shaders/ink_sparkle.frag", "assets/fonts/MaterialIcons-Regular.otf", "assets/fonts/fallback/Roboto-Regular.ttf", "assets/assets/fonts/Tajawal-Medium.ttf", "assets/assets/fonts/Tajawal-Bold.ttf", "assets/assets/fonts/AmiriQuran-Regular.ttf", "assets/assets/fonts/Tajawal-Regular.ttf"];
 const FRESH = /(\/|index\.html|main\.dart\.js|flutter_bootstrap\.js|flutter\.js|version\.json|manifest\.json|AssetManifest\.bin\.json|FontManifest\.json|directory\.json|config\.json)$/;
 const UA = self.navigator.userAgent;
