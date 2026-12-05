@@ -1,0 +1,46 @@
+name: Sync doctors directory
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/sync-directory.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-doctors-directory
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the canonical file and its validator
+        run: |
+          set -euo pipefail
+          base=https://raw.githubusercontent.com/3laa-aboshosha/doctors/main
+          curl -fsSL "$base/assets/assets/directory.json" -o "$RUNNER_TEMP/directory.json"
+          curl -fsSL "$base/tools/validate_directory.py" -o "$RUNNER_TEMP/validate_directory.py"
+          wc -c "$RUNNER_TEMP/directory.json"
+      - name: Validate (fails the run, writes nothing)
+        run: python3 "$RUNNER_TEMP/validate_directory.py" "$RUNNER_TEMP/directory.json"
+      - name: Write only when valid and different, then commit that one file
+        run: |
+          set -euo pipefail
+          target=doctors-app/assets/assets/directory.json
+          if cmp -s "$RUNNER_TEMP/directory.json" "$target"; then
+            echo "identical to the published copy - nothing written"
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/directory.json" "$target"
+          git config user.name "maarifa-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- "$target"
+          git commit -m "تحديث بيانات دليل الأطباء من الملف الأصلي"
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}"
