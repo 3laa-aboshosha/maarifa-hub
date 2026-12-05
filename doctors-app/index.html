@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/doctors-app/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="دليل أطباء ومراكز طبية في قنا: أبوتشت ونجع حمادي">
+
+  <!--
+    Uncomment the tag below to lay the app out underneath the parts of the
+    screen that the device obstructs, such as a display cutout, the rounded
+    corners of the screen, or a home indicator.
+
+    Without it, the browser keeps the app clear of them, and `SafeArea` and
+    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
+    screen, and it is up to the app to keep its own content out of the way,
+    which is what `SafeArea` is for.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="دليل الأطباء">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#F2F6F5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1514" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>دليل الأطباء</title>
+  <link rel="manifest" href="manifest.json">
+  <style>html,body{background:#0F1514;margin:0}@media (prefers-color-scheme: light){html,body{background:#F2F6F5}}</style>
+  <script>window.__tc=function(d){var c=d?"#0F1514":"#F2F6F5";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.remove()});var m=document.createElement("meta");m.name="theme-color";m.content=c;document.head.appendChild(m);document.documentElement.style.background=c;document.body&&(document.body.style.background=c)}</script>
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+  <div id="inst" hidden style="position:fixed;left:0;right:0;bottom:14px;z-index:99999;display:none;justify-content:center;pointer-events:none;font-family:Tajawal,Arial,sans-serif;direction:rtl">
+    <div style="pointer-events:auto;display:flex;align-items:center;gap:6px;background:#0E8F83;color:#fff;border-radius:26px;padding:4px 6px 4px 14px;box-shadow:0 6px 18px rgba(0,0,0,.35)">
+      <button id="inst-go" style="all:unset;cursor:pointer;font-weight:700;font-size:15px;padding:9px 6px;color:#fff">ثبّت التطبيق</button>
+      <button id="inst-x" aria-label="إغلاق" style="all:unset;cursor:pointer;width:32px;height:32px;border-radius:16px;background:rgba(255,255,255,.2);text-align:center;line-height:32px;font-size:16px">&#10005;</button>
+    </div>
+  </div>
+  <div id="inst-ios" style="position:fixed;left:12px;right:12px;bottom:14px;z-index:100000;display:none;background:#fff;color:#12201e;border-radius:18px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.4);font-family:Tajawal,Arial,sans-serif;direction:rtl;line-height:1.7;font-size:15px">
+    <b>تثبيت التطبيق على الآيفون</b><br>
+    ١) اضغط زر المشاركة <span style="font-size:18px">&#8679;</span> في أسفل Safari<br>
+    ٢) اختر «إضافة إلى الشاشة الرئيسية»<br>
+    ٣) اضغط «إضافة»
+    <div><button id="inst-ios-x" style="all:unset;cursor:pointer;margin-top:8px;background:#0E8F83;color:#fff;border-radius:14px;padding:6px 18px;font-weight:700">تمام</button></div>
+  </div>
+  <script>
+  (function(){
+    var box=document.getElementById('inst'), go=document.getElementById('inst-go'), x=document.getElementById('inst-x');
+    var ios=document.getElementById('inst-ios'), iosx=document.getElementById('inst-ios-x');
+    var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+    var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var KEY='inst-dismissed', WEEK=7*864e5, deferred=null;
+    function dismissed(){try{var t=+localStorage.getItem(KEY);return t&&Date.now()-t<WEEK}catch(e){return false}}
+    function hide(){box.style.display='none'}
+    function show(){if(standalone||dismissed())return;box.style.display='flex'}
+    x.onclick=function(){try{localStorage.setItem(KEY,Date.now())}catch(e){};hide()};
+    iosx.onclick=function(){ios.style.display='none'};
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;show()});
+    window.addEventListener('appinstalled',function(){deferred=null;hide()});
+    go.onclick=function(){
+      if(!isIOS&&deferred){var d=deferred;deferred=null;hide();d.prompt();d.userChoice.then(function(){})}
+      else{hide();ios.style.display='block'}
+    };
+    if(isIOS&&!standalone){setTimeout(show,2500)}
+  })();
+  </script>
+
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body>
+</html>
