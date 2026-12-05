@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="التذكرة الإلكترونية ورمز QR">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b4d"/><stop offset="1" stop-color="#1b2a6b"/></linearGradient>
+<style>text{font-family:"Noto Sans Arabic","Segoe UI",Arial,sans-serif;font-weight:700;fill:#f0f9ff}</style></defs>
+<rect width="800" height="400" rx="24" fill="url(#bg)"/>
+<g stroke="#60a5fa" stroke-opacity=".12" stroke-width="2"><path d="M40 90H760M40 210H760M40 330H760M160 20V380M400 20V380M640 20V380"/></g>
+<text x="740" y="58" font-size="24" text-anchor="start" direction="rtl">سجل الرحلات</text>
+<rect x="60" y="78" width="680" height="250" rx="18" fill="#0b1230" stroke="#34d399" stroke-width="4"/>
+<text x="712" y="118" font-size="19" text-anchor="start" direction="rtl">قطار 903 · أولى مكيفة</text>
+<text x="712" y="152" font-size="16" font-weight="400" text-anchor="start" direction="rtl" fill="#9fb3e0">القاهرة 7:00 ص ← الإسكندرية 10:30 ص</text>
+<text x="712" y="184" font-size="16" font-weight="400" text-anchor="start" direction="rtl" fill="#9fb3e0">عربة 2 · مقعد 38 · باسم الراكب</text>
+<text x="712" y="240" font-size="17" text-anchor="start" direction="rtl" fill="#34d399">مش لازم تطبعها</text>
+<text x="712" y="272" font-size="15" font-weight="400" text-anchor="start" direction="rtl" fill="#9fb3e0">اعرضها من شاشة الموبايل للمشرف</text>
+<text x="712" y="302" font-size="15" font-weight="400" text-anchor="start" direction="rtl" fill="#9fb3e0">وخلي رمز QR واضح</text>
+<g fill="#e8eefc">
+<rect x="104" y="112" width="132" height="132" fill="#e8eefc"/>
+<g fill="#0b1230">
+<rect x="114" y="122" width="34" height="34"/><rect x="192" y="122" width="34" height="34"/><rect x="114" y="200" width="34" height="34"/>
+<rect x="164" y="122" width="10" height="10"/><rect x="164" y="146" width="10" height="10"/><rect x="188" y="164" width="10" height="10"/>
+<rect x="122" y="176" width="10" height="10"/><rect x="146" y="176" width="10" height="10"/><rect x="170" y="176" width="10" height="10"/>
+<rect x="122" y="200" width="10" height="10"/><rect x="146" y="222" width="10" height="10"/><rect x="170" y="198" width="10" height="10"/>
+<rect x="194" y="222" width="10" height="10"/><rect x="206" y="176" width="10" height="10"/><rect x="194" y="140" width="10" height="10"/>
+</g>
+</g>
+<text x="170" y="276" font-size="14" font-weight="400" text-anchor="middle" fill="#9fb3e0">QR</text>
+</svg>
