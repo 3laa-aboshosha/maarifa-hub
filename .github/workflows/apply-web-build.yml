@@ -1,0 +1,49 @@
+name: apply-web-build
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-web-build
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write the app files
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *doctors-web-chips-build-v5*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 77338db1093b42d6e31b2ef7e50bab8b8f51ba2706b52b943bd8dc0c9757be6a
+          mkdir -p "$RUNNER_TEMP/b"
+          unzip -q "$zip" -d "$RUNNER_TEMP/b"
+          b="$RUNNER_TEMP/b"
+          d=doctors-app
+          cp "$b/main.dart.js" "$d/main.dart.js"
+          cp "$b/assets/NOTICES" "$d/assets/NOTICES"
+          cp "$b/assets/fonts/MaterialIcons-Regular.otf" "$d/assets/fonts/MaterialIcons-Regular.otf"
+          cp "$b/flutter_bootstrap.js" "$d/flutter_bootstrap.js"
+          sed -i 's|"mainJsPath":"main.dart.js"},{}]};|"mainJsPath":"main.dart.js"},{}],"useLocalCanvasKit":true};|' "$d/flutter_bootstrap.js"
+          sed -i '/^_flutter.loader.load({$/,/^});$/c\_flutter.loader.load();' "$d/flutter_bootstrap.js"
+          sed -i 's/doctors-web-v26-1/doctors-web-v26-2/' "$d/sw.js"
+          test "$(sha256sum "$d/main.dart.js" | cut -d' ' -f1)" = 3fcf3492853e6a8dd469a1669825492f8ea55664c5da016c692eb1c941bccca1
+          test "$(sha256sum "$d/flutter_bootstrap.js" | cut -d' ' -f1)" = c124c4545e320431e01559d1a4d828ebd6f84423b9961cb38eceed5dbe6899c7
+          test "$(sha256sum "$d/sw.js" | cut -d' ' -f1)" = f223b060038c370ab54902347d28285df5b48055a5cd412163c9091c5e48302e
+          test "$(sha256sum "$d/assets/assets/directory.json" | cut -d' ' -f1)" = 59d82f0aa4d8e432d18e305a0d752fb264cc7bd5784841a6b72764f8ec95d78c
+          git diff --exit-code -- "$d/assets/assets/directory.json"
+          echo verified
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git config user.name "app-build"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/apply-web-build.yml
+          git add -- doctors-app/main.dart.js doctors-app/flutter_bootstrap.js doctors-app/sw.js doctors-app/assets/NOTICES doctors-app/assets/fonts/MaterialIcons-Regular.otf
+          git commit -m "تحديث كود تطبيق الأطباء: شرائح المدن بعرض متساوٍ وخط أثقل"
+          git push origin HEAD:main
