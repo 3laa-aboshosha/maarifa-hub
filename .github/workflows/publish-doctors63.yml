@@ -1,0 +1,56 @@
+name: publish-doctors63
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-doctors63
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *doctors63-publish*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 95850bc9e3426ed0e9790eaf080aa99e6eb9b1de7d486ed757324e0b7a14ba54
+          mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; echo "got  $got"; echo "want $2"; exit 1; }; }
+          check get/doctors/index.html c6af1370a69d40d6c75eea8fc0991190b45b02b12d169ed8ca38f4a6a10a7b9d
+          check get/doctors/doctors-0.6.3.apk 42e263a04b08834f069ebae1ebf99aadf9fa0139fd0c1c8222c94d3d04ec8431
+          check apps/index.html f098fab8ce62f63c9217d3492118ce2b54c7c35c2fdaf2b69d8c6ad89ed04c2c
+          echo bundle-ok
+      - name: Rollback branch, then write the files
+        run: |
+          set -euo pipefail
+          git config user.name "doctors63-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-doctors63-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          cp -v "$RUNNER_TEMP/d/get/doctors/index.html" get/doctors/index.html
+          cp -v "$RUNNER_TEMP/d/get/doctors/doctors-0.6.3.apk" get/doctors/doctors-0.6.3.apk
+          cp -v "$RUNNER_TEMP/d/apps/index.html" apps/index.html
+          test "$(sha256sum get/doctors/index.html | cut -d' ' -f1)" = c6af1370a69d40d6c75eea8fc0991190b45b02b12d169ed8ca38f4a6a10a7b9d
+          test "$(sha256sum get/doctors/doctors-0.6.3.apk | cut -d' ' -f1)" = 42e263a04b08834f069ebae1ebf99aadf9fa0139fd0c1c8222c94d3d04ec8431
+          test "$(sha256sum apps/index.html | cut -d' ' -f1)" = f098fab8ce62f63c9217d3492118ce2b54c7c35c2fdaf2b69d8c6ad89ed04c2c
+          echo files-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctors63.yml
+          git add -- get/doctors/index.html get/doctors/doctors-0.6.3.apk apps/index.html
+          git commit -m "دليل الأطباء 0.6.3: تحديث الصفحة والبطاقة وملف التحميل"
+          git push origin HEAD:main
