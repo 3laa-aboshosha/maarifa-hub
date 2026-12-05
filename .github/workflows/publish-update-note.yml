@@ -1,0 +1,54 @@
+name: publish-update-note
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-update-note
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *note-publish*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 212cb7a6594696f6776e62bd7d3a256b5c2aae3f729b66b24847c523b12226c1
+          mkdir -p "$RUNNER_TEMP/n"
+          unzip -q "$zip" -d "$RUNNER_TEMP/n"
+          cd "$RUNNER_TEMP/n"
+          test "$(sha256sum medapp-latest.json | cut -d' ' -f1)" = 008d6bcb2a0cc9daf3c2b4e48b9d62a5b8d47db003ef8ae77b74155ee55e1576
+          test "$(jq -r '.versionCode' medapp-latest.json)" = "27"
+          test "$(jq -r '.versionName' medapp-latest.json)" = "0.6.3"
+          test "$(jq -r '.url' medapp-latest.json)" = "https://maarifa.rweb.site/get/doctors/doctors-0.6.3.apk"
+          test "$(jq -r '.notes' medapp-latest.json | wc -l)" = "3"
+          test "$(jq -r 'keys_unsorted | join(",")' medapp-latest.json)" = "versionCode,versionName,url,notes"
+          echo bundle-ok
+      - name: Rollback branch, then write the file
+        run: |
+          set -euo pipefail
+          git config user.name "update-note-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-updnote-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          cp -v "$RUNNER_TEMP/n/medapp-latest.json" medapp-latest.json
+          test "$(sha256sum medapp-latest.json | cut -d' ' -f1)" = 008d6bcb2a0cc9daf3c2b4e48b9d62a5b8d47db003ef8ae77b74155ee55e1576
+          echo file-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-update-note.yml
+          git add -- medapp-latest.json
+          git commit -m "نص رسالة التحديث لدليل الأطباء 0.6.3"
+          git push origin HEAD:main
