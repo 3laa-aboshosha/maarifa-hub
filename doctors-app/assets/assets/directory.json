@@ -1,0 +1,4758 @@
+{
+ "version": 4,
+ "updated": "2026-12-01",
+ "demo": true,
+ "governorates": [
+  {
+   "name": "قنا",
+   "cities": [
+    "أبوتشت",
+    "نجع حمادي"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "city": "أبوتشت",
+   "name": "الصفا للأشعة التشخيصية",
+   "specialties": [
+    "أشعة"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "غرب المستشفى العام - خلف صيدلية محمد برعي",
+     "phones": [
+      {
+       "number": "01153246090",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "0962715857",
+       "callable": true,
+       "flags": [
+        "landline_untested"
+       ]
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 1
+  },
+  {
+   "city": "أبوتشت",
+   "name": "الرضا للتخاطب وتنمية المهارات",
+   "specialties": [
+    "تخاطب"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "مراكز دار الطب - أمام مركز د/ مصطفى فندي",
+     "phones": [
+      {
+       "number": "01010585199",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      },
+      {
+       "number": "01141144316",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 2
+  },
+  {
+   "city": "أبوتشت",
+   "name": "كيان للتخاطب",
+   "specialties": [
+    "تخاطب"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "ش الجيش - مزلقان كوم يعقوب - بجوار صيدلية هبة",
+     "phones": [
+      {
+       "number": "01148705593",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 3
+  },
+  {
+   "city": "أبوتشت",
+   "name": "أ. فريد صبري - مركز خطوات مشرقة",
+   "specialties": [
+    "تخاطب"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "أبوتشت - الزرايب، بجوار عيادة د. وليد عبدالله",
+     "phones": [
+      {
+       "number": "01066197526",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01158399192",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 4
+  },
+  {
+   "city": "أبوتشت",
+   "name": "لايف ستايل",
+   "specialties": [
+    "علاج طبيعي"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "شرق الكوبري - أعلى الصيدلية الجديدة",
+     "phones": [
+      {
+       "number": "01117063937",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01149000245",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 5
+  },
+  {
+   "city": "أبوتشت",
+   "name": "علي طاهر",
+   "specialties": [
+    "علاج طبيعي"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "مستشفى دار الطب - قبل المستشفى العام",
+     "phones": [
+      {
+       "number": "01010585199",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      },
+      {
+       "number": "01123703083",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 6
+  },
+  {
+   "city": "أبوتشت",
+   "name": "بداية للعلاج",
+   "specialties": [
+    "علاج طبيعي"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "ش المستشفى - خلف صيدلية محمد برعي",
+     "phones": [
+      {
+       "number": "01069708929",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 7
+  },
+  {
+   "city": "أبوتشت",
+   "name": "المصطفى",
+   "specialties": [
+    "علاج طبيعي"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "شرق الكوبري - بجوار المدرسة الإبتدائية",
+     "phones": [
+      {
+       "number": "01159625161",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 8
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. عبدالرحمن نورالدين عبدالعال",
+   "specialties": [
+    "مخ وأعصاب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "برج الأطباء - بجوار صيدلية البرج",
+     "phones": [
+      {
+       "number": "01008061452",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01152993200",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 9
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. أحمد إبراهيم عبدالباري",
+   "specialties": [
+    "مخ وأعصاب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أمام مجلس المدينة الجديد",
+     "phones": [
+      {
+       "number": "01284135246",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 10
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد جبريل الشريف",
+   "specialties": [
+    "أنف وأذن وحنجرة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أمام المستشفى العام - بعد المدرسة الابتدائية",
+     "phones": [
+      {
+       "number": "01005592240",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 11
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. وليد محمود عبدالله",
+   "specialties": [
+    "أنف وأذن وحنجرة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01154288808",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01007605684",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 12
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. مصطفى عبدالحميد فندي",
+   "specialties": [
+    "جراحة عامة",
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أمام صيدلية محمد برعي",
+     "phones": [
+      {
+       "number": "01116686760",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 13
+  },
+  {
+   "city": "أبوتشت",
+   "name": "مركز حواء للنساء والتوليد",
+   "specialties": [
+    "مستشفيات ومراكز"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - أمام بنزينة التعاون",
+     "phones": [
+      {
+       "number": "01025253399",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 14
+  },
+  {
+   "city": "أبوتشت",
+   "name": "عيادات الشريف",
+   "specialties": [
+    "مستشفيات ومراكز"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "أبوشوشة - الرياح - بجوار صيدلية حشمت - أمام محطة المياه",
+     "phones": [
+      {
+       "number": "01030344493",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01030344483",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 15
+  },
+  {
+   "city": "أبوتشت",
+   "name": "عيادات النشار (طب الأسنان)",
+   "specialties": [
+    "مستشفيات ومراكز"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "أول الزرايب - بجوار صيدلية الحسيني",
+     "phones": [
+      {
+       "number": "01027800280",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 16
+  },
+  {
+   "city": "أبوتشت",
+   "name": "الزهراء",
+   "specialties": [
+    "مستشفيات ومراكز"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "ش المحطة - بجوار مدرسة عمر بن الخطاب",
+     "phones": [
+      {
+       "number": "01223571142",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01225607700",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 17
+  },
+  {
+   "city": "أبوتشت",
+   "name": "دار الطب",
+   "specialties": [
+    "مستشفيات ومراكز"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "أول شارع غرب المستشفى العام",
+     "phones": [
+      {
+       "number": "01024101018",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01099605105",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 18
+  },
+  {
+   "city": "أبوتشت",
+   "name": "رعاية للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "ش الإصلاح - غرب الكوبري الغربي - بجوار صيدلية د/ أكرم",
+     "phones": [
+      {
+       "number": "01030874046",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 19
+  },
+  {
+   "city": "أبوتشت",
+   "name": "تولين لاب للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام",
+     "phones": [
+      {
+       "number": "01113693821",
+       "callable": false,
+       "flags": [
+        "unclear"
+       ]
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 20
+  },
+  {
+   "city": "أبوتشت",
+   "name": "الرحمة للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "برج الأطباء - الدور الثاني علوي",
+     "phones": [
+      {
+       "number": "01144582184",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 21
+  },
+  {
+   "city": "أبوتشت",
+   "name": "النهار للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "غرب المستشفى العام",
+     "phones": [
+      {
+       "number": "01115074972",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 22
+  },
+  {
+   "city": "أبوتشت",
+   "name": "الراوي للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام - أمام صيدلية ممدوح",
+     "phones": [
+      {
+       "number": "01221997970",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01155311385",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 23
+  },
+  {
+   "city": "أبوتشت",
+   "name": "السلام للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "السليمات - عزبة سليم - بجوار عيادة د/ محمود رمزي",
+     "phones": [
+      {
+       "number": "01143380013",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01115580753",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 24
+  },
+  {
+   "city": "أبوتشت",
+   "name": "الفجر للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - شرق المدرسة الإبتدائية",
+     "phones": [
+      {
+       "number": "01068662771",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01154516432",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 25
+  },
+  {
+   "city": "أبوتشت",
+   "name": "الخبير للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01555535527",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 26
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. حنان نافع سلطان",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام",
+     "phones": [
+      {
+       "number": "01118909046",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 27
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. هاشم سعد",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "المزلقان - بجوار كوافير سحر العيون",
+     "phones": [
+      {
+       "number": "01124154312",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 28
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. كريمة مختار",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "بجوار معمل الراوي",
+     "phones": [
+      {
+       "number": "01127888784",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 29
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. نادي الرفاعي",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "بجوار صيدلية محمد برعي",
+     "phones": [
+      {
+       "number": "01006902409",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 30
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمود رمزي",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى - بجوار بنزينة التعاون",
+     "phones": [
+      {
+       "number": "01030662296",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01141695322",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 31
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. حسام عيسى أمين",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "بعد المستشفى العام",
+     "phones": [
+      {
+       "number": "01001636573",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 32
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. نائل صلاح الدين",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - أمام بنزينة التعاون",
+     "phones": [
+      {
+       "number": "01025253399",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 33
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. لمياء كمال",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق البنزينة",
+     "phones": [
+      {
+       "number": "01126674669",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 34
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. مروة رفعت خفاجي",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "عزبة البوصة - بجوار سوق الخميس",
+     "phones": [
+      {
+       "number": "01091902618",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 35
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد أبوالفضل حسين",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى - أعلى صيدلية برج",
+     "phones": [
+      {
+       "number": "01000503433",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01113070160",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 36
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. طه عبدالحليم السيد",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - أمام د/ مصطفى فندي",
+     "phones": [
+      {
+       "number": "01059515550",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 37
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد مسعود",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام",
+     "phones": [
+      {
+       "number": "01111269780",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01064706646",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 38
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمود ترك",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "غرب المستشفى العام - بجوار صيدلية علي برعي",
+     "phones": [
+      {
+       "number": "01066817187",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 39
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. دعاء محمد عبدالحميد",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أمام المستشفى وصيدلية محمد برعي",
+     "phones": [
+      {
+       "number": "01116686760",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 40
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد حسن عبدالعظيم",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01225042234",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01203705575",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 41
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد الصغير سليمان",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "عزبة البوصة - د. الوحدة الصحية - بجوار البنزينة",
+     "phones": [
+      {
+       "number": "01011729752",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01150938360",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 42
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. سهير رسلان",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "قبل المستشفى - أعلى صيدلية محمد برعي",
+     "phones": [
+      {
+       "number": "01117153540",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 43
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. سامي فتحي",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "برج الأطباء",
+     "phones": [
+      {
+       "number": "01287264120",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 44
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. سمير شمس الدين",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "مركز شمس لطب الأطفال وحديثي الولادة، ش المستشفى العام بأبوتشت، أعلى صيدلية د. محمد برعي، غرب محطة الإسعاف الجديدة",
+     "phones": [
+      {
+       "number": "01092010163",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01141177010",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 45
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. مينا صموئيل",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01090859058",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 46
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. مؤمن المصري",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى - شرق المدرسة الابتدائية",
+     "phones": [
+      {
+       "number": "01289096657",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 47
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. ثروت محروس",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "البرج - الدور الثالث",
+     "phones": [
+      {
+       "number": "01288109558",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01220447556",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 48
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. ناهد طانيوس",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام",
+     "phones": [
+      {
+       "number": "01228382492",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 49
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. هشام زيان",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01226721937",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 50
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. أشرف الداودي",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق البرج - أعلى صيدلية محمد عربي",
+     "phones": [
+      {
+       "number": "01287967686",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 51
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. رمسيس",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "المستشفى الشرقية - بجوار معرض الاومينال",
+     "phones": [
+      {
+       "number": "01289005784",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01204931479",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 52
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. فاطمة شمروخ",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أبوشوشة - بجوار صيدلية حشمت - غرب الموقف",
+     "phones": [],
+     "noaddr": false,
+     "nophone": true
+    }
+   ],
+   "tier": "guide",
+   "related": "لنفس الطبيبة عيادة ثانية في نجع حمادي، ابحث عن \"فاطمة شمروخ فخري\" لرقمها.",
+   "id": 53
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. دعاء الراجحي",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "عزبة البوصة - السنتر بجوار السوق",
+     "phones": [
+      {
+       "number": "01015168252",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 54
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. فيولا جريس",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01285323419",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 55
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. امل أحمد علي",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام",
+     "phones": [
+      {
+       "number": "01147649283",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 56
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. مرفت حشمت",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "البلينا - بجوار مطبعة مكرم",
+     "phones": [
+      {
+       "number": "01270203600",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 57
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. عبداللطيف حسين",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام",
+     "phones": [
+      {
+       "number": "01118918277",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 58
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمود النقراشي أحمد",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى - شرق المدرسة الابتدائية",
+     "phones": [
+      {
+       "number": "01276430130",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01000815438",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 59
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. ولاء السيد",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أعلى مركز د/ حسام",
+     "phones": [
+      {
+       "number": "01151279196",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 60
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محسن حشمت",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01148677434",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 61
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. سامح محمد إمبابي",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - أمام بنزينة التعاون",
+     "phones": [
+      {
+       "number": "01011172855",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01011172667",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 62
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. إيهاب عجوة",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أبوشوشة - أمام الوحدة المحلية - داخل السوق",
+     "phones": [
+      {
+       "number": "01153002167",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 63
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. خالد زيدان",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أمام المستشفى العام",
+     "phones": [
+      {
+       "number": "01149582607",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 64
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد النشار",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أول الزرايب - بجوار صيدلية الحسيني",
+     "phones": [
+      {
+       "number": "01027800280",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 65
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. مؤمن أبو النصر",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "السليمات - عزبة أبوسليم",
+     "phones": [
+      {
+       "number": "01066697332",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 66
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. أحمد علي جابر",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "بجوار المستشفى - أعلى عيادة محمود فهيم",
+     "phones": [
+      {
+       "number": "01120372725",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 67
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. نهلة أحمد حسين",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "كوم يعقوب",
+     "phones": [
+      {
+       "number": "01288234814",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 68
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. عمر أحمد حسن",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "بجوار المستشفى العام",
+     "phones": [
+      {
+       "number": "01224319053",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 69
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. حيدر عبد الحميد",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "غرب البنزينة",
+     "phones": [
+      {
+       "number": "01028672629",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    },
+    {
+     "address": "الشيخ حسين",
+     "phones": [
+      {
+       "number": "01098899047",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 70
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. أبوبكر فاوي",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01121430280",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 71
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد أبوالمواهب",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "بجوار البنزينة",
+     "phones": [
+      {
+       "number": "01007199901",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 72
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. عطاالله عطية",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أعلى صيدلية البرج - الدور الثالث",
+     "phones": [
+      {
+       "number": "01223349258",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 73
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أنيس فكري",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01271797986",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 74
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. بدوي المعاون",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01007334104",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 75
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عاطف الأنصاري",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01098788815",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 76
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمود مكسي",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01061119847",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 77
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أشرف الكبير",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01021751120",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 78
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "أبوالمجد أنس",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0966580881",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 79
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. علي عبدالرحمن غويل",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01015845583",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 80
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عماد الدين حامد",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01004798514",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 81
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. خالد رشوان",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0966572215",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 82
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عثمان عبد الحميد",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01009857233",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 83
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد نبيل",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01116173495",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 84
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. حازم عبد السلام",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01019643872",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 85
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أسامة حسين",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "نجع حمادي، ش المحطة، أمام زغلول الحلواني",
+     "phones": [
+      {
+       "number": "0962589482",
+       "callable": true,
+       "flags": [
+        "confirmed_landline"
+       ]
+      },
+      {
+       "number": "01110067996",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false,
+     "hours": "طوال أيام الأسبوع ماعدا الجمعة"
+    }
+   ],
+   "tier": "guide",
+   "id": 86
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد سبادي شاكر",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01004447017",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 87
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد حسين حسانين",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01095538433",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 88
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أسامة عبدالله",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01222225986",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 89
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. خالد السايح",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01063581232",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 90
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. طارق الشريف",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0962331439",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 91
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عمرو صالح",
+   "specialties": [
+    "أطفال"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01010496070",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 92
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أحمد بركات",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01006466027",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 93
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. منال حلمي",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01005597938",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 94
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أشرف مسعد",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01110092790",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 95
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد الهواري",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01020553395",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 96
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عباس جابر",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01554721685",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 97
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أماني شمروخ",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01067330118",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 98
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. حسني عبد الوهاب",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01020702172",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 99
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد العناني",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01152758597",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 100
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عزة",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01001169804",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 101
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أمجد يوسف",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0128938097",
+       "callable": false,
+       "flags": [
+        "landline_or_short"
+       ]
+      },
+      {
+       "number": "0962597897",
+       "callable": true,
+       "flags": [
+        "confirmed_landline"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 102
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد سميح",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01013822077",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 103
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. صلاح رشوان",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01003339030",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 104
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. إيمان منصور",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01010673973",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 105
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. سمير الجمل",
+   "specialties": [
+    "نساء وتوليد"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01095863761",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 106
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عصام غانم",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01116173495",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 107
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أسعد نور الدين",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01112787814",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 108
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. إسماعيل موسى",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01005238875",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 109
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عبدالمعز حداد",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01147173764",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 110
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أبو عبيدة",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0962582238",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 111
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد جمال الفبير",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01091343355",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 112
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أشرف جاد الكريم",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01062975257",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 113
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أشرف عسكر",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01064452456",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 114
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أحمد عبد العال",
+   "specialties": [
+    "أنف وأذن وحنجرة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "نجع حمادي، خلف بيع المصنوعات، الشارع الخلفي لها",
+     "phones": [
+      {
+       "number": "01000770842",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false,
+     "hours": "الحجز بالحضور"
+    }
+   ],
+   "tier": "guide",
+   "id": 115
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عبدالعزيز محمود",
+   "specialties": [
+    "أنف وأذن وحنجرة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01011129300",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 116
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عبدالمتين موسى",
+   "specialties": [
+    "أنف وأذن وحنجرة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01090707420",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 117
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عزت الأحمداوي",
+   "specialties": [
+    "أنف وأذن وحنجرة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0962590841",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 118
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عماد عبد الستار",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01279896281",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 119
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. خالد أبو جبل",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01006536893",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 120
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. راند عبد المقصود",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01032335610",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 121
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. شريف عكاوي",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01022161213",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 122
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. طاهر محمد إبراهيم",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01099790435",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 123
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. مايكل سمير",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01124580424",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 124
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عمرو محمد الكبير",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01025350075",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 125
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد جمال",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01067906986",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 126
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محب كمال",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01270908388",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 127
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمود السعدني",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01067501026",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 128
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. علاء حسين",
+   "specialties": [
+    "جراحة عامة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01030089557",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 129
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. جوزيف ميلاد",
+   "specialties": [
+    "جراحة عامة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01097506425",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 130
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. حسام الدين عبدالرحمن",
+   "specialties": [
+    "جراحة عامة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0962583380",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 131
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد صلاح",
+   "specialties": [
+    "جراحة عامة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01017401291",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 132
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمود فوزي فرج",
+   "specialties": [
+    "جراحة عامة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01020506286",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 133
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد العديسي",
+   "specialties": [
+    "جراحة عامة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01025395928",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 134
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أسامة مراد",
+   "specialties": [
+    "مخ وأعصاب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0966588077",
+       "callable": false,
+       "flags": [
+        "landline_or_short"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 135
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أحمد صبري ياسين",
+   "specialties": [
+    "مخ وأعصاب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01022246686",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 136
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. الهجان",
+   "specialties": [
+    "مخ وأعصاب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01020691011",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 137
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أحمد درويش",
+   "specialties": [
+    "مخ وأعصاب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01067489098",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 138
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عبدالرحمن نور الدين",
+   "specialties": [
+    "مخ وأعصاب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01067489657",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 139
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. سعد شفيق",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0962583056",
+       "callable": false,
+       "flags": [
+        "landline_or_short"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 140
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عادل محمد جاد",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01095051565",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 141
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. رمسيس حليم",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01282188984",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 142
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. ممدوح الشريف",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01020606995",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 143
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. نورا محمد عبود",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01116351423",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 144
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. نيرمين ثانا",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01005498689",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 145
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. شريف جحرود",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01008434302",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 146
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. شيماء طارق",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01023781217",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 147
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. امال محمد",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01018010829",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 148
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. فاطمة شمروخ فخري",
+   "specialties": [
+    "جلدية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "نجع حمادي، شارع حسني مبارك، أمام مدرسة الإصلاح الزراعي، أسفل عيادة الدكتور أحمد ضبيع، الدور الثاني",
+     "phones": [
+      {
+       "number": "01066389373",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "related": "لنفس الطبيبة عيادة ثانية في أبوتشت (أبوشوشة، بجوار صيدلية حشمت)، بدون رقم مسجل.",
+   "id": 149
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عنان محمد",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01000313562",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 150
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. هشام حسين",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01015220978",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 151
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عصام محريق",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0966586965",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 152
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمود النقرشي",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01001444197",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 153
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. ميشيل دنيال",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01288349852",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 154
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "مركز ادم للأسنان",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01061449044",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 155
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. أحمد مرسي",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01092725254",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 156
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عدنان محمد عيس",
+   "specialties": [
+    "أسنان"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01098820178",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 157
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. عبدالحميد محمود",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0962583110",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 158
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. هشام سعد",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01020999839",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 159
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. رشدي الشيمي",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01008434348",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 160
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد الصغير",
+   "specialties": [
+    "أوعية دموية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01203550130",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 161
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد عبد الناصر",
+   "specialties": [
+    "أوعية دموية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01002307436",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 162
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. خالد عبدالعزيز",
+   "specialties": [
+    "أوعية دموية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01025801450",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 163
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد عادل",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01022246686",
+       "callable": true,
+       "flags": [],
+       "shared": true
+      },
+      {
+       "number": "01018991114",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 164
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. مجدي شهدي",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01094205150",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 165
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. محمد مصطفى عبدالهادي",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0962583067",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 166
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "د. طلعت نعمان",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "0962585238",
+       "callable": true,
+       "flags": [
+        "prefix_added"
+       ]
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 167
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "مركز نجع حمادي للأشعة (د. علي عطبية)",
+   "specialties": [
+    "أشعة"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "نجع حمادي - أمام زعلول الحلواني - أعلى عصائز البدري",
+     "phones": [
+      {
+       "number": "01098488864",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01151250717",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 168
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "مركز الفتح للأشعة",
+   "specialties": [
+    "أشعة"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "نجع حمادي - أمام بنك مصر - بجوار النجدة",
+     "phones": [
+      {
+       "number": "01093019946",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 169
+  },
+  {
+   "city": "نجع حمادي",
+   "name": "مركز الروضة للرنين المغناطيسي",
+   "specialties": [
+    "أشعة"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "نجع حمادي - شارع الشيخ عمران - خلف نادي الزرعين",
+     "phones": [
+      {
+       "number": "01022990951",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 170
+  },
+  {
+   "city": "أبوتشت",
+   "name": "معمل المروة للتحاليل الطبية (د. عبدالرازق سيد)",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "خلف الإسعاف الجديدة - فوق مركز بداية للعلاج الطبيعي",
+     "phones": [
+      {
+       "number": "01159597061",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 171
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. فوزي الغنيمي",
+   "specialties": [
+    "جهاز هضمي",
+    "قلب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "أمام البنزينة",
+     "phones": [
+      {
+       "number": "01111206962",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01149829275",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01022594110",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 172
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. نهى السيد صابر",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - برج المتوكل - معمل السلام",
+     "phones": [
+      {
+       "number": "01118821969",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 173
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. بلامون طوني بولس",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش الاصلاح - بجوار مدرسة الثانوية بنات",
+     "phones": [
+      {
+       "number": "01142871463",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 174
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. رزق السمسومي",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - بجوار المدرسة الإبتدائية",
+     "phones": [
+      {
+       "number": "01147552629",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01062472076",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 175
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. عماد أديب نصيف",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "غرب المستشفى العام - بجوار صيدلية المدينة",
+     "phones": [
+      {
+       "number": "01287562413",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 176
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. عبدالعليم السيد",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "بجوار المجلس الجديد",
+     "phones": [
+      {
+       "number": "01159403060",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 177
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. يحيي مناع",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "مركز الدكتور مصطفى فندي",
+     "phones": [
+      {
+       "number": "01225548871",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 178
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد عادل طاهر",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - أعلى صيدلية محمد برعي",
+     "phones": [
+      {
+       "number": "01018991114",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 179
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. امجد اسحاق",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01204465020",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01224176356",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 180
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. اكرم",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01226438303",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 181
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. أيمن عبدالحميد",
+   "specialties": [
+    "صدرية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "البلينا - غرب المستشفى",
+     "phones": [
+      {
+       "number": "01119466990",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 182
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمود فهيم الجمل",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - قبل مركز د/ حسام عيسى",
+     "phones": [
+      {
+       "number": "01123030410",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01270248200",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 183
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محسن عبدالحي أحمد",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - خلف صيدلية محمد برعي",
+     "phones": [
+      {
+       "number": "01005343041",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01142181688",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 184
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. أحمد فايز عبدالنعيم",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام - بجوار بنزينة التعاون",
+     "phones": [
+      {
+       "number": "01551875802",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 185
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمود عنان",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق مستشفى أبوشوشة القديمة",
+     "phones": [
+      {
+       "number": "01019566692",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 186
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد عبدالهادي علم الدين",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "عزبة البوصة - أمام مدرسة اللغات - أعلى صيدلية خلف",
+     "phones": [
+      {
+       "number": "01020892383",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01125325213",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 187
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد فتحي ضرار",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام",
+     "phones": [
+      {
+       "number": "01017148563",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 188
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمد صلاح الدغيمي",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "غرب المستشفى العام - أعلى صيدلية علي برعي",
+     "phones": [
+      {
+       "number": "01114577680",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 189
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. حازم عبد الرحيم عبد الظاهر",
+   "specialties": [
+    "أنف وأذن وحنجرة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "غرب المستشفى العام",
+     "phones": [
+      {
+       "number": "01144308088",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 190
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. محمود جابر عبدالباسط",
+   "specialties": [
+    "قلب"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى العام - أعلى صيدلية د. علاء أبوالنجا",
+     "phones": [
+      {
+       "number": "01146094094",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 191
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. ضياء الدين عبد الحي أحمد",
+   "specialties": [
+    "عظام"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01155909947",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 192
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. أحمد الشافعي",
+   "specialties": [
+    "مسالك بولية"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "شرق المستشفى العام مباشرة",
+     "phones": [
+      {
+       "number": "01116433032",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 193
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. إسلام أبو خبر",
+   "specialties": [
+    "عيون"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "ش المستشفى - شرق المدرسة الابتدائية - بجوار صيدلية د. محمد برعي",
+     "phones": [
+      {
+       "number": "01120476681",
+       "callable": true,
+       "flags": []
+      },
+      {
+       "number": "01008681089",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 194
+  },
+  {
+   "city": "أبوتشت",
+   "name": "معمل المستقبل للتحاليل الطبية",
+   "specialties": [
+    "معامل تحاليل"
+   ],
+   "kind": "center",
+   "clinics": [
+    {
+     "address": "أعلى عيادة د. ممدوح عدلي",
+     "phones": [
+      {
+       "number": "01009824116",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 195
+  },
+  {
+   "city": "أبوتشت",
+   "name": "د. ممدوح عدلي عبدالحفيظ",
+   "specialties": [
+    "أطفال",
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "",
+     "phones": [
+      {
+       "number": "01064981025",
+       "callable": true,
+       "flags": []
+      }
+     ],
+     "noaddr": true
+    }
+   ],
+   "tier": "guide",
+   "id": 196
+  }
+ ]
+}
