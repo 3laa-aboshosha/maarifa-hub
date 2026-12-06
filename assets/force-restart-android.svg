@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="رسم لموبايل أندرويد من الجنب فيه زرار رفع الصوت وزرار خفض الصوت وزرار التشغيل، والمطلوب الضغط على خفض الصوت والتشغيل مع بعض">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1b4d"/><stop offset="1" stop-color="#1b2a6b"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a4fb8"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+<marker id="ar" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0L12 6L0 12z" fill="#f87171"/></marker>
+<style>text{font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;direction:rtl}</style>
+</defs>
+<rect width="1200" height="700" rx="32" fill="url(#bg)"/>
+<g stroke="#60a5fa" stroke-opacity=".10" stroke-width="2"><path d="M60 140H1140M60 350H1140M60 560H1140M300 30V670M600 30V670M900 30V670"/></g>
+<!-- phone body, side view of right edge: front on left -->
+<g transform="translate(250 90)">
+<rect x="0" y="0" width="330" height="520" rx="46" fill="url(#body)" stroke="#7dd3fc" stroke-width="7"/>
+<rect x="26" y="34" width="278" height="452" rx="22" fill="#0b1230" stroke="#60a5fa" stroke-opacity=".5" stroke-width="3"/>
+<circle cx="165" cy="62" r="9" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="3"/>
+<g text-anchor="middle" fill="#e8eefc"><text x="165" y="240" font-size="40" font-weight="700">الموبايل</text><text x="165" y="292" font-size="40" font-weight="700" fill="#fca5a5">هنجّ</text></g>
+<g stroke="#7dd3fc" stroke-opacity=".5" stroke-width="5" stroke-linecap="round" fill="none"><path d="M120 350q45-30 90 0"/><path d="M135 378q30-18 60 0"/></g>
+<!-- buttons on right edge -->
+<rect x="324" y="110" width="16" height="70" rx="6" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="324" y="205" width="16" height="70" rx="6" fill="#fbbf24" stroke="#fde68a" stroke-width="3"/>
+<rect x="324" y="330" width="16" height="96" rx="6" fill="#fbbf24" stroke="#fde68a" stroke-width="3"/>
+</g>
+<!-- arrows -->
+<g stroke="#f87171" stroke-width="7" stroke-linecap="round" fill="none" marker-end="url(#ar)">
+<path d="M760 305H610"/>
+<path d="M760 466H610"/>
+</g>
+<!-- labels -->
+<g text-anchor="middle">
+<text x="945" y="205" font-size="30" fill="#94a3b8">رفع الصوت</text>
+<rect x="780" y="262" width="330" height="80" rx="18" fill="#fbbf24"/><text x="945" y="316" font-size="40" font-weight="800" fill="#0b1230" text-anchor="middle">خفض الصوت</text>
+<rect x="780" y="425" width="330" height="80" rx="18" fill="#fbbf24"/><text x="945" y="479" font-size="40" font-weight="800" fill="#0b1230" text-anchor="middle">زرار التشغيل</text>
+</g>
+<g text-anchor="middle">
+<text x="945" y="395" font-size="46" font-weight="800" fill="#f87171">+</text>
+<rect x="700" y="560" width="490" height="70" rx="16" fill="#0b1230" stroke="#f87171" stroke-width="3"/>
+<text x="945" y="608" font-size="32" font-weight="700" fill="#fecaca">اضغطهم مع بعض حوالي ١٠ ثواني</text>
+</g>
+</svg>
