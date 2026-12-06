@@ -1,0 +1,62 @@
+name: publish-frtopic
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-frtopic
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *frtopic-publish*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = e1600f86a567112d7040f8dc14fbab0b5b036903c0ffae050fe4c32a5cf3a8c9
+          mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; exit 1; }; }
+          check index.html 8144df75c20587ec3ba12ff56afd586966d6b5526d1771c820c98104bd4282f7
+          check sitemap.xml 37811f12332ef8eda67cf94fddf210570d466e2ce4d30235464f401230dc02cb
+          check t/force-restart-frozen-android-phone/index.html 7a81917850d04ca2f0a910d011a6d009d5f4f9b73bf58fab7267cd57032e1fa8
+          check assets/force-restart-android.svg 560433a4b67378f7c8c833c36b20adce8c94086f405ac6e9877eb7a8c04112f1
+          check assets/og/force-restart-frozen-android-phone.jpg 28143bbd2590b33b82b4a810a6d2b8916712f423a75a40b5a942d7808dbbb638
+          echo bundle-ok
+      - name: Rollback branch, then write the files
+        run: |
+          set -euo pipefail
+          git config user.name "frtopic-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-frtopic-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          mkdir -p "$(dirname index.html)"; cp -v "$RUNNER_TEMP/d/index.html" index.html
+          mkdir -p "$(dirname sitemap.xml)"; cp -v "$RUNNER_TEMP/d/sitemap.xml" sitemap.xml
+          mkdir -p "$(dirname t/force-restart-frozen-android-phone/index.html)"; cp -v "$RUNNER_TEMP/d/t/force-restart-frozen-android-phone/index.html" t/force-restart-frozen-android-phone/index.html
+          mkdir -p "$(dirname assets/force-restart-android.svg)"; cp -v "$RUNNER_TEMP/d/assets/force-restart-android.svg" assets/force-restart-android.svg
+          mkdir -p "$(dirname assets/og/force-restart-frozen-android-phone.jpg)"; cp -v "$RUNNER_TEMP/d/assets/og/force-restart-frozen-android-phone.jpg" assets/og/force-restart-frozen-android-phone.jpg
+          test "$(sha256sum index.html | cut -d' ' -f1)" = 8144df75c20587ec3ba12ff56afd586966d6b5526d1771c820c98104bd4282f7
+          test "$(sha256sum sitemap.xml | cut -d' ' -f1)" = 37811f12332ef8eda67cf94fddf210570d466e2ce4d30235464f401230dc02cb
+          test "$(sha256sum t/force-restart-frozen-android-phone/index.html | cut -d' ' -f1)" = 7a81917850d04ca2f0a910d011a6d009d5f4f9b73bf58fab7267cd57032e1fa8
+          test "$(sha256sum assets/force-restart-android.svg | cut -d' ' -f1)" = 560433a4b67378f7c8c833c36b20adce8c94086f405ac6e9877eb7a8c04112f1
+          test "$(sha256sum assets/og/force-restart-frozen-android-phone.jpg | cut -d' ' -f1)" = 28143bbd2590b33b82b4a810a6d2b8916712f423a75a40b5a942d7808dbbb638
+          echo files-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-frtopic.yml
+          git add -- index.html sitemap.xml t/force-restart-frozen-android-phone/index.html assets/force-restart-android.svg assets/og/force-restart-frozen-android-phone.jpg
+          git commit -m "موضوع جديد: إعادة تشغيل إجبارية لموبايل أندرويد هنج"
+          git push origin HEAD:main
