@@ -1,0 +1,55 @@
+name: publish-pages64
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-pages64
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *p64-publish*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 824e06d35ccf70e356a5d002460b8588e25d11abcb3cd21a8f2a3470264a1cb4
+          mkdir -p "$RUNNER_TEMP/u"
+          unzip -q "$zip" -d "$RUNNER_TEMP/u"
+          cd "$RUNNER_TEMP/u"
+          test "$(sha256sum get/doctors/index.html | cut -d' ' -f1)" = 9775c45dbeca2a04b007bbf1c531dda5325dfe4044ebcb6732f0c4385b29d271
+          test "$(sha256sum apps/index.html | cut -d' ' -f1)" = 805b86b0b15717fe38f8c508fe61c246d9b712fa155df2087137871fd77d7d1c
+          test "$(sha256sum doctors-app/version.json | cut -d' ' -f1)" = ab898f0c12713e842d68c66143c0ea2910fc99cbdcd4fc1ebddd644a785644dd
+          python3 -c "import json;d=json.load(open('doctors-app/version.json'));assert d['version']=='0.6.4' and d['build_number']=='28', d"
+          grep -q 'href="doctors-0.6.4.apk"' get/doctors/index.html
+          grep -q '71dc1ed59302b923425a68419446f81f041bbb560205a410e8f9894996134799' get/doctors/index.html
+          echo bundle-ok
+      - name: Rollback branch, then write the files
+        run: |
+          set -euo pipefail
+          git config user.name "update-files-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-pages64-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          cp -v "$RUNNER_TEMP/u/get/doctors/index.html" get/doctors/index.html
+          cp -v "$RUNNER_TEMP/u/apps/index.html" apps/index.html
+          cp -v "$RUNNER_TEMP/u/doctors-app/version.json" doctors-app/version.json
+          test "$(sha256sum get/doctors/index.html | cut -d' ' -f1)" = 9775c45dbeca2a04b007bbf1c531dda5325dfe4044ebcb6732f0c4385b29d271
+          echo files-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-pages64.yml
+          git add -- get/doctors/index.html apps/index.html doctors-app/version.json
+          git commit -m "دليل الأطباء 0.6.4: صفحة التحميل والبطاقة والنسخة"
+          git push origin HEAD:main
