@@ -1,0 +1,56 @@
+name: publish-docpage
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-docpage
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *docpage-publish*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = f1b8f1ba128033851d0bd59a2521eda79358ea516f4fb35c56767d7fdb95f04e
+          mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; echo "got  $got"; echo "want $2"; exit 1; }; }
+          check get/doctors/index.html d5d70e0ea1a66fc03aab8f2f9523525c3028078da6980364b3a71e264b7de470
+          check get/doctors/2-shot-list.jpg aca10f23a272bb06746878937e9ed747969b486676c0c98225ee9114c056995a
+          check get/doctors/3-shot-detail.jpg 2839782dc1967a1ffb55ae10a49e9c6d87df1d9175689db97fa34b8d032d733d
+          check get/doctors/4-shot-about.jpg 69e4e63c84ec6e7df8cdaa0171573446a2ff96de61fa37f2182935e372f79382
+          echo bundle-ok
+      - name: Rollback branch, then write the files
+        run: |
+          set -euo pipefail
+          git config user.name "docpage-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-docpage-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          for f in index.html 2-shot-list.jpg 3-shot-detail.jpg 4-shot-about.jpg; do cp -v "$RUNNER_TEMP/d/get/doctors/$f" "get/doctors/$f"; done
+          test "$(sha256sum get/doctors/index.html | cut -d' ' -f1)" = d5d70e0ea1a66fc03aab8f2f9523525c3028078da6980364b3a71e264b7de470
+          test "$(sha256sum get/doctors/2-shot-list.jpg | cut -d' ' -f1)" = aca10f23a272bb06746878937e9ed747969b486676c0c98225ee9114c056995a
+          test "$(sha256sum get/doctors/3-shot-detail.jpg | cut -d' ' -f1)" = 2839782dc1967a1ffb55ae10a49e9c6d87df1d9175689db97fa34b8d032d733d
+          test "$(sha256sum get/doctors/4-shot-about.jpg | cut -d' ' -f1)" = 69e4e63c84ec6e7df8cdaa0171573446a2ff96de61fa37f2182935e372f79382
+          echo files-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-docpage.yml
+          git add -- get/doctors/index.html get/doctors/2-shot-list.jpg get/doctors/3-shot-detail.jpg get/doctors/4-shot-about.jpg
+          git commit -m "دليل الأطباء: تحديث الأرقام والنصوص وصور الشاشات"
+          git push origin HEAD:main
