@@ -1,0 +1,50 @@
+name: publish-d64
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-d64
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *d64-publish*.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 2e2f40c7c13dc5c88fd23913a037da7828cd38bd2203eae8fbea310f24a0081e
+          mkdir -p "$RUNNER_TEMP/u"
+          unzip -q "$zip" -d "$RUNNER_TEMP/u"
+          cd "$RUNNER_TEMP/u"
+          test "$(sha256sum medapp-latest.json | cut -d' ' -f1)" = deb5dc8adaa8b49003311ccea828cf38a12757cd571b4c4ed40532b4b56f2415
+          test "$(sha256sum get/doctors/doctors-0.6.4.apk | cut -d' ' -f1)" = 71dc1ed59302b923425a68419446f81f041bbb560205a410e8f9894996134799
+          python3 -c "import json;d=json.load(open('medapp-latest.json'));assert d['versionCode']==28 and d['versionName']=='0.6.4' and d['url']=='https://maarifa.rweb.site/get/doctors/doctors-0.6.4.apk', d"
+          echo bundle-ok
+      - name: Rollback branch, then write the files
+        run: |
+          set -euo pipefail
+          git config user.name "update-files-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-d64-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          cp -v "$RUNNER_TEMP/u/medapp-latest.json" medapp-latest.json
+          cp -v "$RUNNER_TEMP/u/get/doctors/doctors-0.6.4.apk" get/doctors/doctors-0.6.4.apk
+          echo files-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-d64.yml
+          git add -- medapp-latest.json get/doctors/doctors-0.6.4.apk
+          git commit -m "دليل الأطباء 0.6.4: ملف التحديث والنسخة"
+          git push origin HEAD:main
