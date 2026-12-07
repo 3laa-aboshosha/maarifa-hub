@@ -1,0 +1,81 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الويندوز مش شايف الهارد في شاشة التسطيب؟ إيه حكاية RAID وAHCI | موسوعة المعرفة</title>
+<meta name="description" content="ليه القرص مش بيظهر في شاشة تسطيب ويندوز على لاب حديث، وإيه الطريقتين اللي بيحلّوا المشكلة: تعريف Intel RST أو التحويل لـAHCI، وإمتى التحويل يبقى خطر.">
+<link rel="canonical" href="https://maarifa.rweb.site/t/windows-setup-no-drive-raid-ahci/">
+<link rel="icon" href="../../assets/1-appicon192.png">
+<meta property="og:type" content="article"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="موسوعة المعرفة">
+<meta property="og:title" content="الويندوز مش شايف الهارد في شاشة التسطيب؟ إيه حكاية RAID وAHCI"><meta property="og:description" content="ليه القرص مش بيظهر في شاشة تسطيب ويندوز على لاب حديث، وإيه الطريقتين اللي بيحلّوا المشكلة: تعريف Intel RST أو التحويل لـAHCI، وإمتى التحويل يبقى خطر."><meta property="og:url" content="https://maarifa.rweb.site/t/windows-setup-no-drive-raid-ahci/">
+<meta property="og:image" content="https://maarifa.rweb.site/assets/og/windows-setup-no-drive-raid-ahci.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="960"><meta property="og:image:height" content="600"><meta name="twitter:image" content="https://maarifa.rweb.site/assets/og/windows-setup-no-drive-raid-ahci.jpg">
+<meta name="theme-color" content="#0b1230">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "الويندوز مش شايف الهارد في شاشة التسطيب؟ إيه حكاية RAID وAHCI", "description": "ليه القرص مش بيظهر في شاشة تسطيب ويندوز على لاب حديث، وإيه الطريقتين اللي بيحلّوا المشكلة: تعريف Intel RST أو التحويل لـAHCI، وإمتى التحويل يبقى خطر.", "image": ["https://maarifa.rweb.site/assets/og/windows-setup-no-drive-raid-ahci.jpg"], "inLanguage": "ar", "mainEntityOfPage": "https://maarifa.rweb.site/t/windows-setup-no-drive-raid-ahci/"}</script>
+<style>body{margin:0;background:#050a18;color:#e8eefc;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9}main{max-width:760px;margin:0 auto;padding:20px 16px 40px}a{color:#60a5fa}h1{font-size:26px;line-height:1.5}h2{font-size:20px;border-right:4px solid #3b82f6;padding-right:10px;margin-top:28px}img.hero{max-width:100%;border-radius:12px;background:#fff}.open{display:block;text-align:center;margin:14px 0;padding:14px 18px;border-radius:14px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none}img.hero{display:block;width:100%;height:auto}video{width:100%;border-radius:12px;background:#000;display:block}figure{margin:14px 0}ul{padding-right:20px}footer{margin-top:30px;color:#8b9bc4;font-size:13px}</style></head><body><main>
+<p><a href="../../">موسوعة المعرفة</a> › الكمبيوتر 💻</p>
+<h1>الويندوز مش شايف الهارد في شاشة التسطيب؟ إيه حكاية RAID وAHCI</h1>
+<img class="hero" src="https://maarifa.rweb.site/assets/og/windows-setup-no-drive-raid-ahci.jpg" alt="الويندوز مش شايف الهارد في شاشة التسطيب؟ إيه حكاية RAID وAHCI" width="960" height="600">
+<p><a class="open" href="../../#/t/windows-setup-no-drive-raid-ahci">اقرأ الموضوع كامل بالصور في الموسوعة ←</a></p>
+<p>شاشة اختيار القرص في تسطيب ويندوز بتبقى فاضية على لاب توب جديد، والهارد شغال وباين في البايوس. الحاجة اللي بتعمل المشكلة اسمها وضع التخزين: الجهاز بيكون على RAID، وتعريف التخزين اللي ويندوز محتاجه مش موجود في فلاشة التسطيب. الصفحة دي فيها الطريقتين اللي بيحلّوا المشكلة، والتحذير المهم قبل ما تغيّر الإعداد، من صفحات ديل ومايكروسوفت الرسمية.</p>
+<h2>شرح بالفيديو 🎬</h2>
+<figure><video controls playsinline preload="metadata" poster="../../assets/rst-ahci-poster.jpg" src="../../assets/rst-ahci-explainer.mp4"></video></figure>
+<h2>المشكلة: القايمة فاضية والهارد سليم 🧐</h2>
+<p>ديل بتقول إن معالجات إنتل من الجيل 11 (Tiger Lake) و12 (Alder Lake) و13 (Raptor Lake) و14 (Arrow Lake) بتستخدم تقنية Intel VMD، ولما تسطّب ويندوز 10 أو 11 من فلاشة عادية (Retail أو Media Creation Tool) لازم تحمّل تعريف Intel Rapid Storage Technology عشان تقدر تسطّب.</p>
+<p>ونفس المشكلة مش بتحصل لو رجّعت الويندوز بأداة Dell OS Recovery Tool أو بـSupportAssist OS Recovery، لأن التعريف بيكون جوه الصورة.</p>
+<p>لو الهارد ظاهر في البايوس ومش ظاهر في شاشة التسطيب، فده مش عيب هارد. ده تعريف ناقص أو وضع تخزين مختلف.</p>
+<h2>إيه الفرق بين RAID وAHCI؟ ⚙️</h2>
+<ul><li>🔹 RAID On: بيستخدم تعريف Intel Rapid Storage Technology بدل تعريف ويندوز الأصلي، وديل بتقول إنه بيدّي أعلى أداء للقراءة والكتابة. وهو الوضع الافتراضي في أجهزة Latitude اللي بتطلع من المصنع.</li></ul>
+<ul><li>🔹 AHCI: بيستخدم تعريف ويندوز الأصلي، ومش محتاج تعريف في شاشة التسطيب.</li></ul>
+<ul><li>🔹 في أجهزة إنتل الجديدة الإعداد ده اسمه SATA/NVMe Operation، وفي الأجهزة الأقدم اسمه SATA Operation ومكانه في System Configuration.</li></ul>
+<p>ديل بتنصح إنك تتأكد من الوضع الافتراضي لجهازك من دليل الموديل على صفحة الدعم، لأن الأوضاع بتختلف من موديل لموديل.</p>
+<h2>الحل الأول: تحميل تعريف Intel RST في شاشة التسطيب 💾</h2>
+<p>ده الطريق اللي بتحافظ بيه على إعدادات المصنع. محتاج تنزّل التعريف وتفك الضغط بتاعه على فلاشة التسطيب قبل ما تبدأ.</p>
+<p>1. ادخل على dell.com/support واكتب الـService Tag بتاع جهازك واضغط بحث.</p>
+<p>2. افتح Drivers &amp; Downloads واختار قسم Storage، وهتلاقي تعريف Intel Rapid Storage Technology Driver.</p>
+<p>3. نزّل التعريف، وشغّل ملف الـEXE، واضغط Extract، واختار فلاشة التسطيب عشان الملفات تتفك عليها.</p>
+<p>4. وصل الفلاشة بالجهاز وابدأ تسطيب ويندوز لحد شاشة «وين تحب تسطّب ويندوز؟».</p>
+<p>5. اضغط Load driver، وبعدين OK، وبعدين Browse، واختار الفولدر اللي فيه التعريف.</p>
+<p>6. لو المعالج جيل 11 أو أحدث: افتح فولدر VMD واختار اللي جواه f6vmdflpy-x64. ولو جيل 10 أو أقدم: افتح فولدر F6 واختار f6flpy-x64.</p>
+<p>7. اختار Intel RST VMD Controller واضغط Next، وبعد ما التعريف يتركب القرص هيظهر في القايمة.</p>
+<p>لو مفيش تعريفات ظاهرة في القايمة، شيل علامة «Hide drivers that aren't compatible with this computer's hardware» وجرب تاني، ديل بتقول كده في صفحة تعريف الـF6.</p>
+<h2>الحل التاني: التحويل لـAHCI من الـBIOS 🔧</h2>
+<p>ده أسرع ومحتاجش تنزّل أي حاجة، بس بيفيد في التركيب الجديد بس. التحذير في القسم اللي بعده.</p>
+<p>1. وأنت بتفتح الجهاز دوس F2 كذا مرة لحد ما تدخل البايوس.</p>
+<p>2. روح على Storage، وبعدين SATA/NVMe Operation.</p>
+<p>3. غيّرها من RAID On لـAHCI/NVMe.</p>
+<p>4. اضغط Apply changes، وبعدين Exit، ووافق على الحفظ.</p>
+<p>5. دوس F12 عشان تفتح قايمة الإقلاع، واختار الفلاشة.</p>
+<p>6. هتلاقي القرص ظاهر في شاشة التسطيب من غير أي تعريف.</p>
+<p>في أجهزة ديل اللي اتصنعت قبل 2021، الإعداد ده اسمه SATA Operation ومكانه System Configuration مش Storage. ديل بتشرح الفرق ده في فيديو الدعم بتاعها.</p>
+<h2>قبل ما تغيّر: التحذير المهم ⚠️</h2>
+<p><strong>لو فيه ويندوز متسطّب بالفعل على وضع RAID، وغيّرت لـAHCI من غير تحضير، الجهاز مش هيقوم، وهتطلع شاشة زرقا INACCESSIBLE_BOOT_DEVICE (0x7B).</strong></p>
+<p>ديل بتقول في صفحة الدعم إن الخطأ ده بيحصل لما وضع التخزين في البايوس يبقى مختلف عن الوضع اللي الويندوز اتسطّب عليه، والحل إنك ترجّع الإعداد زي ما كان، أو تسطّب الويندوز من جديد على الوضع الجديد.</p>
+<p>يعني الطريقة السريعة دي للتركيب الجديد بس. لو عندك ويندوز شغال وعايز تحوّل، شوف القسم اللي بعده.</p>
+<h2>لو عندك ويندوز متسطّب بالفعل: الطريق الآمن 🛟</h2>
+<p>ديل كاتبة خطوات للتحويل بعد التسطيب، وفكرتها إنك تدخّل الويندوز على الوضع الآمن عشان تعريف التخزين الجديد يتسطّب، وبعدها ترجع للوضع العادي.</p>
+<p>1. اقفل BitLocker أو وقّفه مؤقتًا قبل أي تغيير في البايوس. مايكروسوفت بتنبه إنك هتحتاج مفتاح الاسترداد لو الجهاز مشفّر.</p>
+<p>2. شغّل الجهاز واقفله من زرار الباور 3 مرات ورا بعض لحد ما ويندوز يدخل على Automatic Repair، وبعدين اختار Advanced options.</p>
+<p>3. اختار Startup Settings، وبعدين Restart، وبعد كده اختار Enable Safe Mode with Networking.</p>
+<p>4. وأنت في الوضع الآمن، غيّر وضع التخزين في البايوس لـAHCI، وارجع كمّل الإقلاع على الوضع الآمن.</p>
+<p>5. سطّب تعريف Intel RST (أو تعريف الـRAID) وأنت في الوضع الآمن.</p>
+<p>6. افتح Command Prompt بصلاحية Administrator واكتب bcdedit /deletevalue {current} safeboot، وبعدين اعمل ريستارت.</p>
+<p><strong>ديل بتقول إن تغيير وضع التخزين بيتطلب تسطيب ويندوز جديد على نفس الوضع. فلو الخطوات دي مش مظبوطة معاك، الأسهل إنك تسطّب من جديد على الوضع اللي انت عايزه.</strong></p>
+<h2>إمتى تسيبها RAID؟ 🤔</h2>
+<ul><li>🔹 لو عندك أكتر من قرص في مصفوفة RAID شغالة، أو إعدادات مصنع مش عايز تغيّرها.</li></ul>
+<ul><li>🔹 لو عندك نظامين على نفس الجهاز (Dual boot) وأحدهم متسطّب على RAID.</li></ul>
+<ul><li>🔹 لو عايز أداء التعريف الأصلي اللي ديل بتتكلم عنه.</li></ul>
+<p>في الحالات دي الحل هو تعريف Intel RST، وبتحتاجه كمان بعد التسطيب عشان ويندوز يفضل شايف الكنترولر صح.</p>
+<h2>حاجات تتأكد منها قبل ما تبدأ ✅</h2>
+<ul><li>🔹 فلاشة التسطيب لازم تكون متوافقة مع وضع الإقلاع (UEFI/GPT)، ديل بتحط ده من أسباب إن مفيش قرص يظهر.</li></ul>
+<ul><li>🔹 خد نسخة احتياطية من أي حاجة مهمة، لأن التسطيب الجديد بيمسح القرص.</li></ul>
+<ul><li>🔹 اتأكد من الوضع الافتراضي لجهازك من دليل الموديل على صفحة دعم ديل.</li></ul>
+<h2>خلاصة 📝</h2>
+<p>القايمة الفاضية في شاشة التسطيب مش معناها إن الهارد بايظ. يا تحمّل تعريف Intel RST في شاشة التسطيب وتفضل على RAID، يا تحوّل لـAHCI من البايوس قبل التركيب الجديد. والتحويل بعد التسطيب ليه طريق آمن، ومتعملهوش من غير تحضير.</p>
+<h2>المصادر 📚</h2>
+<p><a href="https://www.dell.com/support/kbdoc/en-us/000188116/intel-11th-generation-processors-no-drives-can-be-found-during-windows-10-installation" target="_blank" rel="noopener">ديل: أجهزة معالجات إنتل جيل 11 و12 و13 و14 ومفيش أقراص في تسطيب ويندوز</a></p>
+<p><a href="https://www.dell.com/support/kbdoc/en-us/000216532/changing-the-storage-controller-mode-causes-windows-blue-screen-with-inaccessible-boot-device-error" target="_blank" rel="noopener">ديل: تغيير وضع التخزين بيسبب شاشة زرقا INACCESSIBLE_BOOT_DEVICE</a></p>
+<p><a href="https://www.dell.com/support/kbdoc/en-us/000183948/latitude-systems-shipped-with-default-raid-on-mode-from-the-factory" target="_blank" rel="noopener">ديل: أجهزة بتطلع من المصنع على وضع RAID On</a></p>
+<p><a href="https://www.dell.com/support/kbdoc/en-us/000148150/how-to-install-the-storage-controller-f6-driver-during-the-windows-installation-setup-process" target="_blank" rel="noopener">ديل: تركيب تعريف الـF6 وقت تسطيب ويندوز</a></p>
+<p><a href="https://www.dell.com/support/kbdoc/en-us/000132969/how-to-load-intel-rapid-storage-technology-driver-to-install-os-on-nvme-memory" target="_blank" rel="noopener">ديل: تحميل تعريف Intel Rapid Storage لأقراص NVMe</a></p>
+<p><a href="https://www.dell.com/support/contents/en-us/videos/videoplayer/ensure-boot-settings-and-sata-operation-are-properly-configured/6176628951001" target="_blank" rel="noopener">ديل: إعدادات الإقلاع وSATA Operation</a></p>
+<p><a href="https://support.microsoft.com/en-us/windows/experience/startup-boot/windows-startup-settings" target="_blank" rel="noopener">مايكروسوفت: إعدادات بدء تشغيل ويندوز (الوضع الآمن ومفتاح BitLocker)</a></p>
+<footer><a href="../../">كل المواضيع</a></footer>
+</main></body></html>
