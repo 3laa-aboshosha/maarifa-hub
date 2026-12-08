@@ -19,7 +19,7 @@ jobs:
       - name: Unpack and verify the bundle
         run: |
           set -euo pipefail
-          zip=$(ls -1 *doctorsweb65-publish*.zip | head -1)
+          zip=$(ls -1 *.zip | head -1)
           echo "bundle: $zip"
           test "$(sha256sum "$zip" | cut -d' ' -f1)" = 2c0f60f3b5b30a08dc3b19e6c7678f7636e320f18c111840b61a9a8be909be5d
           rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
