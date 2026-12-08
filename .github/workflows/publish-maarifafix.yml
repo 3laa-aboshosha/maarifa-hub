@@ -1,0 +1,48 @@
+name: publish-maarifafix
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-maarifafix
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 03e357040298c6788a4357799121fa391df60fe14b69dd852ea5b29b0743050a
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          test "$(sha256sum "$RUNNER_TEMP/d/index.html" | cut -d' ' -f1)" = 0d025574abfd4516106df67e29c0df3e2169ca19944c360637ff61d1c9aff27a
+          echo bundle-ok
+      - name: Rollback branch, then replace index.html
+        run: |
+          set -euo pipefail
+          git config user.name "maarifafix-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-maarifafix-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          cp -v "$RUNNER_TEMP/d/index.html" index.html
+          test "$(sha256sum index.html | cut -d' ' -f1)" = 0d025574abfd4516106df67e29c0df3e2169ca19944c360637ff61d1c9aff27a
+          echo file-ok
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-maarifafix.yml
+          git add index.html
+          git commit -m "موسوعة المعرفة: فتح الموضوع والأدوات على أول المحتوى بدل ما ينزل تحت الهيدر"
+          git push origin HEAD:main
