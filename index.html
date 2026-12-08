@@ -1161,4 +1161,29 @@ window.addEventListener("hashchange",show);show();
   if(document.readyState==='loading')addEventListener('DOMContentLoaded',apply);else apply();
 })();
 </script>
+<script>
+/* Choosing a category (a nav button, a section card or a chip) brings the filtered
+   topic list to the top of the screen, so the topics are the first thing you see. */
+(function(){
+  function listTop(){
+    var s=document.getElementById('secHead'), g=document.getElementById('grid');
+    var t=(s&&s.offsetParent!==null)?s:((g&&g.offsetParent!==null)?g:null);
+    if(!t)return null;
+    return t.getBoundingClientRect().top+window.scrollY;
+  }
+  function pin(){
+    var y=listTop(); if(y==null)return;
+    var h=document.documentElement, p=h.style.scrollBehavior;
+    h.style.scrollBehavior='auto'; window.scrollTo(0,y); h.style.scrollBehavior=p;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-c]');
+    if(!b)return;
+    if(/^#\/(t\/|quiz|scam|adhkar|checklist|password|leak|call|nasba)/.test(location.hash))return;
+    if(b.dataset.c==='الكل'){requestAnimationFrame(function(){window.scrollTo(0,0)});return;}
+    requestAnimationFrame(pin);
+    [90,260,600,1300].forEach(function(t){setTimeout(pin,t)});
+  });
+})();
+</script>
 </body></html>
