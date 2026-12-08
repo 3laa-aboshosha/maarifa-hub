@@ -6,7 +6,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"موسوعة المعرفة","url":"https://maarifa.rweb.site/","inLanguage":"ar"}</script><link rel="stylesheet" href="assets/1-site-font.css"><link rel="stylesheet" href="assets/2-footer-font.css"><style>
 :root{--bg:#050a18;--panel:#0b1330;--panel2:#0f1a3d;--line:#1b2a57;--ink:#e8eefc;--mut:#8b9bc4;--acc:#3b82f6;--acc2:#60a5fa}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-anchor:none}
 body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#102455 0,transparent 60%),var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 svg{display:block}
 a{color:inherit;text-decoration:none}
@@ -448,12 +448,27 @@ function renderTopic(x){
  const body=x.blocks.filter((b,k)=>!(k===0&&b[0]==="img"&&!x.img&&TART[x.id]&&/\.svg$/.test(b[1]))).map(b=>b[0]==="lap"?lapHtml(b):b[0]==="h"?`<h3>${esc(b[1])}</h3>`:b[0]==="s"?`<div class="step"><span class="num">${b[1]}</span><p>${lk(esc(b[2]))}</p></div>`:b[0]==="b"?`<p class="bul">${lk(esc(b[1]))}</p>`:b[0]==="n"?`<p class="note">${lk(esc(b[1]))}</p>`:b[0]==="w"?`<p class="note warn">${lk(esc(b[1]))}</p>`:b[0]==="img"?`<figure class="media"><img src="${b[1]}" alt="${b[2]}" loading="lazy"></figure>`:b[0]==="vid"?`<figure class="media"><video controls playsinline preload="metadata" poster="${b[2]}" src="${b[1]}"></video></figure>`:b[0]==="lnk"?`<a class="applink" href="${b[2]}" target="_blank" rel="noopener">🔗 ${esc(b[1])}<small dir="ltr">${b[2].replace("https://","")}</small></a>`:b[0]==="l"?`<a class="applink" href="${b[2]}" target="_blank" rel="noopener">⬇ ${esc(b[1])}<small dir="ltr">${b[2].replace("https://","")}</small></a>`:`<p>${lk(esc(b[1]))}</p>`).join("");
  $("art").innerHTML=`<a class="back" href="#">${arrow.replace("M19 12H5M12 19l-7-7 7-7","M5 12h14M12 5l7 7-7 7")} الرجوع للرئيسية</a><span class="ctag" style="--g:${G[x.c]}">${x.c}</span><div class="banner">${esc(x.banner)}</div><h1 class="at">${esc(x.t)}</h1><button type="button" class="cpl" data-cp="${x.id}">انسخ رابط الموضوع</button>${(!x.img&&TART[x.id])?`<div class="hart"><img src="assets/art/${TART[x.id]}" alt="${esc(x.t)}" decoding="async"></div>`:""}${x.img?`<figure class="phfig"><img src="${x.img}" alt="${esc(x.t)}" decoding="async"><figcaption>الصورة: <a href="${x.icu}" target="_blank" rel="noopener">${esc(x.ic)}</a></figcaption></figure>`:""}<div class="abody">${body}</div>${x.pray?`<div class="pray">${esc(x.pray)}</div>`:""}<a class="back" href="#">${arrow.replace("M19 12H5M12 19l-7-7 7-7","M5 12h14M12 5l7 7-7 7")} الرجوع للرئيسية</a>`;
 }
+/* Every page here (topics, tools, quizzes) swaps its content into #art, which sits
+   below the site header, the nav and the tools panel. With
+   html{scroll-behavior:smooth}, scrolling the window back to 0 animated the page
+   upwards and stopped on the home header, so the content you asked for opened
+   below the fold. Jump straight to the content's own first line instead, and hold
+   that position while fonts and images above it settle. */
+let lastJump=0,userScrolled=false;
+["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,()=>{userScrolled=true},{passive:true}));
+function jumpToY(y){const h=document.documentElement,p=h.style.scrollBehavior;h.style.scrollBehavior="auto";void getComputedStyle(h).scrollBehavior;window.scrollTo(0,y);if(Math.abs(window.scrollY-y)>1){try{window.scrollTo({top:y,left:0,behavior:"instant"})}catch(_){}}h.style.scrollBehavior=p}
+function contentTop(){const a=$("art");return (a&&!a.hidden)?a.getBoundingClientRect().top+window.scrollY:0}
+function pinContent(){if(userScrolled||Date.now()-lastJump>1500)return;jumpToY(contentTop())}
+window.jumpContent=function(){jumpToY(contentTop());lastJump=Date.now();userScrolled=false;requestAnimationFrame(pinContent)};
+addEventListener("load",pinContent);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pinContent);
+
 function route(){
  const m=location.hash.match(/^#\/t\/(.+)$/),x=m&&topics.find(t=>t.id===decodeURIComponent(m[1]));
  const show=!!x;
  $("art").hidden=!show;$("secHead").hidden=show;$("grid").hidden=show;vis();
  if(show){renderTopic(x);document.title=x.t+" | موسوعة المعرفة"}else document.title="موسوعة المعرفة";
- window.scrollTo(0,0);
+ window.jumpContent();
 }
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-cp]");if(!b)return;const u=location.origin+location.pathname.replace(/[^\/]*$/,"")+"t/"+b.dataset.cp+"/";let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch(_){const ta=document.createElement("textarea");ta.value=u;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(_){}ta.remove()}const o=b.textContent;b.textContent=ok?"اتنسخ":"مقدرتش أنسخ";setTimeout(()=>{b.textContent=o},2000)});window.addEventListener("hashchange",route);
 function go(c){cur=c;$("nav").classList.remove("open");if(location.hash){location.hash=""}else route();render()}
@@ -537,7 +552,7 @@ function show(){
  $("pwGo").onclick=gen;
  $("pwCp").onclick=async()=>{const v=$("pwRes").dataset.v;try{await navigator.clipboard.writeText(v);$("pwCp").textContent="اتنسخ ✅"}catch(e){const ta=document.createElement("textarea");ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");$("pwCp").textContent="اتنسخ ✅"}catch(_){}ta.remove()}};
  refresh();
- window.scrollTo(0,0);
+ window.jumpContent();
 }
 window.addEventListener("hashchange",show);show();
 })();
@@ -588,14 +603,14 @@ function result(){
  $("quizBox").innerHTML=`<div class="qscore"><div class="qring" style="--p:${score/n*100}"><span><b>${ar(score)}</b><small>من ${ar(n)}</small></span></div><h2>${lvl[0]}</h2><p>${lvl[1]}</p></div>${wrong.length?`<h3>راجع الأسئلة اللي غلطت فيها</h3>${miss}`:""}<h3>مواضيع تفيدك في الموقع</h3><div class="qlinks">${TIPS.map(t=>`<a href="#/t/${t[0]}">${E(t[1])}</a>`).join("")}</div><div class="qact"><button type="button" class="qnext" id="qa">أعد الاختبار</button><button type="button" class="qshare" id="qs">شارك نتيجتك</button></div><p class="qnote">الاختبار للتوعية العامة ومش بيحفظ أي بيانات عنك.</p>`;
  $("qa").onclick=start;
  $("qs").onclick=async()=>{const t=`جبت ${ar(score)} من ${ar(n)} في «اختبر أمانك» على موسوعة المعرفة. جرّب انت كمان:`,u=location.origin+location.pathname+"#/quiz";try{if(navigator.share)await navigator.share({title:"اختبر أمانك",text:t,url:u});else{await navigator.clipboard.writeText(t+" "+u);$("qs").textContent="اتنسخ الرابط ✅"}}catch(e){}};
- window.scrollTo(0,0);
+ window.jumpContent();
 }
 function show(){
  if(location.hash!=="#/quiz")return;
  $("art").hidden=false;$("secHead").hidden=true;$("grid").hidden=true;$("hero").hidden=true;$("cover").hidden=true;
  $("art").innerHTML=`<a class="back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> الرجوع للرئيسية</a><div class="banner">🛡️ اختبار سريع</div><h1 class="at">اختبر أمانك</h1><p class="qintro">${ar(Q.length)} أسئلة سريعة عن كلمات السر والروابط المشبوهة والواي فاي. في الآخر هتعرف نتيجتك ونصايح تحميك.</p><div id="quizBox"></div>`;
  document.title="اختبر أمانك | موسوعة المعرفة";
- start();window.scrollTo(0,0);
+ start();window.jumpContent();
 }
 window.addEventListener("hashchange",show);show();
 })();
@@ -768,7 +783,7 @@ function show(){
  $("art").innerHTML=`<a class="back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> الرجوع للرئيسية</a><div id="adBox"></div>`;
  document.title="ركن الأذكار: الصباح والمساء والنوم | موسوعة المعرفة";
  tab="adhkar";view="grid";
- render();window.scrollTo(0,0);
+ render();window.jumpContent();
 }
 window.addEventListener("hashchange",hideTools);hideTools();
 window.addEventListener("hashchange",show);show();
@@ -942,7 +957,7 @@ function show(){
  $("scGo").onclick=()=>draw(analyze($("scIn").value));
  $("scClr").onclick=()=>{$("scIn").value="";$("scRes").innerHTML="";$("scIn").focus()};
  document.querySelectorAll(".scex button").forEach(b=>b.onclick=()=>{$("scIn").value=EX[+b.dataset.i][1];draw(analyze($("scIn").value))});
- window.scrollTo(0,0);
+ window.jumpContent();
 }
 window.__scamAnalyze=analyze;
 window.addEventListener("hashchange",show);show();
@@ -1003,7 +1018,7 @@ function page(){
   document.title=w.t+" | موسوعة المعرفة";
   $("art").innerHTML=`${back}<div class="banner">🛡️ نصبة الأسبوع · ${w.date}</div><h1 class="adh1">${E(w.t)}</h1><p class="scp">${E(w.s)}</p><div class="wks"><h2>إزاي بتتم؟</h2><ol>${w.how.map(x=>"<li>"+E(x)+"</li>").join("")}</ol></div><div class="wks"><h2>علامات تكشفها</h2>${L(w.signs)}</div><div class="wks ok"><h2>إزاي تتفاداها</h2>${L(w.avoid)}</div><div class="wks"><h2>لو وقعت فيها</h2>${L(w.fix)}</div><div class="wks"><h2>المصادر</h2><ul class="wksrc">${w.src.map(s=>`<li><a href="${E(s[1])}" target="_blank" rel="noopener noreferrer">${E(s[0])}</a></li>`).join("")}</ul><p class="wkn">الشرح مكتوب بكلامنا، ومأخوذ من المصادر دي.</p></div><a class="wkto" href="#/scam">جاتلك رسالة مشكوك فيها؟ جرّب «ده نصب؟»</a>`;
  }
- window.scrollTo(0,0);
+ window.jumpContent();
 }
 card();sync();
 window.addEventListener("hashchange",page);page();
@@ -1092,7 +1107,7 @@ function draw(){
 function show(){
  if(location.hash!=="#/checklist")return;
  $("art").hidden=false;$("secHead").hidden=true;$("grid").hidden=true;$("hero").hidden=true;$("cover").hidden=true;
- document.title="قائمة الأمان في 5 دقايق | موسوعة المعرفة";draw();window.scrollTo(0,0);
+ document.title="قائمة الأمان في 5 دقايق | موسوعة المعرفة";draw();window.jumpContent();
 }
 window.addEventListener("hashchange",show);show();
 })();
@@ -1104,7 +1119,7 @@ function show(){
  $("art").hidden=false;$("secHead").hidden=true;$("grid").hidden=true;$("hero").hidden=true;$("cover").hidden=true;
  document.title="هل بياناتي اتسربت؟ | موسوعة المعرفة";
  $("art").innerHTML='<a class="back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> الرجوع للرئيسية</a><div class="banner">🕵️ هل بياناتي اتسربت؟</div><h1 class="at">اتأكد بنفسك لو بياناتك ظهرت في تسريب</h1><p class="qintro">أي موقع بنعمل عليه حساب ممكن يتخترق، وبيانات المستخدمين زي الإيميل والباسورد تتسرب وتنتشر. في خدمة مجانية وموثوقة اسمها Have I Been Pwned بتجمع التسريبات المعروفة، وتقدر تدور فيها على إيميلك بنفسك في دقيقة.</p><p class="note">🔒 الصفحة دي شرح بس. مش هنطلب منك إيميل ولا باسورد، ومفيش أي فحص بيحصل هنا. الفحص بتعمله انت بنفسك على الموقع الرسمي.</p><h3>١) إزاي تفحص إيميلك؟ (دقيقة واحدة)</h3><p class="bul">١. افتح الموقع الرسمي من اللينك تحت.</p><p class="bul">٢. اكتب إيميلك في مربع البحث ودوس Check.</p><p class="bul">٣. استنى ثانية وهتظهرلك النتيجة فورًا.</p><a class="pwgen lkgo" href="https://haveibeenpwned.com/" target="_blank" rel="noopener" dir="ltr">haveibeenpwned.com ↗</a><h3>٢) إزاي تقرأ النتيجة؟</h3><p class="bul">• نتيجة خضرا "Good news - no pwnage found": إيميلك مش موجود في التسريبات المسجلة عندهم. خبر كويس، بس كمّل قراية تحت.</p><p class="bul">• نتيجة حمرا "Oh no - pwned!": إيميلك ظهر في تسريب أو أكتر. تحتها هتلاقي أسماء المواقع اللي اتسربت منها بياناتك، وتاريخ كل تسريب، ونوع البيانات اللي اتعرضت فيه (إيميل، باسورد، رقم تليفون... إلخ).</p><h3>٣) عاوز تفحص باسورد معين؟</h3><p class="bul">• نفس الموقع فيه خدمة تانية مجانية اسمها Pwned Passwords: تكتب الباسورد وتعرف لو ظهر قبل كده في أي تسريب معروف.</p><p class="bul">• الباسورد بيتبعت بشكل مجهول (مش بيتربط بيك ولا بيتخزن جنب أي بيانات شخصية)، وده مكتوب في الأسئلة الشائعة للموقع.</p><p class="bul">• لو الباسورد ظهر في النتائج: متستخدمهوش تاني أبدًا، ولو مستخدمه في أي مكان غيّره فورًا (تحذير الموقع نفسه).</p><a class="pwgen lkgo lkgo2" href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener" dir="ltr">haveibeenpwned.com/Passwords ↗</a><h3>ليه نثق في الموقع ده؟</h3><p class="bul">• خدمة مجانية هدفها إن الناس تقيّم خطر حساباتها بعد الاختراقات (من الأسئلة الشائعة للموقع).</p><p class="bul">• عمليات البحث مش بتتسجل عندهم، والاتصال مشفر (من الأسئلة الشائعة للموقع).</p><p class="bul">• التسريبات اللي عندهم متجمعة من اختراقات حقيقية معلنة، وكل تسريب متكتب فيه المصدر وتاريخه.</p><p class="bul">• إرشادات NIST الأمريكية لأمن الباسوردات بتوصي أصلًا بمقارنة الباسوردات بقواعد بيانات الباسوردات المسربة، وده اللي الخدمة دي بتعمله.</p><h3>يعني إيه "pwned" و"تسريب"؟</h3><p class="bul">• التسريب (breach): بيانات بتتعرض من نظام مش متأمن كفاية، غالبًا بسبب ثغرة أو ضعف في حماية الموقع.</p><p class="bul">• pwned كلمة من ثقافة الألعاب معناها إن حاجة "اتخترقت" أو حد سيطر عليها.</p><h3>لو طلع إيميلك في تسريب، اعمل إيه بالترتيب؟</h3><p class="bul">١. غيّر باسورد الحساب اللي اتسرب حالًا. عاوز باسورد قوي في ثانية؟ جرّب <a href="#/password">أداتنا من هنا</a>.</p><p class="bul">٢. لو مستخدم نفس الباسورد في مواقع تانية، غيّره فيها برضه. الباسورد المسروق بيقدر يوصل لحساباتك التانية لو معاد استخدامه (جوجل)، والمهاجمين بيجرّبوا الإيميل والباسورد المسربين على مواقع تانية تلقائيًا.</p><p class="bul">٣. فعّل التحقق بخطوتين على الحسابات المهمة زي الإيميل وفيسبوك وواتساب (جوجل).</p><p class="bul">٤. استخدم مدير كلمات مرور زي Google Password Manager أو تطبيق Passwords في الآيفون: بيعمل باسورد مختلف وقوي لكل حساب وبيحفظهم، وجوجل كمان بتنبهك لو باسورد محفوظ عندك اتنشر على الإنترنت (جوجل).</p><p class="bul">٥. خد بالك من رسائل النصب: بعد التسريبات ممكن توصلك رسائل تستخدم بياناتك عشان تكسب ثقتك. في شك في رسالة؟ جرّب أداة <a href="#/scam">"ده نصب؟"</a>.</p><p class="bul">٦. ارجع افحص كل فترة، أو فعّل خدمة Notify Me في نفس الموقع وهما يبعتولك تنبيه لو إيميلك ظهر في تسريب جديد.</p><h3>خد بالك</h3><p class="bul">• "مش موجود" مش معناها ضمان ١٠٠٪: الموقع بيدور بس في التسريبات المعروفة والمسجلة عنده، وتسريبات جديدة بتظهر كل فترة.</p><p class="bul">• مكتبنش في الموقع أي حاجة عنك: كل اللي فوق بتعمله انت على الموقع الرسمي مباشرة.</p><h3>المصادر</h3><div class="clsrc">'+SRCS.map(s=>'<div><a href="'+s[1]+'" target="_blank" rel="noopener" dir="ltr">'+s[0]+'</a></div>').join("")+'</div>';
- window.scrollTo(0,0);
+ window.jumpContent();
 }
 window.addEventListener("hashchange",show);show();
 })();
@@ -1116,7 +1131,7 @@ function show(){
  $("art").hidden=false;$("secHead").hidden=true;$("grid").hidden=true;$("hero").hidden=true;$("cover").hidden=true;
  document.title="رقم مش معروف بيتصل؟ | موسوعة المعرفة";
  $("art").innerHTML='<a class="back" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg> الرجوع للرئيسية</a><div class="banner">📞 نصيحة أمان</div><h1 class="at">رقم مش معروف بيتصل؟</h1><p class="qintro">كل يوم مكالمات من أرقام مش معروفة، والمتصل بيقول إنه من البنك أو شركة المحمول أو أي جهة رسمية. أغلبها نصب هدفه بياناتك أو فلوسك. هنا هتعرف تقول إيه ومتقولش إيه، خطوة بخطوة.</p><p class="note">🔒 الصفحة دي شرح بس: مفيش فيها أي أرقام تليفونات، ومش هنطلب منك أي بيانات.</p><h3>القاعدة اللي بتحل أغلب المشكلة</h3><p class="bul">• البنك المركزي بيأكد إن البنوك مبتطلبش من عملائها أي بيانات بنكية أو شخصية على التليفون ولا في رسائل ولا لينكات (البنك المركزي المصري).</p><p class="bul">• يعني أي متصل بيطلب رقم الكارت، أو تاريخ الانتهاء، أو الرقم السري اللي ورا الكارت، أو كود وصلك في رسالة، أو أي باسورد: يبقى مش من البنك. اقفل فورًا.</p><p class="bul">• نفس الكلام على شركات المحمول: مبيتصلوش يطلبوا أكواد ولا باسوردات.</p><h3>علامات إن المكالمة نصب</h3><p class="bul">• بيستعجلك ويخوّفك: "الحساب هيتقفل لو مردتش حالًا".</p><p class="bul">• بيطلب كود وصلك على موبايلك. ده كود حسابك انت، مش ليه.</p><p class="bul">• بيقولك كسبت جايزة أو ليك فلوس مستحقة، ومحتاج "تأكيد بياناتك" الأول.</p><p class="bul">• بيطلب منك تنزّل تطبيق أو تدوس على لينك هيبعتهولك.</p><p class="bul">• بيعرف اسمك أو بعض بياناتك؟ متطمنّش: البيانات بتتسرب، ومعرفته اسمك مش دليل إنه رسمي.</p><p class="bul">• الرقم الظاهر نفسه مش ضمان: الأرقام ممكن تتقلّد.</p><h3>أثناء المكالمة: قول إيه؟</h3><p class="bul">١. قول: "هكلمكم أنا على الرقم الرسمي" واقفل. الموظف الحقيقي هيتفهم، والنصاب هيتوتر.</p><p class="bul">٢. متديش أي كود ولا رقم سري ولا بيانات كارت، مهما كان السبب مقنع.</p><p class="bul">٣. متنفّذش أي تعليمات على موبايلك: لا تحميل تطبيق، لا دوس على لينك، وطبعًا لا تحويل فلوس "للتأكيد".</p><p class="bul">٤. متستحيش تقفل في وشه. البنك الحقيقي مش بيتضايق لما تتأكد.</p><h3>بعد ما تقفل</h3><p class="bul">١. كلم البنك أو شركة المحمول بنفسك على الرقم الرسمي (المكتوب على الكارت أو على موقعهم الرسمي) واسأل لو كانوا فعلًا محتاجينك.</p><p class="bul">٢. لو مدت أي بيانات قبل ما تاخد بالك: بلّغ البنك فورًا عشان يوقف الكارت ويأمّن الحساب، وغيّر باسورداتك المهمة.</p><p class="bul">٣. حذّر أهلك وصحابك، وخصوصًا الكبار منهم.</p><h3>خد بالك</h3><p class="bul">• الرد على مكالمة مجهولة لوحده مش بيسرق بياناتك: الخطر في المعلومة اللي بتقولها، مش في الرد نفسه (الجهاز القومي لتنظيم الاتصالات).</p><p class="bul">• وصلتك رسالة بعد مكالمة زي دي ومش متأكد منها؟ جرّب أداة <a href="#/scam">"ده نصب؟"</a>.</p><h3>المصادر</h3><div class="clsrc">'+SRCS.map(s=>'<div><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a></div>').join("")+'</div>';
- window.scrollTo(0,0);
+ window.jumpContent();
 }
 window.addEventListener("hashchange",show);show();
 })();
