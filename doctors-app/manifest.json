@@ -1,39 +1,37 @@
 {
-  "id": "/doctors-app/",
-  "name": "دليل الأطباء",
-  "short_name": "دليل الأطباء",
-  "description": "دليل أطباء ومراكز طبية في قنا: أبوتشت ونجع حمادي",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "/doctors-app/",
-  "scope": "/doctors-app/",
-  "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#0F1514",
-  "theme_color": "#0F1514",
-  "prefer_related_applications": false,
-  "icons": [
-    {
-      "src": "icons/Icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/Icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/Icon-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "icons/Icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
-  ]
+    "name": "دليل الأطباء",
+    "short_name": "دليل الأطباء",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0E8F83",
+    "theme_color": "#0E8F83",
+    "description": "دليل أطباء ومعامل ومراكز في نجع حمادي وأبوتشت.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "lang": "ar",
+    "dir": "rtl"
 }
