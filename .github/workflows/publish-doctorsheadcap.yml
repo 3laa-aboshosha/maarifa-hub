@@ -1,0 +1,56 @@
+name: publish-doctorsheadcap
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-doctorsheadcap
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *.zip | head -1)
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 902606dbe31f1c8187fb3524e07605fc03cd7138b4c1568277df834af58be9b8
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; exit 1; }; }
+          check doctors-app/index.html da60d4cd413c597bd28676bc767ecbc6fe78b501dd0ab7753f14cdea5a4d2c09
+          check doctors-app/doctors-offline-sw.js e31deb117f8c5b98c069ffc6e50a9cf0316e070de466016df931a3edf24af36c
+          check doctors-app/sw.js e31deb117f8c5b98c069ffc6e50a9cf0316e070de466016df931a3edf24af36c
+          check doctors-app/main.dart.js fc12ac1f6f3d4b88bb9097c5a842a7c559a452b8c192e27ac2671326061d8e82
+          test "$(find doctors-app -type f | wc -l)" = 50
+          echo bundle-ok
+      - name: Rollback branch, then replace the directory
+        run: |
+          set -euo pipefail
+          git config user.name "doctorsheadcap-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-doctorsheadcap-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          if [ -f doctors-app/.nojekyll ]; then cp doctors-app/.nojekyll "$RUNNER_TEMP/nj"; fi
+          rm -rf doctors-app
+          cp -a "$RUNNER_TEMP/d/doctors-app" doctors-app
+          if [ -f "$RUNNER_TEMP/nj" ]; then cp "$RUNNER_TEMP/nj" doctors-app/.nojekyll; fi
+          test "$(sha256sum doctors-app/index.html | cut -d' ' -f1)" = da60d4cd413c597bd28676bc767ecbc6fe78b501dd0ab7753f14cdea5a4d2c09
+          echo "files in place: $(find doctors-app -type f | wc -l)"
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctorsheadcap.yml
+          git add -A doctors-app
+          git commit -m "نسخة المتصفح 0.6.5: التقاط beforeinstallprompt في الهيد قبل تحميل الحزمة"
+          git push origin HEAD:main
