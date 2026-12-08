@@ -1,6 +1,6 @@
 'use strict';
 const VERSION = 'fc12ac1f6f3d';
-const CACHE = 'doctors-app-' + VERSION;
+const CACHE = 'doctors-app-' + VERSION + '-n1';
 const ASSETS = [
   "assets/AssetManifest.bin",
   "assets/AssetManifest.bin.json",
@@ -65,8 +65,16 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    const stale = keys.filter((k) => k !== CACHE);
+    const upgrading = stale.some((k) => k.startsWith('doctors-app-'));
+    await Promise.all(stale.map((k) => caches.delete(k)));
     await self.clients.claim();
+    // First load after an upgrade may already have been served from the old
+    // cache. Reload those windows once so they get the new HTML immediately.
+    if (upgrading) {
+      const list = await self.clients.matchAll({ type: 'window' });
+      await Promise.all(list.map((c) => { try { return c.navigate(c.url); } catch (e) { return null; } }));
+    }
   })());
 });
 
@@ -75,13 +83,25 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  const isHtml = req.mode === 'navigate' || /\/index\.html$/.test(url.pathname) || /\/$/.test(url.pathname);
 
-  if (req.mode === 'navigate') {
+  if (isHtml) {
+    // Network first: a returning visitor must always get fresh HTML. Cache is
+    // only the offline fallback.
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
-      const shell = await cache.match('index.html');
-      if (shell) return shell;
-      try { return await fetch(req); } catch (e) { return new Response('offline', { status: 503 }); }
+      try {
+        const res = await fetch(req, { cache: 'no-store' });
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          cache.put(req.mode === 'navigate' ? 'index.html' : req, copy).catch(() => {});
+        }
+        return res;
+      } catch (e) {
+        const hit = (await cache.match('index.html')) || (await cache.match(req, { ignoreSearch: true }));
+        if (hit) return hit;
+        return new Response('offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      }
     })());
     return;
   }
