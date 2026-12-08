@@ -1,7 +1,9 @@
 {
     "name": "دليل الأطباء",
     "short_name": "دليل الأطباء",
-    "start_url": ".",
+    "id": "/doctors-app/",
+    "start_url": "/doctors-app/",
+    "scope": "/doctors-app/",
     "display": "standalone",
     "background_color": "#0E8F83",
     "theme_color": "#0E8F83",
