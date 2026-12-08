@@ -301,6 +301,9 @@ footer{margin:34px -16px 0;background:#030612;border-top:1px solid var(--line);p
 @media(max-width:700px){.toolsec{margin:8px 0 4px;padding:12px;border-radius:14px}.toolsec>h2{font-size:14px;margin-bottom:8px}}
 @media(max-width:380px){.toolsec .askbar b{font-size:11px}.toolsec .askbar small{font-size:10px}}}
 </style>
+<style>/* reading view: hide the home-only blocks above the article so a topic opens at the top of the screen */
+body.reading .appstrip,body.reading .toolsec{display:none!important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1136,4 +1139,26 @@ function show(){
 window.addEventListener("hashchange",show);show();
 })();
 </script>
-<script src="/assets/appstrip.js"></script></body></html>
+<script src="/assets/appstrip.js"></script><script>
+/* Keep the article at the top of the screen on every reading route (#/t/..., #/quiz, ...).
+   Chrome can restore or reset the scroll of a hash navigation after our own jump, so the
+   scroll is re-asserted a few times while fonts and images settle. */
+(function(){
+  try{if('scrollRestoration' in history)history.scrollRestoration='manual';}catch(_){}
+  var RE=/^#\/(t\/|quiz|scam|adhkar|checklist|password|leak|call|nasba)/;
+  function artTop(){var a=document.getElementById('art');if(!a||a.hidden)return null;return a.getBoundingClientRect().top+window.scrollY;}
+  function pin(){var y=artTop();if(y==null)return;var h=document.documentElement,p=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,y);h.style.scrollBehavior=p;}
+  function apply(){
+    var on=RE.test(location.hash);
+    document.body.classList.toggle('reading',on);
+    if(!on)return;
+    pin();
+    [60,200,500,1200,2500].forEach(function(t){setTimeout(pin,t)});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(pin,80)});
+    addEventListener('load',function(){setTimeout(pin,80)},{once:true});
+  }
+  addEventListener('hashchange',apply);
+  if(document.readyState==='loading')addEventListener('DOMContentLoaded',apply);else apply();
+})();
+</script>
+</body></html>
