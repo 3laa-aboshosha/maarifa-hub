@@ -1,0 +1,62 @@
+name: publish-doctorsweb65b
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-doctorsweb65b
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = ad74fbd4ed234aa26a417e4ceea71fa294d3599991d001ed33055f7aae7ab237
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; exit 1; }; }
+          check doctors-app/index.html 676403d96e9284e110471768110ea97435f73a735f3fca89f29c4161ba07a2d1
+          check doctors-app/main.dart.js fc12ac1f6f3d4b88bb9097c5a842a7c559a452b8c192e27ac2671326061d8e82
+          check doctors-app/doctors-offline-sw.js 5af0f0d28678f0816d55f7d45b17270e0adb3aba52c4e2f6fe3755ed43b960ab
+          check doctors-app/sw.js d4c056df360fa4ef67e7d38a929b920369d298fb3def4565c4c5d76b43780b8c
+          check doctors-app/version.json 18881ba55cae20de67ce77494de6e88f466e3b27668e73d32a94eccb88d1be86
+          check doctors-app/manifest.json 2da8a4233cc1e48fee3001e7e1a2a3bafde60dd9b1bbab4c8fb2c38cb933fca6
+          check doctors-app/flutter_bootstrap.js 5b178cc8ebbbbdf8fb4b8adfd3c491633484a98bea86e48eb074621265200eff
+          check doctors-app/flutter_service_worker.js a131df5ca46154cc4eb79044f7f5a14029c2f8bfccf8cef34e3ec3b5a9f5a88c
+          test "$(find doctors-app -type f | wc -l)" = 50
+          echo bundle-ok
+      - name: Rollback branch, then replace the directory
+        run: |
+          set -euo pipefail
+          git config user.name "doctorsweb65b-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-doctorsweb65b-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          if [ -f doctors-app/.nojekyll ]; then cp doctors-app/.nojekyll "$RUNNER_TEMP/nj"; fi
+          rm -rf doctors-app
+          cp -a "$RUNNER_TEMP/d/doctors-app" doctors-app
+          if [ -f "$RUNNER_TEMP/nj" ]; then cp "$RUNNER_TEMP/nj" doctors-app/.nojekyll; fi
+          test "$(sha256sum doctors-app/index.html | cut -d' ' -f1)" = 676403d96e9284e110471768110ea97435f73a735f3fca89f29c4161ba07a2d1
+          test "$(sha256sum doctors-app/doctors-offline-sw.js | cut -d' ' -f1)" = 5af0f0d28678f0816d55f7d45b17270e0adb3aba52c4e2f6fe3755ed43b960ab
+          echo "files in place: $(find doctors-app -type f | wc -l)"
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctorsweb65b.yml
+          git add -A doctors-app
+          git commit -m "نسخة المتصفح 0.6.5 (بناء 33): شريط التثبيت والدعم أوفلاين في /doctors-app/"
+          git push origin HEAD:main
