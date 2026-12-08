@@ -1,0 +1,57 @@
+name: publish-doctorsswfix
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-doctorsswfix
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 6a378d35fea982a4464ba504c8a8343fe5bc2ce46e10aac62a5f395970c95421
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; exit 1; }; }
+          check doctors-app/index.html 676403d96e9284e110471768110ea97435f73a735f3fca89f29c4161ba07a2d1
+          check doctors-app/doctors-offline-sw.js e31deb117f8c5b98c069ffc6e50a9cf0316e070de466016df931a3edf24af36c
+          check doctors-app/sw.js e31deb117f8c5b98c069ffc6e50a9cf0316e070de466016df931a3edf24af36c
+          check doctors-app/main.dart.js fc12ac1f6f3d4b88bb9097c5a842a7c559a452b8c192e27ac2671326061d8e82
+          test "$(find doctors-app -type f | wc -l)" = 50
+          echo bundle-ok
+      - name: Rollback branch, then replace the directory
+        run: |
+          set -euo pipefail
+          git config user.name "doctorsswfix-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-doctorsswfix-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          if [ -f doctors-app/.nojekyll ]; then cp doctors-app/.nojekyll "$RUNNER_TEMP/nj"; fi
+          rm -rf doctors-app
+          cp -a "$RUNNER_TEMP/d/doctors-app" doctors-app
+          if [ -f "$RUNNER_TEMP/nj" ]; then cp "$RUNNER_TEMP/nj" doctors-app/.nojekyll; fi
+          test "$(sha256sum doctors-app/doctors-offline-sw.js | cut -d' ' -f1)" = e31deb117f8c5b98c069ffc6e50a9cf0316e070de466016df931a3edf24af36c
+          echo "files in place: $(find doctors-app -type f | wc -l)"
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctorsswfix.yml
+          git add -A doctors-app
+          git commit -m "نسخة المتصفح 0.6.5: الـservice worker يجيب الـHTML من الشبكة الأول وياخد مكان القديم فورًا"
+          git push origin HEAD:main
