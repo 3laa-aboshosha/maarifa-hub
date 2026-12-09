@@ -1,0 +1,63 @@
+name: publish-doctorsapp091
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-doctorsapp091
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the web build
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = 8114d9476e807b613b58cd7f9b5b8971ca477068bdac85546070caed0f85a538
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d/doctors-app"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; exit 1; }; }
+          check index.html 45767f88f304cb30a25ac94c78951f9d67e25ce399a33c6a2be81f9d9ee89399
+          check main.dart.js adc4e3241141f721e11ec40522245d77c1bb4120389addbe8f7495f8ac0d9a4c
+          check manifest.json 3f32a899a90b6f7624c820ce433d94e6d7ba3f2402d101728bdc47bdb24f512c
+          check doctors-offline-sw.js a042605b327b837dac151713fbd3e82a0b8525451f1b0b63c12d5bc9edce47d9
+          check version.json 4e369998a3ec6d1f633ad6eb205bb6241f32f6ef1c8b2040720aa1e448ed0e2d
+          check sw.js 7310a6f1164f109e660bf6eac99107200c823f4ca110b6a5b25783f3643d56d3
+          check icons/Icon-192.png 4e618fe10449db98b157951ebbdf137fd58d8d03015d77e6585cb98882563d4a
+          check icons/Icon-512.png 6b7b0ee198966dfbc11f0fe6c67ce50d2e843e7c6ca21e956978bb8e8860061e
+          check icons/Icon-maskable-192.png e1eaa4d9ccfda0ff02cc3fdcfafe859298ee117aaaf7721fa9e91c8bc93e91cd
+          check icons/Icon-maskable-512.png f60ece7ccdedcfec6902261218caaeea5064c09392c3d7dc06af20ed993d3dcf
+          grep -q 'dpInstallAvailable' main.dart.js
+          echo bundle-ok
+      - name: Rollback branch, then publish the web build
+        run: |
+          set -euo pipefail
+          git config user.name "doctorsapp091-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-doctorsapp091-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          mkdir -p doctors-app
+          cp -a "$RUNNER_TEMP/d/doctors-app/." doctors-app/
+          test "$(sha256sum doctors-app/index.html | cut -d' ' -f1)" = 45767f88f304cb30a25ac94c78951f9d67e25ce399a33c6a2be81f9d9ee89399
+          test "$(sha256sum doctors-app/main.dart.js | cut -d' ' -f1)" = adc4e3241141f721e11ec40522245d77c1bb4120389addbe8f7495f8ac0d9a4c
+          test -f doctors-app/.nojekyll
+          echo "web build in place"
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctorsapp091.yml
+          git add -A doctors-app
+          git commit -m "دليل الأطباء — نسخة الويب 0.9.1 (بناء 50): بناء مصحح بستريب التثبيت وأيقونات PWA"
+          git push origin HEAD:main
