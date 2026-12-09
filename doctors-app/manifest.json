@@ -7,7 +7,7 @@
     "display": "standalone",
     "background_color": "#0E8F83",
     "theme_color": "#0E8F83",
-    "description": "دليل أطباء ومعامل ومراكز في نجع حمادي وأبوتشت.",
+    "description": "دليل الأطباء: أطباء ومعامل ومراكز بالاسم والتخصص والعنوان، مع بحث وفلترة بالمحافظة والمدينة.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

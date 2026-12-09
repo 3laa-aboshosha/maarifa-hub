@@ -1,7 +1,8 @@
 'use strict';
-const VERSION = '1c40540110af';
+const VERSION = 'adc4e3241141';
 const CACHE = 'doctors-app-' + VERSION;
 const ASSETS = [
+  ".last_build_id",
   "assets/AssetManifest.bin",
   "assets/AssetManifest.bin.json",
   "assets/FontManifest.json",
