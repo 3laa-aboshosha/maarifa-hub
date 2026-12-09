@@ -1,0 +1,61 @@
+name: publish-doctors091
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-doctors091
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *.zip | head -1)
+          echo "bundle: $zip"
+          test "$(sha256sum "$zip" | cut -d' ' -f1)" = d3ae0f8cab794d444f210ab441de960d994b902d23b277b9d94100ff8c057a45
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; exit 1; }; }
+          check get/doctors/index.html 44d559fdbb9d6424fef552b45f8da62f098a2724e8cbd3cf877c752c689e038e
+          check get/doctors/doctors-0.9.1.apk a431284c6e49fd591cd1e27d1adce7a7d7a842642af714d1d30376af57c1e4d7
+          check get/doctors/1-doctors-icon.png aa21190952432447ee6acaa4d5543dec3b340faee144cc5b6e03e40ac636b1e2
+          check get/doctors/2-list.png fd08262d7336002396608138d41a1d75c5b54414f55a019f4eb6c58d39f34c69
+          check get/doctors/3-detail.png 48c58b3780a897f25002a7f14e2fdf1ab842b8f92e71b924283ae88dca3c8e04
+          check get/doctors/4-about.png 1e1f96fdc0538af4719bbdd830aa33ddfbc19f91ccc1ca1ccb308554e5ad2458
+          check get/doctors/5-splash.png 0ce7c57a3619c5a48deda09a05aef14808d9435a09a6a5ca7701c9f3deee0910
+          check medapp-latest.json 2eafe76242baf3062d71a1426ebcc676af5a096107b79a6f67a92483d9905d24
+          echo bundle-ok
+      - name: Rollback branch, then publish the page and the APK
+        run: |
+          set -euo pipefail
+          git config user.name "doctors091-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-doctors091-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          mkdir -p get/doctors
+          cp -a "$RUNNER_TEMP/d/get/doctors/." get/doctors/
+          cp -a "$RUNNER_TEMP/d/medapp-latest.json" medapp-latest.json
+          test "$(sha256sum get/doctors/index.html | cut -d' ' -f1)" = 44d559fdbb9d6424fef552b45f8da62f098a2724e8cbd3cf877c752c689e038e
+          test "$(sha256sum get/doctors/doctors-0.9.1.apk | cut -d' ' -f1)" = a431284c6e49fd591cd1e27d1adce7a7d7a842642af714d1d30376af57c1e4d7
+          test "$(sha256sum medapp-latest.json | cut -d' ' -f1)" = 2eafe76242baf3062d71a1426ebcc676af5a096107b79a6f67a92483d9905d24
+          echo "page and apk in place"
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctors091.yml
+          git add -A get/doctors medapp-latest.json
+          git commit -m "تطبيق دليل الأطباء 0.9.1 (بناء 50): الصفحة والملف الجديد وبيانات الإصدار"
+          git push origin HEAD:main
