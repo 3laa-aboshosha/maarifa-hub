@@ -1,10 +1,10 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>حمّل تطبيق دليل الأطباء | أندرويد</title>
-<meta name="description" content="دليل الأطباء لأندرويد: أطباء ومعامل ومراكز في كل مدن قنا، بحث بالاسم أو التخصص، فلترة بالمحافظة والمدينة، واتصال مباشر. تحميل مباشر APK، مجاني وبدون إعلانات.">
+<meta name="description" content="دليل الأطباء لأندرويد: أطباء ومعامل ومراكز في قنا، سوهاج وأسيوط ومراكزها، بالاسم والتخصص والعنوان، بحث سريع وفلترة بالمحافظة والمدينة واتصال مباشر. تحميل مباشر APK، مجاني وبدون إعلانات.">
 <link rel="canonical" href="https://maarifa.rweb.site/get/doctors/">
 <link rel="icon" href="/get/doctors/1-doctors-icon.png">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="موسوعة المعرفة">
-<meta property="og:title" content="حمّل تطبيق دليل الأطباء | أندرويد"><meta property="og:description" content="دليل أطباء ومعامل ومراكز في كل مدن قنا، بحث بالاسم أو التخصص، واتصال مباشر. تحميل مباشر، مجاني وبدون إعلانات.">
+<meta property="og:title" content="حمّل تطبيق دليل الأطباء | أندرويد"><meta property="og:description" content="أطباء ومعامل ومراكز في قنا، سوهاج وأسيوط ومراكزها، بالاسم والتخصص والعنوان. تحميل مباشر APK.">
 <meta property="og:url" content="https://maarifa.rweb.site/get/doctors/"><meta property="og:image" content="https://maarifa.rweb.site/get/doctors/1-doctors-icon.png">
 <meta name="twitter:card" content="summary"><meta name="theme-color" content="#050a18">
 <style>
@@ -64,7 +64,27 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold),#ffeec6 50
  transform:rotate(8deg);z-index:1;filter:brightness(.82) saturate(.95)}
 .phones .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-4px;font-size:12px;color:var(--mut);z-index:4}
 .phones::after{content:"";position:absolute;left:50%;bottom:-18px;width:min(500px,84%);height:44px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent 74%);filter:blur(10px);z-index:0}
+/* labels under each phone (same treatment as /get/wirdi/) */
+.phones{height:calc(var(--ch) + 44px)}
+.phones .cap{top:calc(var(--ch) + 14px);bottom:auto;letter-spacing:.2px;white-space:nowrap}
+.phones .cap.c1{left:calc(50% - var(--off))}
+.phones .cap.c2{left:50%}
+.phones .cap.c3{left:calc(50% + var(--off))}
 .shots-cap{text-align:center;color:var(--mut);font-size:12px;margin:16px 0 0}
+/* coverage */
+.cov{margin:18px 0 0;display:grid;gap:10px}
+.covrow{background:linear-gradient(180deg,rgba(17,29,66,.9),rgba(9,16,40,.9));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.covrow .h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.covrow b{font-size:16px;color:#e9f0ff}
+.covrow .n{font-size:12.5px;color:var(--gold);white-space:nowrap}
+.covrow p{margin:6px 0 0;font-size:13px;color:var(--mut);line-height:1.9}
+.file .row.sharow{display:block}
+.file .row.sharow>span{display:block;margin-bottom:6px}
+/* splash */
+.splashwrap{margin:26px auto 0;max-width:190px;text-align:center}
+.splashwrap img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line2);box-shadow:0 18px 40px -24px #000}
+.splashwrap span{display:block;margin-top:8px;font-size:11.5px;color:var(--mut)}
+.file .sha{display:block;font-size:11px;direction:ltr;text-align:left;word-break:break-all;line-height:1.6;color:#bcd0f5;font-weight:400}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:38px 0 6px}
 .stat{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(17,29,66,.95),rgba(9,16,40,.95));border:1px solid var(--line);border-radius:18px;padding:18px 12px 16px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
@@ -125,7 +145,8 @@ footer a:hover{color:#9cc6ff}
 .sticky .btn{width:100%;justify-content:center}
 @media(max-width:720px){
  .hero{padding-top:26px}
- .phones{--cw:170px;--ch:344px;--sw:136px;--sh:276px;--off:88px;margin-top:24px;height:calc(var(--ch) + 18px)}
+ .phones{--cw:170px;--ch:344px;--sw:136px;--sh:276px;--off:88px;margin-top:24px;height:calc(var(--ch) + 42px)}
+ .phones .cap{font-size:11px}
  .phone{padding:3px;border-radius:28px}
  .phone .scr{border-radius:25px}
  h1{font-size:30px}
@@ -159,142 +180,135 @@ footer a:hover{color:#9cc6ff}
 .btn-web:active{transform:translateY(5px);box-shadow:0 1px 0 #0b7a5f,0 3px 0 -1px rgba(0,0,0,.4),0 8px 16px -12px rgba(52,211,153,.8),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(8,80,62,.3)}
 .btn-web small{font-weight:700;opacity:.72;font-size:12.5px;letter-spacing:.2px;white-space:nowrap}
 @media(max-width:720px){.webopt{padding:17px 16px 16px}.webopt b{font-size:16px}.btn-web{font-size:15.5px;gap:9px}}
-</style></head><body>
-<header class="top"><div class="topin">
-  <img src="1-doctors-icon.png" alt="أيقونة تطبيق دليل الأطباء">
-  <div><b>دليل الأطباء</b><span class="sub">تطبيق أندرويد</span></div>
-  <div class="sp"></div>
-  <a class="apps" href="/apps/">كل برامجي</a>
-</div></header>
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <img src="1-doctors-icon.png" alt="أيقونة تطبيق دليل الأطباء">
+    <div><b>دليل الأطباء</b><span class="sub">تطبيق أندرويد</span></div>
+    <div class="sp"></div>
+    <a class="apps" href="/apps/">كل برامجي</a>
+  </div>
+</header>
 
 <main class="w">
   <section class="hero">
     <span class="badge">مجاني · بدون إعلانات · من غير حساب</span>
     <h1>دليل الأطباء<br><em>في جيبك</em></h1>
-    <p class="lead">دليل أطباء ومعامل ومراكز في كل مدن قنا، بالاسم والتخصص والعنوان. بحث سريع، فلترة بالمحافظة والمدينة، واتصال مباشر من داخل التطبيق.</p>
+    <p class="lead">أطباء ومعامل ومراكز في قنا، سوهاج وأسيوط ومراكزها، بالاسم والتخصص والعنوان. بحث سريع، فلترة بالمحافظة والمدينة، واتصال مباشر من داخل التطبيق.</p>
     <div class="cta">
-      <a class="btn btn-main" href="doctors-0.6.5.apk" download="دليل الأطباء 0.6.5.apk" rel="noopener">
+      <a class="btn btn-main" id="dl" href="https://maarifa.rweb.site/get/doctors/doctors-0.9.1.apk" download="دليل الأطباء 0.9.1.apk" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-        حمّل التطبيق <small>١٩.٦ ميجا · APK</small>
+        حمّل التطبيق <small id="sizeBtn">٢٠.٣ ميجا · APK</small>
       </a>
-      <a class="btn btn-ghost" href="/apps/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
-        كل برامجي
+      <a class="btn btn-ghost" href="/doctors-app/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        نسخة المتصفح
       </a>
     </div>
-    <p class="under">الإصدار <b>٠.٦.٥</b> · نسخة تجريبية · التحميل من الموقع مباشرة، من غير جوجل بلاي.</p>
-  </section>
-
-  <section class="webopt">
-    <span class="wo-badge">خيار تاني · من غير تحميل</span>
-    <b>نسخة المتصفح بتشتغل على كل الأجهزة</b>
-    <p>آيفون وأندرويد وأي جهاز فيه متصفح. بتفتح على طول من غير ما تنزّل ملف، وبتقرا نفس دليل الأطباء. وتقدر تضيفها على شاشة موبايلك: في كروم من «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»، وفي سفاري من زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».</p>
-    <a class="btn btn-web" href="/doctors-app/" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg>
-      افتح نسخة المتصفح <small>آيفون وأي جهاز</small>
-    </a>
+    <p class="under">الإصدار <b id="vHero">٠.٩.١</b> · التحميل من الموقع مباشرة، من غير جوجل بلاي.</p>
   </section>
 
   <div class="phones">
-    <div class="phone pl"><div class="scr"><img src="3-shot-detail.jpg" alt="بيانات دكتور داخل تطبيق دليل الأطباء"></div></div>
-    <div class="phone pr"><div class="scr"><img src="4-shot-about.jpg" alt="شاشة عن التطبيق ومصادر البيانات"></div></div>
-    <div class="phone pc"><div class="scr"><img src="2-shot-list.jpg" alt="الشاشة الرئيسية في تطبيق دليل الأطباء"></div></div>
+    <div class="phone pl"><div class="scr"><img src="4-about.png" alt="شاشة عن التطبيق مع الإصدار"></div></div>
+    <div class="phone pr"><div class="scr"><img src="2-list.png" alt="شاشة قائمة الأطباء مع فلتر المحافظة والمدينة"></div></div>
+    <div class="phone pc"><div class="scr"><img src="3-detail.png" alt="شاشة بيانات الطبيب والعنوان والمواعيد"></div></div>
+    <div class="cap c1">عن التطبيق</div>
+    <div class="cap c2">بيانات الطبيب</div>
+    <div class="cap c3">القائمة</div>
   </div>
   <p class="shots-cap">شاشات من التطبيق نفسه</p>
+  <div class="splashwrap">
+    <img src="5-splash.png" alt="شاشة البداية في تطبيق دليل الأطباء">
+    <span>شاشة البداية</span>
+  </div>
 
-  <div class="stats">
-    <div class="stat"><b class="w">بدون</b><span>حساب</span></div>
-    <div class="stat"><b>٢٦</b><span>تخصص</span></div>
-    <div class="stat"><b>٩</b><span>مدينة</span></div>
-    <div class="stat"><b class="w">بدون</b><span>إعلانات</span></div>
+    <div class="stats">
+    <div class="stat"><b>٢٧</b><span>تخصص</span></div>
+    <div class="stat"><b>٣٦</b><span>مدينة ومركز</span></div>
+    <div class="stat"><b>٣</b><span>محافظة</span></div>
+    <div class="stat"><b>٣٬٦٦٢</b><span>سجل في الدليل</span></div>
+  </div>
+
+    <h2 class="sec">بيانات الدليل</h2>
+  <p class="sub">الأرقام دي من الدليل اللي جوّه التطبيق نفسه.</p>
+  <div class="cov">
+    <div class="covrow"><div class="h"><b>قنا</b><span class="n">٩ مدينة ومركز · ١٬٢٦٤ سجل</span></div><p>أبوتشت، نجع حمادي، الوقف، دشنا، فرشوط، قفط، قنا، قوص، نقادة</p></div>
+    <div class="covrow"><div class="h"><b>سوهاج</b><span class="n">١٦ مدينة ومركز · ١٬١٤٤ سجل</span></div><p>أخميم، ادفا، البلينا، العسيرات، الكتكاته، المراغة، المنشاة، بلصفورة، جرجا، جزيرة شندويل، جهينة، دار السلام، ساقلته، سوهاج، طما، طهطا</p></div>
+    <div class="covrow"><div class="h"><b>أسيوط</b><span class="n">١١ مدينة ومركز · ١٬٢٥٤ سجل</span></div><p>أسيوط، منفلوط، القوصية، ديروط، أبنوب، أبو تيج، ساحل سليم، الفتح، صدفا، البداري، الغنايم</p></div>
+  </div>
+
+  <div class="note" id="notesBox">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></div>
+    <div><b>الجديد في الإصدار ٠.٩.١</b><p>نسخة جديدة بالكامل: النصوص كلها بالفصحى، والترويسة أقصر فأول نتيجة تظهر دون تمرير، ودعم أجهزة 32-bit. · الدليل صار يغطي قنا وسوهاج وأسيوط. إن كانت لديك النسخة السابقة، فاحذفها أولًا ثم ثبّت هذه النسخة.</p></div>
   </div>
 
   <h2 class="sec">إيه اللي هتلاقيه في التطبيق</h2>
   <p class="sub">دليل مرتب على موبايلك، بدل ما تسأل وتلف.</p>
   <div class="feat">
-    <div class="f">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
-      <b>بحث بالاسم أو التخصص</b>
-      <p>اكتب اسم الدكتور أو التخصص أو العنوان، والنتيجة تظهر وانت بتكتب.</p>
-    </div>
-    <div class="f">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6M14 6h6M4 12h12M20 12h0M4 18h3M11 18h9"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></div>
-      <b>فلترة بالمحافظة والمدينة</b>
-      <p>اختار المحافظة والمدينة والتخصص، وشوف اللي جنبك بس من غير زحمة.</p>
-    </div>
-    <div class="f">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h3l1.4 3.6-2 1.4a12.5 12.5 0 0 0 6 6l1.4-2L20 13.4v3a2 2 0 0 1-2.2 2A17.4 17.4 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z"/></svg></div>
-      <b>اتصال مباشر</b>
-      <p>زر اتصال جنب كل رقم موبايل، من غير ما تنسخ الرقم وتلصقه في التليفون.</p>
-    </div>
-    <div class="f">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9"/><path d="M3.5 12A8.5 8.5 0 0 1 18 6.1"/><path d="M20.5 4.5V9h-4.5"/><path d="M3.5 19.5V15H8"/></svg></div>
-      <b>بيانات بتتحدث لوحدها</b>
-      <p>أي دكتور جديد أو تصحيح بيتضاف على الموقع، وبيظهر في التطبيق أول ما تفتحه وفيه نت.</p>
-    </div>
-    <div class="f">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5h11l-2 4 2 4H5z"/></svg></div>
-      <b>إبلاغ عن رقم أو تصحيح</b>
-      <p>لاقيت رقم غلط أو ناقص؟ اضغط «إبلاغ عن رقم أو تصحيح» داخل التطبيق، والإبلاغ بيوصلني على طول.</p>
-    </div>
-    <div class="f">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M8 12h8"/></svg></div>
-      <b>هادي وبسيط</b>
-      <p>واجهة عربية من غير زحمة، بدون إعلانات، وبدون ما تعمل حساب. وحجمه ١٩.٦ ميجا.</p>
-    </div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><b>بحث بالاسم أو التخصص</b><p>اكتب اسم الدكتور أو التخصص أو العنوان، والنتيجة تظهر وانت بتكتب.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div><b>فلترة بالمحافظة والمدينة</b><p>اختار المحافظة والمدينة والتخصص، وشوف اللي جنبك بس من غير زحمة.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c1 .4 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><b>اتصال مباشر</b><p>زر اتصال جنب كل رقم موبايل، من غير ما تنسخ الرقم وتلصقه في التليفون.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><b>بيانات بتتحدث لوحدها</b><p>أي دكتور جديد أو تصحيح بيتضاف على الموقع، وبيظهر في التطبيق أول ما تفتحه وفيه نت.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8 8h7M8 12h5"/></svg></div><b>إبلاغ عن رقم أو تصحيح</b><p>لاقيت رقم غلط أو ناقص؟ اضغط «إبلاغ عن رقم أو تصحيح» داخل التطبيق، والإبلاغ بيوصلني على طول.</p></div>
+    <div class="f"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><b>هادي وبسيط</b><p>واجهة عربية من غير زحمة، بدون إعلانات، وبدون ما تعمل حساب.</p></div>
   </div>
 
   <h2 class="sec">إزاي تثبّته</h2>
   <p class="sub">دقيقة واحدة، ومن غير حساب.</p>
   <div class="steps">
-    <div class="st"><div class="n">١</div><div><b>اضغط زر التحميل</b><p>الملف بينزل على الموبايل، حجمه حوالي ١٩.٦ ميجا.</p></div></div>
+    <div class="st"><div class="n">١</div><div><b>اضغط زر التحميل</b><p>الملف بينزل على الموبايل، حجمه ٢٠.٣ ميجا.</p></div></div>
     <div class="st"><div class="n">٢</div><div><b>افتح الملف من التحميلات</b><p>لو أندرويد سأل عن السماح بالتثبيت، اضغط «الإعدادات» واسمح للمتصفح، وبعدين «تثبيت».</p></div></div>
     <div class="st"><div class="n">٣</div><div><b>افتح التطبيق وخلاص</b><p>لو عندك نسخة قديمة، هيتحدّث فوقها من غير ما تمسح حاجة.</p></div></div>
   </div>
+
   <div class="note">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/></svg></div>
-    <div><b>«التطبيق من مصدر غير معروف»؟</b><p>الرسالة دي طبيعية لأي تطبيق بيتحمّل من موقع مش جوجل بلاي. الملف ده على نفس الموقع (&#x2066;maarifa.rweb.site&#x2069;) وموقّع باسمي، ومفيش فيه أي تعديل. تقدر تتأكد من بصمة الملف تحت قبل ما تثبّته.</p></div>
+    <div><b>«التطبيق من مصدر غير معروف»؟</b><p>الرسالة دي طبيعية لأي تطبيق بيتحمّل من موقع مش جوجل بلاي. الملف ده على نفس الموقع (&#x2066;maarifa.rweb.site&#x2069;) وموقّع باسمي، ومفيش فيه أي تعديل.</p></div>
   </div>
 
   <h2 class="sec">بيانات الملف</h2>
-  <p class="sub">قارن البصمة بالملف اللي نزل عندك. لو مختلفة، متثبّتش الملف.</p>
+  <p class="sub">البيانات دي بتتحدّث مع كل إصدار، وآخر إصدار دايمًا هو اللي على الصفحة.</p>
   <div class="file">
-    <div class="row"><span>الإصدار</span><b>٠.٦.٥</b></div>
-    <div class="row"><span>رقم البناء</span><b class="mono">33</b></div>
-    <div class="row"><span>الحجم</span><b>١٩.٦ ميجا</b></div>
+    <div class="row"><span>الإصدار</span><b>٠.٩.١</b></div>
+    <div class="row"><span>رقم البناء</span><b class="mono">٥٠</b></div>
+    <div class="row"><span>الحجم</span><b>٢٠.٣ ميجا</b></div>
+    <div class="row"><span>اسم الملف</span><b class="mono">doctors-0.9.1.apk</b></div>
     <div class="row"><span>اسم الحزمة</span><b class="mono">eg.medcenter.med_center</b></div>
-    <div class="row"><span>التحديثات</span><b>من داخل التطبيق</b></div>
-    <div class="row"><span>آخر تحديث</span><b>٨ ديسمبر ٢٠٢٦</b></div>
-    <div class="row col"><span>بصمة الملف (SHA-256)</span><b class="mono full">c7e0fdcc7f11ab48c47a65d21595ce83c8c5b437d9a6dec2f7ff345f847a8f82</b></div>
+    <div class="row"><span>آخر تحديث للبيانات</span><b>٩ ديسمبر ٢٠٢٦</b></div>
+    <div class="row sharow"><span>بصمة الملف <small style="font-weight:400;color:var(--mut)">SHA-256</small></span><b class="mono sha">a431284c6e49fd591cd1e27d1adce7a7d7a842642af714d1d30376af57c1e4d7</b></div>
   </div>
 
   <div class="note">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/></svg></div>
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M12 8v5M12 16h.01"/></svg></div>
     <div><b>البيانات محتاجة مراجعة</b><p>الدليل مجمّع من مصادر متاحة للعامة، وفيه أرقام لسه متحققناش منها — والتطبيق بيعلّمك عليها قبل ما تتصل. لو لقيت رقم غلط أو دكتور ناقص، ابعت إبلاغ من داخل التطبيق.</p></div>
   </div>
 
   <h2 class="sec">أسئلة بتتكرر</h2>
   <details><summary>التطبيق مجاني فعلاً؟</summary><p>أيوه، مجاني بالكامل وبدون إعلانات وبدون اشتراك.</p></details>
   <details><summary>محتاج جوجل بلاي؟</summary><p>لأ. بتزّل الملف من هنا وتثبّته على طول. جوجل بلاي بيسهّل التحديثات بس، وإحنا بننشر آخر إصدار على نفس الصفحة.</p></details>
-  <details><summary>البيانات دي منين، وبتتحدث إزاي؟</summary><p>مجمّعة من مصادر متاحة للعامة (دليل أطباء ومعامل ومراكز في كل مدن قنا). وأي إضافة أو تصحيح بيتحفظ على الموقع، وبيظهر عندك أول ما تفتح التطبيق وفيه نت — من غير ما تنزّل نسخة جديدة.</p></details>
+  <details><summary>البيانات دي منين، وبتتحدث إزاي؟</summary><p>مجمّعة من مصادر متاحة للعامة (دليل أطباء ومعامل ومراكز في قنا، سوهاج وأسيوط ومراكزها — ٣٬٦٦٢ سجل). وأي إضافة أو تصحيح بيتحفظ على الموقع، وبيظهر عندك أول ما تفتح التطبيق وفيه نت — من غير ما تنزّل نسخة جديدة.</p></details>
   <details><summary>كل الأرقام مضمونة؟</summary><p>لأ، وفيه أرقام لسه متحققناش منها. التطبيق بيعلّمك على الرقم غير المؤكد، وفيه زرار «إظهار البيانات غير المؤكدة» تقدر تقفله. ولو رقم طلع غلط، ابعت إبلاغ من داخل التطبيق.</p></details>
   <details><summary>إزاي أبلّغ عن رقم أو تصحيح؟</summary><p>افتح بيانات الدكتور أو المركز، واضغط «إبلاغ عن رقم أو تصحيح». الإبلاغ بيوصلني على تليجرام، وأنا بصلّحه في الدليل.</p></details>
-  <details><summary>النسخة دي تجريبية؟</summary><p>أيوه، التطبيق لسه في نسخة تجريبية وبيتطوّر. لو حاجة مش مظبوطة أو ناقصة، ابعتلي على تليجرام.</p></details>
   <details><summary>إزاي أمسحه؟</summary><p>من إعدادات الموبايل ← التطبيقات ← دليل الأطباء ← إزالة.</p></details>
+  <details><summary>حاجة مش مظبوطة أو ناقصة؟</summary><p>ابعتلي على تليجرام، وأنا بصلّحها في أقرب نسخة.</p></details>
 
   <footer>
-    إعداد وتطوير: علاء أبوشوشة · <a href="/apps/">كل برامجي</a> · <a href="https://t.me/AlaaAboshosha" target="_blank" rel="noopener">تليجرام</a><br>
-    <span style="font-size:12px">آخر إصدار دايمًا على الصفحة دي.</span>
+    إعداد وتطوير: علاء أبوشوشة · <a href="/apps/">كل برامجي</a> · <a href="https://t.me/AlaaAboshosha" target="_blank" rel="noopener">تليجرام</a>
+    <br><span style="font-size:12px">آخر إصدار دايمًا على الصفحة دي.</span>
   </footer>
 </main>
 
 <div class="sticky" id="sticky">
-  <a class="btn btn-main" href="doctors-0.6.5.apk" download="دليل الأطباء 0.6.5.apk" rel="noopener">
+  <a class="btn btn-main" id="dlSticky" href="https://maarifa.rweb.site/get/doctors/doctors-0.9.1.apk" download="دليل الأطباء 0.9.1.apk" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-    حمّل التطبيق <small>١٩.٦ ميجا</small>
+    حمّل التطبيق <small id="sizeSticky">٢٠.٣ ميجا</small>
   </a>
 </div>
+
 <script>
+/* sticky bar (same behaviour as the other app pages) */
 (function(){
   var s=document.getElementById('sticky'),hero=document.querySelector('.hero');
   if(!s||!hero)return;
@@ -304,5 +318,6 @@ footer a:hover{color:#9cc6ff}
   },{threshold:0});
   io.observe(hero);
 })();
+
 </script>
 </body></html>
