@@ -17,9 +17,11 @@ jobs:
         run: |
           set -euo pipefail
           ls -1 *.zip
-          test -f da093c.zip
+          zip=$(ls -1 *da093c.zip | head -1)
+          test -n "$zip"
+          echo "bundle: $zip"
           rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
-          unzip -q da093c.zip -d "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
           cd "$RUNNER_TEMP/d"
           test "$(sha256sum get/doctors/index.html | cut -d' ' -f1)" = ef118586ca766a3f8b52c75a97d8abd3d3c5b9e280a09330189d13e04ab5358a
           test "$(sha256sum medapp-latest.json | cut -d' ' -f1)" = 13291dcba1f68ed7ec2a83ab4308ea97fd8cb500e7a10cb7b801ca78a47e9a1b
