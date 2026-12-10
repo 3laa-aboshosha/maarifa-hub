@@ -1,0 +1,64 @@
+name: publish-doctors093
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-doctors093
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the release
+        run: |
+          set -euo pipefail
+          ls -1 *.zip
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          for z in *.zip; do unzip -q "$z" -d "$RUNNER_TEMP/d"; done
+          cd "$RUNNER_TEMP/d"
+          check() { got=$(sha256sum "$1" | cut -d' ' -f1); [ "$got" = "$2" ] || { echo "MISMATCH $1"; exit 1; }; }
+          check get/doctors/index.html 334594f8b696517232483295d8f0f17315080a137e71abc6e9b4e5e789e3dbb5
+          check get/doctors/doctors-0.9.3.apk 458b895b290f48a1d88bfcb0f36ee488a125a014afd37b851809d8668cd35333
+          check medapp-latest.json 076cba4a49aa9a0fd3982f2509c94eddb0b90885d31406326f287e2530286f55
+          check doctors-app/main.dart.js 77bf67ad90985c9d307253cd29fb2e5227fcdd638e6f841138dc8b3933dd2085
+          check doctors-app/index.html 45767f88f304cb30a25ac94c78951f9d67e25ce399a33c6a2be81f9d9ee89399
+          check doctors-app/manifest.json 3f32a899a90b6f7624c820ce433d94e6d7ba3f2402d101728bdc47bdb24f512c
+          check doctors-app/doctors-offline-sw.js 0ac7973a06da9806a3af5a472e8de7c6a73548f24abe13fe0bd730823229d41f
+          check doctors-app/version.json a857d2b8cbc1e038148b52fe68ea6ae23e17b51e6237fc000faa47de5c13dd42
+          check doctors-app/icons/Icon-512.png 6b7b0ee198966dfbc11f0fe6c67ce50d2e843e7c6ca21e956978bb8e8860061e
+          test "$(stat -c%s get/doctors/doctors-0.9.3.apk)" = 20373430
+          grep -q 'doctors-0.9.3.apk' get/doctors/index.html
+          grep -q '٠.٩.٣' get/doctors/index.html
+          grep -q '٣٬٧٨٥' get/doctors/index.html
+          if grep -q 'doctors-0.9.2.apk' get/doctors/index.html; then echo "page still links 0.9.2"; exit 1; fi
+          python3 -c "import json;d=json.load(open('medapp-latest.json'));assert d['versionCode']==52 and d['versionName']=='0.9.3' and d['url'].endswith('doctors-0.9.3.apk'), d"
+          grep -q dpInstallAvailable doctors-app/main.dart.js
+          if grep -q 'background.dart.js' doctors-app/main.dart.js; then echo "bg ref"; exit 1; fi
+          echo release-ok
+      - name: Rollback branch, then publish
+        run: |
+          set -euo pipefail
+          git config user.name "doctors093-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-doctors093-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          mkdir -p get/doctors doctors-app
+          cp -a "$RUNNER_TEMP/d/get/doctors/." get/doctors/
+          cp -a "$RUNNER_TEMP/d/doctors-app/." doctors-app/
+          cp -a "$RUNNER_TEMP/d/medapp-latest.json" medapp-latest.json
+          test "$(sha256sum get/doctors/index.html | cut -d' ' -f1)" = 334594f8b696517232483295d8f0f17315080a137e71abc6e9b4e5e789e3dbb5
+          test "$(sha256sum doctors-app/main.dart.js | cut -d' ' -f1)" = 77bf67ad90985c9d307253cd29fb2e5227fcdd638e6f841138dc8b3933dd2085
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctors093.yml
+          git add -A get/doctors doctors-app medapp-latest.json
+          git commit -m "دليل الأطباء 0.9.3 (بناء 52): ١٢٣ سجل جديد وست تخصصات، مع التطبيق والصفحة ونسخة المتصفح"
+          git push origin HEAD:main
