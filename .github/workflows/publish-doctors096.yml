@@ -1,0 +1,91 @@
+name: publish-doctors096
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-doctors096
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify the uploaded APK and give it its real name
+        run: |
+          set -euo pipefail
+          src=$(ls -1 get/doctors/*doctors-0.9.6.apk | head -1)
+          test -n "$src"
+          echo "apk: $src"
+          test "$(stat -c%s "$src")" = 20374546
+          test "$(sha256sum "$src" | cut -d' ' -f1)" = 30215747b01a8c35a01f6f5a2e85a9867bdf639fe7edc7ed45c02a2ef5f07361
+          mv -f "$src" get/doctors/doctors-0.9.6.apk
+          test -f get/doctors/doctors-0.9.5.apk
+          echo apk-ok
+      - name: Unpack and verify the page bundle
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *d095p.zip | head -1)
+          test -n "$zip"
+          echo "bundle: $zip"
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          test "$(sha256sum get/doctors/index.html | cut -d' ' -f1)" = cc5eb77ee1d69f5602f1a9ea675e94a0e50e7272ee5182d410df227de35d92e2
+          test "$(sha256sum medapp-latest.json | cut -d' ' -f1)" = 5d528323a4579729cce68324b537ca96a1486efd9b5438ef0bb8cdd16f0aa1b9
+          grep -q 'doctors-0.9.6.apk' get/doctors/index.html
+          grep -q '30215747b01a8c35a01f6f5a2e85a9867bdf639fe7edc7ed45c02a2ef5f07361' get/doctors/index.html
+          ! grep -q 'doctors-0.9.5.apk' get/doctors/index.html
+          test "$(sha256sum dir-v11.json | cut -d' ' -f1)" = 1db04085631dfbac38ccfa4fa1eba8c57cf9efcdfa86875d5de3b7762d84673f
+          python3 -c "import json;d=json.load(open('dir-v11.json'));assert d['version']==11 and len(d['entries'])==3788, (d['version'],len(d['entries']))"
+          python3 -c "import json;d=json.load(open('medapp-latest.json'));assert d['versionCode']==55 and d['versionName']=='0.9.6' and d['url']=='https://maarifa.rweb.site/get/doctors/doctors-0.9.6.apk' and d['notes']=='نزل تحديث جديد للتطبيق. ثبّته فوق القديم من غير ما تمسحه.', d"
+          echo page-ok
+      - name: Unpack and verify the patched web build
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *w095p.zip | head -1)
+          test -n "$zip"
+          echo "bundle: $zip"
+          rm -rf "$RUNNER_TEMP/w"; mkdir -p "$RUNNER_TEMP/w"
+          unzip -q "$zip" -d "$RUNNER_TEMP/w"
+          cd "$RUNNER_TEMP/w/doctors-app"
+          test "$(sha256sum index.html | cut -d' ' -f1)" = 45767f88f304cb30a25ac94c78951f9d67e25ce399a33c6a2be81f9d9ee89399
+          test "$(sha256sum manifest.json | cut -d' ' -f1)" = 3f32a899a90b6f7624c820ce433d94e6d7ba3f2402d101728bdc47bdb24f512c
+          test "$(sha256sum main.dart.js | cut -d' ' -f1)" = 7d53d92e76946463ee7a6ebe60a882969b4f1d3fe2cce7f2abb1579387dba52d
+          test "$(sha256sum flutter_bootstrap.js | cut -d' ' -f1)" = 7d8b1bfc0d8362dd697f04a1ad9ee12be199d87a7834daab3c6d78b4909af5c9
+          test "$(sha256sum doctors-offline-sw.js | cut -d' ' -f1)" = 7b4a5cd5cec431be142f72d595356a3da826fe2a2d207860710b9e75568bb6c7
+          test "$(sha256sum version.json | cut -d' ' -f1)" = 95f8ea161e2b2f23a73b80ec2474f41149879d0b5a90f111b385e500fe440a9a
+          test -f .last_build_id
+          grep -q 'dpInstall' main.dart.js
+          grep -q "doctors-offline-sw.js" index.html
+          grep -q 'dir="rtl"' index.html
+          grep -q 'دليل الأطباء' manifest.json
+          python3 -c "import json;d=json.load(open('version.json'));assert d['version']=='0.9.6' and d['build_number']=='55', d"
+          python3 -c "import json;d=json.load(open('assets/assets/directory.json'));assert len(d['entries'])==3788, len(d['entries']);assert sum(1 for x in d['entries'] if x.get('city')=='نجع حمادي')==255"
+          echo web-ok
+      - name: Rollback branch, then publish
+        run: |
+          set -euo pipefail
+          git config user.name "publish-doctors096-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-publish-doctors096-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          cp -a "$RUNNER_TEMP/d/get/doctors/index.html" get/doctors/index.html
+          cp -a "$RUNNER_TEMP/d/medapp-latest.json" medapp-latest.json
+          rm -rf doctors-app
+          cp -a "$RUNNER_TEMP/w/doctors-app" doctors-app
+          cp -f "$RUNNER_TEMP/d/dir-v11.json" doctors-app/assets/assets/directory.json
+          test "$(sha256sum doctors-app/assets/assets/directory.json | cut -d' ' -f1)" = 1db04085631dfbac38ccfa4fa1eba8c57cf9efcdfa86875d5de3b7762d84673f
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- '*.zip'
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctors096.yml
+          git rm -q -f --ignore-unmatch .github/workflows/bump-sw-d10.yml
+          git add -A
+          git commit -m "دليل الأطباء 0.9.6 (بناء 55): التطبيق والصفحة ونسخة المتصفح وبيانات 11"
+          git push origin HEAD:main
