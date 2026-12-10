@@ -1,0 +1,61 @@
+name: publish-purawa
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-purawa
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify
+        run: |
+          set -euo pipefail
+          zip=$(find . -name '*two.zip' -not -path './.git/*' | head -1)
+          test -n "$zip"
+          echo "bundle: $zip"
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          test "$(sha256sum index.html | cut -d' ' -f1)" = 263e296df0b414a220bb7f4319718b5ddbdcd03227c12dcb2b2a838995ee6f51
+          test "$(sha256sum sitemap.xml | cut -d' ' -f1)" = 7a733b9d641cd13d53fc8f5a9c6054ea173b57f928dd2721166fb51060f53aa6
+          test "$(sha256sum t/huawei-pura-x-max/index.html | cut -d' ' -f1)" = 06e72b129d50f37d765b5e95ea5a4d1dabafe6f6a2473e9de632304a1646661e
+          test "$(sha256sum t/whatsapp-scam-alert/index.html | cut -d' ' -f1)" = 1cfb6825c57182b17c983fe4de5ea1e2239f942a16e2d111b3c3232d9f84d192
+          test "$(sha256sum assets/13-huawei-pura-x-max.jpg | cut -d' ' -f1)" = 0d026178309c1e207330b7b60b364af6d1ab3849aa8694506e64006bd9e1d525
+          test "$(sha256sum assets/14-whatsapp-scam-alert.jpg | cut -d' ' -f1)" = 0a563c5970fe69c1cfb9d3e624d196d07c7fe4649afeef398f3d71cae09b5e7a
+          grep -q 'Pura X Max' t/huawei-pura-x-max/index.html
+          grep -q 'Scam Alert' t/whatsapp-scam-alert/index.html
+          grep -q 'huawei-pura-x-max' sitemap.xml
+          grep -q 'whatsapp-scam-alert' sitemap.xml
+          grep -q '"id":"huawei-pura-x-max"' index.html
+          grep -q '"id":"whatsapp-scam-alert"' index.html
+          echo ok
+      - name: Rollback branch, then publish
+        run: |
+          set -euo pipefail
+          git config user.name "publish-purawa"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-purawa-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          mkdir -p t/huawei-pura-x-max t/whatsapp-scam-alert
+          cp -a "$RUNNER_TEMP/d/index.html" index.html
+          cp -a "$RUNNER_TEMP/d/sitemap.xml" sitemap.xml
+          cp -a "$RUNNER_TEMP/d/t/huawei-pura-x-max/index.html" t/huawei-pura-x-max/index.html
+          cp -a "$RUNNER_TEMP/d/t/whatsapp-scam-alert/index.html" t/whatsapp-scam-alert/index.html
+          cp -a "$RUNNER_TEMP/d/assets/13-huawei-pura-x-max.jpg" assets/13-huawei-pura-x-max.jpg
+          cp -a "$RUNNER_TEMP/d/assets/14-whatsapp-scam-alert.jpg" assets/14-whatsapp-scam-alert.jpg
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git ls-files '*two.zip' | xargs -r git rm -q -f --
+          git rm -q -f --ignore-unmatch .github/workflows/publish-purawa.yml
+          git add -A index.html sitemap.xml t/huawei-pura-x-max t/whatsapp-scam-alert assets/13-huawei-pura-x-max.jpg assets/14-whatsapp-scam-alert.jpg
+          git commit -m "موضوعين جداد: هواوي Pura X Max وتنبيه واتساب ضد النصب"
+          git push origin HEAD:main
