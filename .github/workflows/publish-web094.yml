@@ -28,7 +28,7 @@ jobs:
           grep -q "doctors-offline-sw.js" index.html
           grep -q 'dir="rtl"' index.html
           grep -q '_flutter.loader.load();' flutter_bootstrap.js
-          if grep -q 'serviceWorkerSettings' flutter_bootstrap.js; then echo "flutter sw still registered"; exit 1; fi
+          if grep -q 'serviceWorkerVersion' flutter_bootstrap.js; then echo "flutter own sw still registered"; exit 1; fi
           python3 -c "import json;d=json.load(open('version.json'));assert d['version']=='0.9.4' and d['build_number']=='53', d"
           echo ok
       - name: Rollback branch, then publish
