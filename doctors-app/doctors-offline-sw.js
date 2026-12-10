@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '77bf67ad9098';
+const VERSION = 'dc5bc7173709';
 const CACHE = 'doctors-app-' + VERSION;
 const ASSETS = [
   ".last_build_id",

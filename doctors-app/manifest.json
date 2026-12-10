@@ -1,13 +1,11 @@
 {
-    "name": "دليل الأطباء",
-    "short_name": "دليل الأطباء",
-    "id": "/doctors-app/",
-    "start_url": "/doctors-app/",
-    "scope": "/doctors-app/",
+    "name": "med_center",
+    "short_name": "med_center",
+    "start_url": ".",
     "display": "standalone",
-    "background_color": "#0E8F83",
-    "theme_color": "#0E8F83",
-    "description": "دليل الأطباء: أطباء ومعامل ومراكز بالاسم والتخصص والعنوان، مع بحث وفلترة بالمحافظة والمدينة.",
+    "background_color": "#0175C2",
+    "theme_color": "#0175C2",
+    "description": "A new Flutter project.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
@@ -33,7 +31,5 @@
             "type": "image/png",
             "purpose": "maskable"
         }
-    ],
-    "lang": "ar",
-    "dir": "rtl"
+    ]
 }
