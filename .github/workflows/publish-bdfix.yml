@@ -1,0 +1,52 @@
+name: publish-bdfix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-bdfix
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify
+        run: |
+          set -euo pipefail
+          zip=$(find . -name '*bdfix.zip' -not -path './.git/*' | head -1)
+          test -n "$zip"
+          echo "bundle: $zip"
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d"
+          test "$(sha256sum index.html | cut -d' ' -f1)" = c67a7294e2c34bec2e4fb416ecd63d23c2765eda20bd1093d46115359f84e128
+          test "$(sha256sum t/bitdefender-total-security/index.html | cut -d' ' -f1)" = fd3c9cacecf9b01fa2f74e668676f8b67c215cf9cc100c6592b428e2e93260f9
+          grep -q 'login.bitdefender.com/central/signup.html?icid=button%7Cc%7Cts_i%7Ctrial_link_dw' index.html
+          grep -q 'final_url%3D/devices&lang=en_US' index.html
+          if grep -q 'bit.ly/Bitdefender-Total-Security' index.html t/bitdefender-total-security/index.html; then echo "old shortlink still present"; exit 1; fi
+          if grep -q 'Google Play' t/bitdefender-total-security/index.html; then echo "stale play note still present"; exit 1; fi
+          grep -q '30 يومًا' t/bitdefender-total-security/index.html
+          grep -q '5 أجهزة' t/bitdefender-total-security/index.html
+          echo ok
+      - name: Rollback branch, then publish
+        run: |
+          set -euo pipefail
+          git config user.name "publish-bdfix"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-bdfix-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          cp -a "$RUNNER_TEMP/d/index.html" index.html
+          cp -a "$RUNNER_TEMP/d/t/bitdefender-total-security/index.html" t/bitdefender-total-security/index.html
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git ls-files '*bdfix.zip' | xargs -r git rm -q -f --
+          git rm -q -f --ignore-unmatch .github/workflows/publish-bdfix.yml
+          git add -A index.html t/bitdefender-total-security/index.html
+          git commit -m "Bitdefender: رابط التجربة الرسمي بدل الشورت لينك"
+          git push origin HEAD:main
