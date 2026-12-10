@@ -1,0 +1,40 @@
+name: publish-dir-v10-maarifa
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-dir-v10-maarifa
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch the canonical file and verify it
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://3laa-aboshosha.github.io/doctors/assets/assets/directory.json?cb=$RANDOM" -o "$RUNNER_TEMP/directory.json"
+          echo "got $(sha256sum "$RUNNER_TEMP/directory.json" | cut -d' ' -f1) $(stat -c%s "$RUNNER_TEMP/directory.json")"
+          test "$(sha256sum "$RUNNER_TEMP/directory.json" | cut -d' ' -f1)" = 3943888bba71ac54b398b449a4ecf6b28383d8c98eb44c8edf50b29b03e64bfd
+          test "$(stat -c%s "$RUNNER_TEMP/directory.json")" = 3018387
+          python3 -c "import json;d=json.load(open('$RUNNER_TEMP/directory.json'));assert d['version']==10 and d['updated']=='2026-12-10' and len(d['entries'])==3788, (d['version'],d['updated'],len(d['entries']));assert not any(e.get('id')==4522 for e in d['entries']);e=[x for x in d['entries'] if x.get('id')==1142];assert len(e)==1;ph=[p for c in e[0]['clinics'] for p in c['phones']];assert len(ph)==1 and ph[0]['number']=='01002798359', ph;print('ok',d['version'],len(d['entries']),ph[0]['number'])"
+      - name: Rollback branch, then publish
+        run: |
+          set -euo pipefail
+          git config user.name "dir-v10-maarifa"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-dir-v10-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          cp -f "$RUNNER_TEMP/directory.json" doctors-app/assets/assets/directory.json
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch .github/workflows/publish-dir-v10-maarifa.yml
+          git add -A
+          git commit -m "دليل الأطباء: نسخة البيانات 10 في نسخة المتصفح (٣٬٧٨٨ سجل)"
+          git push origin HEAD:main
