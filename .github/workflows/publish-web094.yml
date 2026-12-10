@@ -1,0 +1,52 @@
+name: publish-web094
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-web094
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack and verify the patched web build
+        run: |
+          set -euo pipefail
+          zip=$(ls -1 *w094p.zip | head -1)
+          test -n "$zip"
+          echo "bundle: $zip"
+          rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
+          unzip -q "$zip" -d "$RUNNER_TEMP/d"
+          cd "$RUNNER_TEMP/d/doctors-app"
+          test "$(sha256sum index.html | cut -d' ' -f1)" = 45767f88f304cb30a25ac94c78951f9d67e25ce399a33c6a2be81f9d9ee89399
+          test "$(sha256sum main.dart.js | cut -d' ' -f1)" = dc5bc71737090872ff0ca1525fbe3c8fc8aa158c458d6012ecb2d9d4c36c6bd7
+          grep -q 'dpInstall' main.dart.js
+          grep -q "doctors-offline-sw.js" index.html
+          grep -q 'dir="rtl"' index.html
+          grep -q '_flutter.loader.load();' flutter_bootstrap.js
+          if grep -q 'serviceWorkerSettings' flutter_bootstrap.js; then echo "flutter sw still registered"; exit 1; fi
+          python3 -c "import json;d=json.load(open('version.json'));assert d['version']=='0.9.4' and d['build_number']=='53', d"
+          echo ok
+      - name: Rollback branch, then publish
+        run: |
+          set -euo pipefail
+          git config user.name "web094-publish"
+          git config user.email "actions@users.noreply.github.com"
+          rb="rollback-pre-web094-$(git rev-parse --short HEAD)"
+          git branch "$rb" HEAD
+          git push origin "$rb"
+          echo "rollback branch: $rb"
+          rm -rf doctors-app
+          cp -a "$RUNNER_TEMP/d/doctors-app" doctors-app
+      - name: Commit and clean up
+        run: |
+          set -euo pipefail
+          git rm -q -f --ignore-unmatch -- *.zip
+          git rm -q -f --ignore-unmatch .github/workflows/publish-web094.yml
+          git add -A
+          git commit -m "نسخة المتصفح 0.9.4 (بناء 53): نفس قشرة الموقع بعد البناء"
+          git push origin HEAD:main
