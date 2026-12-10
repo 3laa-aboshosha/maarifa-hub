@@ -16,7 +16,7 @@ jobs:
       - name: Unpack and verify
         run: |
           set -euo pipefail
-          zip=$(ls -1 *ph2.zip | head -1)
+          zip=$(find . -name '*ph2.zip' -not -path './.git/*' | head -1)
           test -n "$zip"
           echo "bundle: $zip"
           rm -rf "$RUNNER_TEMP/d"; mkdir -p "$RUNNER_TEMP/d"
@@ -42,7 +42,7 @@ jobs:
       - name: Commit and clean up
         run: |
           set -euo pipefail
-          git rm -q -f --ignore-unmatch -- *.zip
+          git ls-files '*ph2.zip' | xargs -r git rm -q -f --
           git rm -q -f --ignore-unmatch .github/workflows/publish-phones1210b.yml
           git add -A index.html t/phone-picks-egypt/index.html
           git commit -m "صفحة أسعار الموبايلات: تصحيح سطر المصادر وتواريخه"
