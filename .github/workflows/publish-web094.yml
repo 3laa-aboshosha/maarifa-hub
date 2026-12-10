@@ -24,11 +24,12 @@ jobs:
           cd "$RUNNER_TEMP/d/doctors-app"
           test "$(sha256sum index.html | cut -d' ' -f1)" = 45767f88f304cb30a25ac94c78951f9d67e25ce399a33c6a2be81f9d9ee89399
           test "$(sha256sum main.dart.js | cut -d' ' -f1)" = dc5bc71737090872ff0ca1525fbe3c8fc8aa158c458d6012ecb2d9d4c36c6bd7
+          test "$(sha256sum flutter_bootstrap.js | cut -d' ' -f1)" = 7d8b1bfc0d8362dd697f04a1ad9ee12be199d87a7834daab3c6d78b4909af5c9
+          test "$(sha256sum doctors-offline-sw.js | cut -d' ' -f1)" = 195d613105daa1d8e3e2bf5199e1c4ad0dbde2c703732bb093a319064873559d
+          test "$(sha256sum version.json | cut -d' ' -f1)" = 75c3468a7fe8176107aab4c296ece81f268bde87187c1de584f4f78b9b9a690f
           grep -q 'dpInstall' main.dart.js
           grep -q "doctors-offline-sw.js" index.html
           grep -q 'dir="rtl"' index.html
-          grep -q '_flutter.loader.load();' flutter_bootstrap.js
-          if grep -q 'serviceWorkerVersion' flutter_bootstrap.js; then echo "flutter own sw still registered"; exit 1; fi
           python3 -c "import json;d=json.load(open('version.json'));assert d['version']=='0.9.4' and d['build_number']=='53', d"
           echo ok
       - name: Rollback branch, then publish
