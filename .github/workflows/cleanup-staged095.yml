@@ -1,0 +1,28 @@
+name: cleanup-staged095
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cleanup-staged095
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Remove the superseded staging files
+        run: |
+          set -euo pipefail
+          git config user.name "doctors095-cleanup"
+          git config user.email "actions@users.noreply.github.com"
+          git rm -q -f --ignore-unmatch get/doctors/1-doctors-0.9.5.apk
+          git rm -q -f --ignore-unmatch -- '*.zip'
+          git rm -q -f --ignore-unmatch .github/workflows/publish-doctors095.yml
+          git rm -q -f --ignore-unmatch .github/workflows/cleanup-staged095.yml
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to clean"; exit 0; fi
+          git commit -m "تنضيف ملفات 0.9.5 المؤقتة قبل إعادة البناء"
+          git push origin HEAD:main
