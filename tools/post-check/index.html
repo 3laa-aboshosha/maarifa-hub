@@ -1,0 +1,143 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص المنشور قبل النشر | موسوعة المعرفة</title>
+<meta name="description" content="الصق نص منشورك قبل ما تنشره، والتول يقولك هل هو مخالف لقواعد فيسبوك على الأرجح، وأي بند، والجملة اللي سببت الحكم. تقدير آلي مش قرار من فيسبوك.">
+<link rel="canonical" href="https://maarifa.rweb.site/tools/post-check/">
+<link rel="icon" href="../../assets/1-appicon192.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="موسوعة المعرفة">
+<meta property="og:title" content="فحص المنشور قبل النشر | موسوعة المعرفة"><meta property="og:description" content="الصق نص منشورك قبل ما تنشره، والتول يقولك هل هو مخالف لقواعد فيسبوك على الأرجح، وأي بند، وليه."><meta property="og:url" content="https://maarifa.rweb.site/tools/post-check/">
+<meta name="theme-color" content="#0b1230">
+<style>:root{--bg:#050a18;--panel:#0b1330;--line:#1b2a57;--ink:#e8eefc;--mut:#8b9bc4;--acc:#3b82f6;--acc2:#60a5fa;--bad:#ef4444;--good:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.8}
+.w{max-width:760px;margin:0 auto;padding:16px 16px 40px}a{color:var(--acc2)}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 14px}.top img{width:40px;height:40px;border-radius:10px}.top a{text-decoration:none;font-weight:700}
+h1{font-size:25px;margin:8px 0;line-height:1.5}.lead{color:var(--mut);margin:0 0 14px}
+.badge{display:inline-block;background:#1e3a8a;color:#cfe0ff;border-radius:999px;padding:1px 10px;font-size:12px;margin-inline-start:6px;font-weight:400;vertical-align:middle}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+label{display:block;font-weight:700;margin:0 0 6px}
+textarea{width:100%;min-height:170px;resize:vertical;background:#060c1e;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;line-height:1.9}
+textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+.count{color:var(--mut);font-size:13px}
+.btns{display:flex;gap:8px;margin-top:4px}.btns button{flex:1}
+button{font:inherit;border-radius:12px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:#0f1a3d;color:var(--ink);font-weight:700}
+button.go{background:linear-gradient(135deg,#3b82f6,#7c3aed);border:0;color:#fff}
+button[disabled]{opacity:.6;cursor:progress}
+.note{border-inline-start:3px solid #f59e0b;background:#1a1405;border-radius:8px;padding:8px 12px;margin:14px 0;color:#f3d9a0;font-size:14px}
+.hint{color:var(--mut);font-size:13px;margin:10px 0 0}
+#out{margin-top:16px}
+.v{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.v b{font-size:19px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.k{color:var(--mut);font-size:13px;margin:10px 0 2px}
+.quote{border-inline-start:3px solid var(--acc);background:#071026;border-radius:8px;padding:8px 12px;margin:4px 0;white-space:pre-wrap}
+.err{border-inline-start:3px solid var(--bad);background:#1a0708;border-radius:8px;padding:10px 12px;color:#ffd9d9}
+.foot{color:var(--mut);font-size:14px;margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-inline-end:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style></head><body><main class="w">
+<div class="top"><img src="../../assets/2-appicon512.png" alt=""><a href="../../">موسوعة المعرفة</a></div>
+<p style="color:var(--mut);font-size:14px;margin:0">أدوات › فحص المنشور</p>
+<h1>فحص المنشور قبل النشر <span class="badge">تجريبي</span></h1>
+<p class="lead">الصق نص منشورك قبل ما تنشره. التول يقراه ويقولك: مخالف على الأرجح ولا سليم، وأي بند من بنود فيسبوك، والجملة اللي سببت الحكم، وليه.</p>
+
+<div class="card">
+  <label for="post">نص المنشور</label>
+  <textarea id="post" maxlength="4000" placeholder="الصق هنا نص المنشور زي ما هو..."></textarea>
+  <div class="row"><span class="count"><span id="n">0</span> / 4000 حرف</span></div>
+  <div class="note" id="privacy">النص اللي بتلصقه بيتبعت من جهازك للسيرفر بتاعنا وبعد كده لموديل ذكاء اصطناعي عشان يحلله، ومش بنخزنه عندنا. الموديل من Google، والنسخة المجانية ممكن تستخدم النص لتحسين منتجاتها، فمتلصقش فيه بيانات شخصية زي تليفون أو عنوان أو اسم حد.</div>
+  <div class="btns"><button type="button" class="go" id="go">افحص المنشور</button><button type="button" id="clear">امسح</button></div>
+  <p class="hint">التول بيقرا النص بس. الصور والفيديو واللينكات مش بتتقرا، والمنشور اللي نصه سليم وصورته مخالفة ممكن يعدي.</p>
+</div>
+
+<div id="out" aria-live="polite"></div>
+
+<div class="foot">تقدير آلي، مش قرار من فيسبوك ومش نصيحة قانونية.<br>إعداد وتطوير: علاء أبوشوشة · <a href="../../">موسوعة المعرفة</a></div>
+</main>
+<script>
+// عنوان السيرفر (Cloudflare Worker). سيبها فاضية لحد ما الـWorker يتنشر.
+var ENDPOINT = '';
+
+var $ = function (id) { return document.getElementById(id); };
+var ta = $('post'), go = $('go'), out = $('out'), n = $('n');
+
+ta.addEventListener('input', function () { n.textContent = ta.value.length; });
+$('clear').addEventListener('click', function () { ta.value = ''; n.textContent = '0'; out.innerHTML = ''; ta.focus(); });
+
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+function showError(msg) {
+  out.innerHTML = '';
+  var box = el('div', 'card');
+  box.appendChild(el('div', 'err', msg));
+  out.appendChild(box);
+}
+
+function render(d) {
+  out.innerHTML = '';
+  var card = el('div', 'card');
+  var color = d.verdict === 'violating' ? 'var(--bad)' : (d.verdict === 'fine' ? 'var(--good)' : 'var(--warn)');
+  var head = el('div', 'v');
+  var dot = el('span', 'dot'); dot.style.background = color;
+  var b = el('b', null, d.verdict_label_ar || ''); b.style.color = color;
+  head.appendChild(dot); head.appendChild(b);
+  card.appendChild(head);
+
+  card.appendChild(el('div', 'k', 'البند'));
+  if (d.standard) {
+    var p = el('div');
+    var a = el('a', null, d.standard.ar + ' — ' + d.standard.en);
+    a.href = d.standard.url; a.target = '_blank'; a.rel = 'noopener';
+    p.appendChild(a);
+    card.appendChild(p);
+  } else {
+    card.appendChild(el('div', null, 'مفيش بند اتعلق بالمنشور.'));
+  }
+
+  if (d.quote) {
+    card.appendChild(el('div', 'k', 'الجملة اللي أثّرت'));
+    card.appendChild(el('div', 'quote', d.quote));
+  }
+  if (d.reason_ar) {
+    card.appendChild(el('div', 'k', 'ليه'));
+    card.appendChild(el('div', null, d.reason_ar));
+  }
+  if (d.confidence_label_ar) card.appendChild(el('div', 'k', d.confidence_label_ar));
+  if (d.could_change) {
+    card.appendChild(el('div', 'k', 'إيه اللي ممكن يغيّر الحكم'));
+    card.appendChild(el('div', null, d.could_change));
+  }
+  if (d.disclaimer_ar) card.appendChild(el('div', 'note', d.disclaimer_ar));
+  out.appendChild(card);
+}
+
+go.addEventListener('click', function () {
+  var post = ta.value.trim();
+  out.innerHTML = '';
+  if (post.length < 15) { showError('النص قصير أوي. الصق المنشور كامل.'); return; }
+  if (!ENDPOINT) {
+    showError('التول لسه مش متوصل بالسيرفر. (لازم عنوان الـWorker يتحط في أعلى السكربت.)');
+    return;
+  }
+  go.disabled = true;
+  var old = go.textContent;
+  go.innerHTML = '<span class="spin"></span>بيفحص...';
+  fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ post: post })
+  }).then(function (r) {
+    return r.json().catch(function () { return { error: 'bad_response' }; }).then(function (j) { return { ok: r.ok, status: r.status, body: j }; });
+  }).then(function (res) {
+    var j = res.body || {};
+    if (res.ok && !j.error && j.verdict) { render(j); return; }
+    var msg = j.message_ar || (j.error === 'quota' ? 'التول وصل حده اليومي من الموديل. جرب بكرة.' : 'حصلت مشكلة. جرب تاني بعد شوية.');
+    showError(msg);
+  }).catch(function () {
+    showError('مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.');
+  }).then(function () {
+    go.disabled = false;
+    go.textContent = old;
+  });
+});
+</script>
+</body></html>

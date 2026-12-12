@@ -1,0 +1,8 @@
+# للناس اللي هتنشر من الكمبيوتر بأمر واحد (اختياري).
+# من جوه مجلد tools/post-check:  npx wrangler deploy
+# وبعدها:                        npx wrangler secret put GEMINI_API_KEY
+name = "maarifa-post-check"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# مش محتاجين أي bindings. المفتاح بيتحفظ كـSecret.
