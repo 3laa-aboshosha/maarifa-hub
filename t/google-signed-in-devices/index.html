@@ -9,13 +9,17 @@
 <meta name="theme-color" content="#0b1230">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "مين داخل على حسابك؟ اعرف الأجهزة المسجلة في حساب جوجل وسجّل خروج منها", "description": "إزاي تشوف الأجهزة اللي داخلة على حساب جوجل وجيميل، وتسجّل خروج من جهاز مش بتاعك أو مش بتستخدمه، وإيه علامات إن حد تاني بيستخدم حسابك.", "image": ["https://maarifa.rweb.site/assets/og/google-signed-in-devices.jpg"], "inLanguage": "ar", "mainEntityOfPage": "https://maarifa.rweb.site/t/google-signed-in-devices/"}</script>
 <style>body{margin:0;background:#050a18;color:#e8eefc;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9}main{max-width:760px;margin:0 auto;padding:20px 16px 40px}a{color:#60a5fa}h1{font-size:26px;line-height:1.5}h2{font-size:20px;border-right:4px solid #3b82f6;padding-right:10px;margin-top:28px}img.hero{max-width:100%;border-radius:12px;background:#fff}.open{display:block;text-align:center;margin:14px 0;padding:14px 18px;border-radius:14px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none}img.hero{display:block;width:100%;height:auto}footer{margin-top:30px;color:#8b9bc4;font-size:13px}
-/* تكبير الصور: أي صورة في شرح الموضوع تفتح بحجمها الكامل لما حد يضغط عليها */
-.abody figure.media img,figure.phfig img,.hart img{cursor:zoom-in}
-.lbx{position:fixed;inset:0;z-index:9999;background:rgba(4,8,20,.94);display:none;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+/* تكبير الصور: أي صورة في الموضوع تفتح على الشاشة كلها لما حد يضغط عليها */
+.abody figure.media img,figure.phfig img,.hart img,main img.hero{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:9999;background:rgba(4,8,20,.96);display:none;align-items:center;justify-content:center;padding:14px;touch-action:none;overscroll-behavior:contain}
 .lbx.on{display:flex}
-.lbx img{max-width:100%;max-height:100%;border-radius:12px;border:1px solid #24376a;background:#000;box-shadow:0 18px 60px rgba(0,0,0,.65)}
-.lbx .lbx-x{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;border:1px solid #2b3d6b;background:#0f1a3d;color:#e8eefc;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.lbx .lbx-h{position:absolute;bottom:12px;right:0;left:0;text-align:center;color:#9fb0d6;font-size:13px;padding:0 18px}
+.lbx-prev{position:absolute;inset:14px;background-repeat:no-repeat;background-position:center;background-size:contain}
+.lbx-full{position:relative;max-width:100%;max-height:100%;border-radius:12px;border:1px solid #24376a;box-shadow:0 18px 60px rgba(0,0,0,.65);opacity:0;transition:opacity .12s}
+.lbx-full.ready{opacity:1}
+.lbx-spin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:none;color:#9fb0d6;font-size:14px;background:rgba(15,26,61,.9);border:1px solid #2b3d6b;border-radius:10px;padding:8px 14px}
+.lbx-spin.show{display:block}
+.lbx-x{position:absolute;top:12px;left:12px;width:46px;height:46px;border-radius:50%;border:1px solid #2b3d6b;background:#0f1a3d;color:#e8eefc;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lbx-h{position:absolute;bottom:10px;right:0;left:0;text-align:center;color:#9fb0d6;font-size:13px;padding:0 18px}
 </style></head><body><main>
 <p><a href="../../">موسوعة المعرفة</a> › كيف تحمي نفسك وهاتفك من الاختراق</p>
 <h1>مين داخل على حسابك؟ اعرف الأجهزة المسجلة في حساب جوجل وسجّل خروج منها</h1>
@@ -50,26 +54,52 @@
 <footer><a href="../../">كل المواضيع</a></footer>
 </main>
 <script>
-/* الصور: أي صورة في شرح الموضوع تفتح بحجمها الكامل لما حد يضغط عليها، وتتقفل بالضغط في أي مكان أو بـEsc. */
+/* الصور: أي صورة في الموضوع تفتح على الشاشة كلها لما حد يضغط عليها.
+   الصورة اللي شايفها بتظهر في نفس اللحظة (من الكاش)، والنسخة الكبيرة بتحل مكانها
+   أول ما تجهز — عشان مفيش شاشة فاضية ولا تعليق. بتتقفل بالضغط في أي مكان أو بـEsc. */
 (function(){
-  var box=null;
-  function close(){ if(!box)return; box.classList.remove('on'); document.documentElement.style.overflow=''; }
-  function open(src,alt){
-    if(!box){
-      box=document.createElement('div'); box.className='lbx';
-      box.innerHTML='<button type="button" class="lbx-x" aria-label="إغلاق">&times;</button><img alt=""><div class="lbx-h"></div>';
-      document.body.appendChild(box);
-    }
-    var im=box.querySelector('img'), cap=box.querySelector('.lbx-h');
-    im.src=src; im.alt=alt||''; cap.textContent=alt||'';
-    box.classList.add('on'); document.documentElement.style.overflow='hidden';
+  var box=null, full=null, spin=null, prev=null, cap=null, timer=null, want='';
+  function build(){
+    box=document.createElement('div'); box.className='lbx';
+    box.innerHTML='<div class="lbx-prev"></div><img class="lbx-full" alt="" decoding="async"><div class="lbx-spin">بيحمّل الصورة…</div><button type="button" class="lbx-x" aria-label="إغلاق">&times;</button><div class="lbx-h"></div>';
+    document.body.appendChild(box);
+    full=box.querySelector('.lbx-full'); spin=box.querySelector('.lbx-spin');
+    prev=box.querySelector('.lbx-prev'); cap=box.querySelector('.lbx-h');
+  }
+  function close(){
+    if(!box||!box.classList.contains('on'))return;
+    box.classList.remove('on');
+    document.documentElement.style.overflow=''; document.body.style.overflow='';
+    if(timer){clearTimeout(timer);timer=null;}
+    if(full){full.onload=null;full.onerror=null;full.classList.remove('ready');full.removeAttribute('src');}
+    if(prev) prev.style.backgroundImage='';
+    want='';
+  }
+  function open(img){
+    if(!box) build();
+    var src=img.currentSrc||img.getAttribute('src')||'';
+    var alt=img.getAttribute('alt')||'';
+    if(!src) return;
+    want=src;
+    prev.style.backgroundImage='url("'+src.replace(/["\\]/g,'')+'")';
+    cap.textContent=alt; full.alt=alt;
+    full.classList.remove('ready'); spin.classList.remove('show');
+    box.classList.add('on');
+    document.documentElement.style.overflow='hidden'; document.body.style.overflow='hidden';
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(function(){ if(want===src&&!full.classList.contains('ready')) spin.classList.add('show'); },400);
+    full.onload=function(){ if(want!==src)return; if(timer)clearTimeout(timer); full.classList.add('ready'); spin.classList.remove('show'); };
+    full.onerror=function(){ if(timer)clearTimeout(timer); spin.textContent='الصورة مش راضية تفتح'; spin.classList.add('show'); };
+    if(full.getAttribute('src')!==src) full.setAttribute('src',src);
+    if(full.complete&&full.naturalWidth){ if(timer)clearTimeout(timer); full.classList.add('ready'); }
   }
   document.addEventListener('click',function(e){
     if(box&&box.classList.contains('on')){ close(); return; }
-    var img=e.target.closest&&e.target.closest('figure.media img,figure.phfig img,.hart img');
-    if(img){ e.preventDefault(); open(img.currentSrc||img.getAttribute('src'),img.getAttribute('alt')); }
+    var img=e.target.closest&&e.target.closest('figure.media img,figure.phfig img,.hart img,main img.hero');
+    if(img){ e.preventDefault(); open(img); }
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') close(); });
 })();
 </script>
+
 </body></html>
