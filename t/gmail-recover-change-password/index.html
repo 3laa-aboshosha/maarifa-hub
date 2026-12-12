@@ -8,7 +8,15 @@
 <meta name="twitter:card" content="summary_large_image"><meta property="og:image:width" content="960"><meta property="og:image:height" content="600"><meta name="twitter:image" content="https://maarifa.rweb.site/assets/og/gmail-recover-change-password.jpg">
 <meta name="theme-color" content="#0b1230">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "حساب جيميل ضاع منك؟ إزاي تسترجعه وتغيّر الباسورد", "description": "خطوات جوجل الرسمية: استرجاع الحساب لو نسيت الباسورد أو الإيميل، وتغيير الباسورد، وإيه تعمله لو شاكك إن حد دخل حسابك.", "image": ["https://maarifa.rweb.site/assets/og/gmail-recover-change-password.jpg"], "inLanguage": "ar", "mainEntityOfPage": "https://maarifa.rweb.site/t/gmail-recover-change-password/"}</script>
-<style>body{margin:0;background:#050a18;color:#e8eefc;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9}main{max-width:760px;margin:0 auto;padding:20px 16px 40px}a{color:#60a5fa}h1{font-size:26px;line-height:1.5}h2{font-size:20px;border-right:4px solid #3b82f6;padding-right:10px;margin-top:28px}img.hero{max-width:100%;border-radius:12px;background:#fff}.open{display:block;text-align:center;margin:14px 0;padding:14px 18px;border-radius:14px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none}img.hero{display:block;width:100%;height:auto}footer{margin-top:30px;color:#8b9bc4;font-size:13px}</style></head><body><main>
+<style>body{margin:0;background:#050a18;color:#e8eefc;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9}main{max-width:760px;margin:0 auto;padding:20px 16px 40px}a{color:#60a5fa}h1{font-size:26px;line-height:1.5}h2{font-size:20px;border-right:4px solid #3b82f6;padding-right:10px;margin-top:28px}img.hero{max-width:100%;border-radius:12px;background:#fff}.open{display:block;text-align:center;margin:14px 0;padding:14px 18px;border-radius:14px;background:#3b82f6;color:#fff;font-weight:700;text-decoration:none}img.hero{display:block;width:100%;height:auto}footer{margin-top:30px;color:#8b9bc4;font-size:13px}
+/* تكبير الصور: أي صورة في شرح الموضوع تفتح بحجمها الكامل لما حد يضغط عليها */
+.abody figure.media img,figure.phfig img,.hart img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:9999;background:rgba(4,8,20,.94);display:none;align-items:center;justify-content:center;padding:18px;cursor:zoom-out}
+.lbx.on{display:flex}
+.lbx img{max-width:100%;max-height:100%;border-radius:12px;border:1px solid #24376a;background:#000;box-shadow:0 18px 60px rgba(0,0,0,.65)}
+.lbx .lbx-x{position:absolute;top:12px;left:12px;width:44px;height:44px;border-radius:50%;border:1px solid #2b3d6b;background:#0f1a3d;color:#e8eefc;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.lbx .lbx-h{position:absolute;bottom:12px;right:0;left:0;text-align:center;color:#9fb0d6;font-size:13px;padding:0 18px}
+</style></head><body><main>
 <p><a href="../../">موسوعة المعرفة</a> › كيف تحمي نفسك وهاتفك من الاختراق</p>
 <h1>حساب جيميل ضاع منك؟ إزاي تسترجعه وتغيّر الباسورد</h1>
 <img class="hero" src="https://maarifa.rweb.site/assets/og/gmail-recover-change-password.jpg" alt="حساب جيميل ضاع منك؟ إزاي تسترجعه وتغيّر الباسورد" width="960" height="600">
@@ -49,4 +57,28 @@
 <p><a href="https://support.google.com/accounts/answer/6294825?hl=en" rel="noopener">جوجل: لو الحساب اتخترق</a></p>
 <p><a href="https://support.google.com/accounts/answer/183723?hl=en" rel="noopener">جوجل: معلومات الاسترجاع</a></p>
 <footer><a href="../../">كل المواضيع</a></footer>
-</main></body></html>
+</main>
+<script>
+/* الصور: أي صورة في شرح الموضوع تفتح بحجمها الكامل لما حد يضغط عليها، وتتقفل بالضغط في أي مكان أو بـEsc. */
+(function(){
+  var box=null;
+  function close(){ if(!box)return; box.classList.remove('on'); document.documentElement.style.overflow=''; }
+  function open(src,alt){
+    if(!box){
+      box=document.createElement('div'); box.className='lbx';
+      box.innerHTML='<button type="button" class="lbx-x" aria-label="إغلاق">&times;</button><img alt=""><div class="lbx-h"></div>';
+      document.body.appendChild(box);
+    }
+    var im=box.querySelector('img'), cap=box.querySelector('.lbx-h');
+    im.src=src; im.alt=alt||''; cap.textContent=alt||'';
+    box.classList.add('on'); document.documentElement.style.overflow='hidden';
+  }
+  document.addEventListener('click',function(e){
+    if(box&&box.classList.contains('on')){ close(); return; }
+    var img=e.target.closest&&e.target.closest('figure.media img,figure.phfig img,.hart img');
+    if(img){ e.preventDefault(); open(img.currentSrc||img.getAttribute('src'),img.getAttribute('alt')); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Esc') close(); });
+})();
+</script>
+</body></html>
