@@ -3,5 +3,5 @@
   // المفتاح بيتحط كـ Secret في لوحة Cloudflare باسم GEMINI_API_KEY — مش هنا.
   "name": "maarifa-post-check",
   "main": "index.js",
-  "compatibility_date": "2026-12-13"
+  "compatibility_date": "2026-12-01"
 }
