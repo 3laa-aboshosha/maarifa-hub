@@ -1,0 +1,7 @@
+{
+  // Worker بيفحص منشور فيسبوك مقابل بنود قواعد فيسبوك.
+  // المفتاح بيتحط كـ Secret في لوحة Cloudflare باسم GEMINI_API_KEY — مش هنا.
+  "name": "maarifa-post-check",
+  "main": "index.js",
+  "compatibility_date": "2026-12-13"
+}
