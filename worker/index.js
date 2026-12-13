@@ -22,7 +22,7 @@ export const AI_OUTPUT_HINT = '\n\nرد بـJSON بس، بالمفاتيح دي 
 
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
-const MAX_CHARS = 4000;
+const MAX_CHARS = 10000;
 const MIN_CHARS = 15;
 
 // الأصل (origin) المسموح له ينادي الـWorker. ضيف أصل تاني في السطر ده لو احتجت.
@@ -285,10 +285,10 @@ export const TEST_PAGE_HTML = `<!doctype html><html lang="ar" dir="rtl"><head><m
 <style>body{margin:0;background:#050a18;color:#e8eefc;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.8}.w{max-width:640px;margin:0 auto;padding:16px}h1{font-size:20px}textarea{width:100%;min-height:150px;background:#060c1e;color:#e8eefc;border:1px solid #1b2a57;border-radius:12px;padding:12px;font:inherit}button{margin-top:8px;background:#3b82f6;color:#fff;border:0;border-radius:12px;padding:10px 18px;font:inherit;font-weight:700}pre{background:#0b1330;border:1px solid #1b2a57;border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word}</style></head>
 <body><div class="w"><h1>تجربة فحص المنشور</h1><p>دي صفحة تجربة على السيرفر نفسه، مش الصفحة اللي هتتنشر.</p>
 <textarea id="t" placeholder="الصق منشور..."></textarea>
-<div id="c" style="margin-top:6px;color:var(--mut);font-size:12.5px">0 / 4000</div><br><button id="b">افحص</button><pre id="o">النتيجة هتظهر هنا.</pre></div>
+<div id="c" style="margin-top:6px;color:var(--mut);font-size:12.5px">0 / ${MAX_CHARS}</div><br><button id="b">افحص</button><pre id="o">النتيجة هتظهر هنا.</pre></div>
 <script>var t=document.getElementById('t'),o=document.getElementById('o'),b=document.getElementById('b'),c=document.getElementById('c');
-t.oninput=function(){c.textContent='\u2066'+t.value.length+' / 4000\u2069';};
-b.onclick=function(){if(t.value.length>4000){o.textContent='النص '+t.value.length+' حرف، والحد 4000. اقصص '+(t.value.length-4000)+' حرف وجرب تاني.';return;}b.disabled=true;o.textContent='بيفحص...';fetch(location.pathname,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({post:t.value})}).then(function(r){return r.json()}).then(function(j){o.textContent=JSON.stringify(j,null,2)}).catch(function(e){o.textContent='خطأ: '+e.message}).then(function(){b.disabled=false})};</script></body></html>`;
+t.oninput=function(){c.textContent='\u2066'+t.value.length+' / ${MAX_CHARS}\u2069';};
+b.onclick=function(){if(t.value.length>${MAX_CHARS}){o.textContent='النص '+t.value.length+' حرف، والحد ${MAX_CHARS}. اقصص '+(t.value.length-${MAX_CHARS})+' حرف وجرب تاني.';return;}b.disabled=true;o.textContent='بيفحص...';fetch(location.pathname,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({post:t.value})}).then(function(r){return r.json()}).then(function(j){o.textContent=JSON.stringify(j,null,2)}).catch(function(e){o.textContent='خطأ: '+e.message}).then(function(){b.disabled=false})};</script></body></html>`;
 
 export default {
   async fetch(request, env) {
