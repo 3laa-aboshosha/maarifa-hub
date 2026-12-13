@@ -42,9 +42,10 @@ button[disabled]{opacity:.6;cursor:progress}
 
 <div class="card">
   <label for="post">نص المنشور</label>
-  <textarea id="post" maxlength="4000" placeholder="الصق هنا نص المنشور زي ما هو..."></textarea>
-  <div class="row"><span class="count"><span id="n">0</span> / 4000 حرف</span></div>
+  <textarea id="post" maxlength="10000" placeholder="الصق هنا نص المنشور زي ما هو..."></textarea>
+  <div class="row"><span class="count"><span id="n">0</span> / 10000 حرف</span></div>
   <div class="note" id="privacy">النص اللي بتلصقه بيتبعت من جهازك للسيرفر بتاعنا وبعد كده لموديل ذكاء اصطناعي عشان يحلله، ومش بنخزنه عندنا. الموديل من Google، والنسخة المجانية ممكن تستخدم النص لتحسين منتجاتها، فمتلصقش فيه بيانات شخصية زي تليفون أو عنوان أو اسم حد.</div>
+  <div class="note" id="free">التول مجاني ومفيش عليه رسوم، بس الموديل اللي بيشتغل عليه ليه حد يومي للاستخدام المجاني. لو الحد خلص في يوم، هيظهرلك إن التول وصل حده وجرب تاني بعد شوية أو بكرة.</div>
   <div class="btns"><button type="button" class="go" id="go">افحص المنشور</button><button type="button" id="clear">امسح</button></div>
   <p class="hint">التول بيقرا النص بس. الصور والفيديو واللينكات مش بتتقرا، والمنشور اللي نصه سليم وصورته مخالفة ممكن يعدي.</p>
 </div>
@@ -54,8 +55,8 @@ button[disabled]{opacity:.6;cursor:progress}
 <div class="foot">تقدير آلي، مش قرار من فيسبوك ومش نصيحة قانونية.<br>إعداد وتطوير: علاء أبوشوشة · <a href="../../">موسوعة المعرفة</a></div>
 </main>
 <script>
-// عنوان السيرفر (Cloudflare Worker). سيبها فاضية لحد ما الـWorker يتنشر.
-var ENDPOINT = '';
+// عنوان السيرفر (Cloudflare Worker).
+var ENDPOINT = 'https://maarifa-post-check.3laa-aa-ibrahim.workers.dev/check';
 
 var $ = function (id) { return document.getElementById(id); };
 var ta = $('post'), go = $('go'), out = $('out'), n = $('n');
@@ -130,7 +131,7 @@ go.addEventListener('click', function () {
   }).then(function (res) {
     var j = res.body || {};
     if (res.ok && !j.error && j.verdict) { render(j); return; }
-    var msg = j.message_ar || (j.error === 'quota' ? 'التول وصل حده اليومي من الموديل. جرب بكرة.' : 'حصلت مشكلة. جرب تاني بعد شوية.');
+    var msg = (j.error === 'too_long' && j.chars && j.max) ? ('النص اللي وصل ' + j.chars + ' حرف، والحد ' + j.max + '. اقصص ' + (j.chars - j.max) + ' حرف وجرب تاني.') : (j.message_ar || (j.error === 'quota' ? 'التول وصل حده اليومي من الموديل. جرب بكرة.' : 'حصلت مشكلة. جرب تاني بعد شوية.'));
     showError(msg);
   }).catch(function () {
     showError('مش قادر أوصل للسيرفر. اتأكد من النت وجرب تاني.');
