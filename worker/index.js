@@ -287,7 +287,7 @@ export const TEST_PAGE_HTML = `<!doctype html><html lang="ar" dir="rtl"><head><m
 <textarea id="t" placeholder="الصق منشور..."></textarea>
 <div id="c" style="margin-top:6px;color:var(--mut);font-size:12.5px">0 / 4000</div><br><button id="b">افحص</button><pre id="o">النتيجة هتظهر هنا.</pre></div>
 <script>var t=document.getElementById('t'),o=document.getElementById('o'),b=document.getElementById('b'),c=document.getElementById('c');
-t.oninput=function(){c.textContent='\\u2066'+t.value.length+' / 4000\\u2069';};
+t.oninput=function(){c.textContent='\u2066'+t.value.length+' / 4000\u2069';};
 b.onclick=function(){if(t.value.length>4000){o.textContent='النص '+t.value.length+' حرف، والحد 4000. اقصص '+(t.value.length-4000)+' حرف وجرب تاني.';return;}b.disabled=true;o.textContent='بيفحص...';fetch(location.pathname,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({post:t.value})}).then(function(r){return r.json()}).then(function(j){o.textContent=JSON.stringify(j,null,2)}).catch(function(e){o.textContent='خطأ: '+e.message}).then(function(){b.disabled=false})};</script></body></html>`;
 
 export default {
