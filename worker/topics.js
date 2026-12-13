@@ -85,6 +85,26 @@ async function fetchText(url) {
  */
 export async function checkTopics(env, opts = {}) {
   const now = opts.now || Date.now();
+  try {
+    return await runOnce(env, now, opts);
+  } catch (e) {
+    // نسجل الفشل في نفس الحالة عشان GET /push/cron يوضح إيه اللي حصل.
+    const msg = String((e && e.message) || e).slice(0, 200);
+    if (env && env.PUSH_SUBS) {
+      try {
+        await env.PUSH_SUBS.put(
+          STATUS_KEY,
+          JSON.stringify({ last_run: new Date(now).toISOString(), error: msg }),
+        );
+      } catch {
+        /* المخزن نفسه مش شغال، مفيش حاجة نعملها */
+      }
+    }
+    throw e;
+  }
+}
+
+async function runOnce(env, now, opts) {
   const send = opts.send || broadcast;
   const fetchPage = opts.fetchText || fetchText;
 

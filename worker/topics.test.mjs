@@ -170,6 +170,7 @@ test('sitemap فاضي أو مش متاح: بيرمي خطأ ومش بيمسح �
   state.slugs = [];
   await assert.rejects(() => checkTopics(e, { now: 2, fetchText, send }), /empty_sitemap/);
   assert.equal(e.PUSH_SUBS.map.get('meta:topics-seen'), before);
+  assert.equal(JSON.parse(e.PUSH_SUBS.map.get('meta:cron-status')).error, 'empty_sitemap');
 
   await assert.rejects(
     () => checkTopics(e, { now: 3, fetchText: async () => { throw new Error('http_500'); }, send }),
