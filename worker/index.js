@@ -28,6 +28,8 @@ const MIN_CHARS = 15;
 // الأصل (origin) المسموح له ينادي الـWorker. ضيف أصل تاني في السطر ده لو احتجت.
 const ALLOWED_ORIGINS = [
   'https://maarifa.rweb.site',
+  // صفحة التجربة اللي على نفس الـWorker بتنده من نفس الأصل.
+  'https://maarifa-post-check.3laa-aa-ibrahim.workers.dev',
   'http://localhost:8080',
   'http://127.0.0.1:8080',
 ];
