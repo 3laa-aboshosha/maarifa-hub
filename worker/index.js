@@ -305,6 +305,10 @@ export default {
     }
 
     if (request.method === 'GET') {
+      // مؤقت للتشخيص: أسماء متغيّرات البيئة فقط، مش القيم. هيتشال بعد القراءة.
+      if (new URL(request.url).pathname === '/env-names') {
+        return jsonResponse({ names: Object.keys(env) }, 200, allowed);
+      }
       return new Response(TEST_PAGE_HTML, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
     }
 
