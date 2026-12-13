@@ -43,7 +43,7 @@ button[disabled]{opacity:.6;cursor:progress}
 <div class="card">
   <label for="post">نص المنشور</label>
   <textarea id="post" maxlength="10000" placeholder="الصق هنا نص المنشور زي ما هو..."></textarea>
-  <div class="row"><span class="count"><span id="n">0</span> / 10000 حرف</span></div>
+  <div class="row"><span class="count">الحروف: <span dir="ltr"><span id="n">0</span> / 10000</span></span></div>
   <div class="note" id="privacy">النص اللي بتلصقه بيتبعت من جهازك للسيرفر بتاعنا وبعد كده لموديل ذكاء اصطناعي عشان يحلله، ومش بنخزنه عندنا. الموديل من Google، والنسخة المجانية ممكن تستخدم النص لتحسين منتجاتها، فمتلصقش فيه بيانات شخصية زي تليفون أو عنوان أو اسم حد.</div>
   <div class="note" id="free">التول مجاني ومفيش عليه رسوم، بس الموديل اللي بيشتغل عليه ليه حد يومي للاستخدام المجاني. لو الحد خلص في يوم، هيظهرلك إن التول وصل حده وجرب تاني بعد شوية أو بكرة.</div>
   <div class="btns"><button type="button" class="go" id="go">افحص المنشور</button><button type="button" id="clear">امسح</button></div>
@@ -86,7 +86,7 @@ function render(d) {
   card.appendChild(el('div', 'k', 'البند'));
   if (d.standard) {
     var p = el('div');
-    var a = el('a', null, d.standard.ar + ' — ' + d.standard.en);
+    var a = el('a', null, d.standard.ar + ' \u2066(' + d.standard.en + ')\u2069');
     a.href = d.standard.url; a.target = '_blank'; a.rel = 'noopener';
     p.appendChild(a);
     card.appendChild(p);
