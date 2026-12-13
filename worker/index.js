@@ -15,6 +15,8 @@
  */
 
 const DEFAULT_MODEL = 'gemini-3.8-flash';
+// موديل Workers AI للطبقة البديلة (مجاني ضمن 10,000 Neurons/يوم).
+export const AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
 const MAX_CHARS = 4000;
@@ -289,7 +291,29 @@ export default {
 
     const key = env.GEMINI_API_KEY;
     if (!key) {
-      return jsonResponse({ error: 'no_key', message_ar: 'السيرفر مش متظبط: مفتاح الموديل مش موجود.' }, 503, allowed);
+      // مفيش مفتاح Gemini: بنستخدم Workers AI بنفس التعليمات ونفس شكل الرد.
+      if (!env.AI) {
+        return jsonResponse({ error: 'no_key', message_ar: 'السيرفر مش متظبط: مفتاح الموديل مش موجود.' }, 503, allowed);
+      }
+      let aiOut;
+      try {
+        aiOut = await env.AI.run(AI_MODEL, {
+          messages: [
+            { role: 'system', content: SYSTEM_PROMPT },
+            { role: 'user', content: buildUserPayload(post) },
+          ],
+          max_tokens: MAX_OUTPUT_TOKENS,
+          temperature: 0.1,
+        });
+      } catch {
+        return jsonResponse({ error: 'upstream_unreachable', message_ar: 'مش قادر أوصل للموديل دلوقتي. جرب تاني بعد شوية.' }, 502, allowed);
+      }
+      const aiText = typeof aiOut === 'string' ? aiOut : (aiOut && typeof aiOut.response === 'string' ? aiOut.response : '');
+      const aiParsed = parseVerdict(aiText, post);
+      if (!aiParsed) {
+        return jsonResponse({ error: 'unparsable', message_ar: 'مش قادر أطلع حكم واضح من الرد. جرب تاني.' }, 502, allowed);
+      }
+      return jsonResponse(decorate(aiParsed), 200, allowed);
     }
 
     let upstream;
