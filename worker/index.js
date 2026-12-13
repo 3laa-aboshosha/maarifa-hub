@@ -20,6 +20,8 @@ export const AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 export const AI_OUTPUT_HINT = '\n\nرد بـJSON بس، بالمفاتيح دي بالحرف: verdict (واحدة من violating أو fine أو unclear)، standard_key (مفتاح إنجليزي من القايمة)، quote، reason_ar، confidence (high أو medium أو low)، could_change.';
 
 
+import { getVapid, b64urlEncode, saveSubscription, removeSubscription, listSubscriptions, broadcast, sendPush } from './push.js';
+
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
 const MAX_CHARS = 10000;
@@ -296,7 +298,7 @@ export default {
     const allowed = ALLOWED_ORIGINS.includes(origin) ? origin : '';
 
     if (request.method === 'OPTIONS') {
-      const headers = { 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' };
+      const headers = { 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, authorization', 'access-control-max-age': '86400' };
       if (allowed) {
         headers['access-control-allow-origin'] = allowed;
         headers['vary'] = 'Origin';
@@ -304,12 +306,39 @@ export default {
       return new Response(null, { status: 204, headers });
     }
 
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+
     if (request.method === 'GET') {
-      return new Response(TEST_PAGE_HTML, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+      if (path === '/push/key') {
+        try {
+          const { publicKey } = await getVapid(env);
+          return jsonResponse({ publicKey: b64urlEncode(publicKey) }, 200, allowed || '');
+        } catch {
+          return jsonResponse({ error: 'no_kv', message_ar: 'الإشعارات مش متظبطة على السيرفر لسه.' }, 503, allowed || '');
+        }
+      }
+      if (path === '/push/stats') {
+        if (!adminOk(request, env)) return jsonResponse({ error: 'unauthorized' }, 401, allowed || '');
+        try {
+          const subs = await listSubscriptions(env);
+          return jsonResponse({ count: subs.length }, 200, allowed || '');
+        } catch {
+          return jsonResponse({ error: 'no_kv' }, 503, allowed || '');
+        }
+      }
+      if (path === '/' || path === '/check') {
+        return new Response(TEST_PAGE_HTML, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+      }
+      return jsonResponse({ error: 'not_found' }, 404, allowed || '');
     }
 
     if (request.method !== 'POST') {
       return jsonResponse({ error: 'method_not_allowed' }, 405, allowed);
+    }
+
+    if (path.startsWith('/push/')) {
+      return handlePush(request, env, path, allowed);
     }
 
     if (!allowed) {
@@ -437,6 +466,84 @@ export function decorate(parsed) {
     could_change: parsed.could_change,
     disclaimer_ar: DISCLAIMER,
   };
+}
+
+/* ---------------- إشعارات الويب ---------------- */
+
+function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+/** توكن الإدارة لازم ييجي في هيدر Authorization: Bearer ... ويطابق السر ADMIN_TOKEN. */
+export function adminOk(request, env) {
+  const expected = env && env.ADMIN_TOKEN;
+  if (!expected) return false;
+  const got = (request.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  return safeEqual(got, expected);
+}
+
+export async function handlePush(request, env, path, allowed) {
+  if (!allowed) return jsonResponse({ error: 'origin_not_allowed' }, 403, '');
+
+  if (path === '/push/send') {
+    if (!adminOk(request, env)) return jsonResponse({ error: 'unauthorized' }, 401, allowed);
+    let body;
+    try { body = await request.json(); } catch { return jsonResponse({ error: 'bad_json' }, 400, allowed); }
+    const title = String(body.title || '').trim().slice(0, 120);
+    const text = String(body.body || '').trim().slice(0, 400);
+    const link = String(body.url || '/').trim().slice(0, 300);
+    if (!title || !text) return jsonResponse({ error: 'empty', message_ar: 'العنوان والنص مطلوبين.' }, 400, allowed);
+    try {
+      const result = await broadcast(env, { title, body: text, url: link, tag: 'maarifa' });
+      return jsonResponse(result, 200, allowed);
+    } catch {
+      return jsonResponse({ error: 'no_kv', message_ar: 'الإشعارات مش متظبطة على السيرفر لسه.' }, 503, allowed);
+    }
+  }
+
+  if (path === '/push/test') {
+    if (!adminOk(request, env)) return jsonResponse({ error: 'unauthorized' }, 401, allowed);
+    let body;
+    try { body = await request.json(); } catch { return jsonResponse({ error: 'bad_json' }, 400, allowed); }
+    try {
+      const { jwk } = await getVapid(env);
+      const r = await sendPush(body.subscription, JSON.stringify({ title: String(body.title || 'تجربة').slice(0, 120), body: String(body.body || 'ده إشعار تجربة من موقع موسوعة المعرفة.').slice(0, 400), url: String(body.url || '/'), tag: 'maarifa' }), jwk);
+      return jsonResponse({ ok: r.ok, status: r.status }, 200, allowed);
+    } catch {
+      return jsonResponse({ error: 'no_kv' }, 503, allowed);
+    }
+  }
+
+  if (path === '/push/subscribe') {
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    if (rateLimited(ip, Date.now(), 30)) return jsonResponse({ error: 'rate_limited' }, 429, allowed);
+    let body;
+    try { body = await request.json(); } catch { return jsonResponse({ error: 'bad_json' }, 400, allowed); }
+    try {
+      await saveSubscription(env, body && body.subscription);
+      return jsonResponse({ ok: true }, 200, allowed);
+    } catch (e) {
+      const msg = String(e && e.message);
+      if (msg === 'no_kv') return jsonResponse({ error: 'no_kv', message_ar: 'الإشعارات مش متظبطة على السيرفر لسه.' }, 503, allowed);
+      return jsonResponse({ error: 'bad_subscription' }, 400, allowed);
+    }
+  }
+
+  if (path === '/push/unsubscribe') {
+    let body;
+    try { body = await request.json(); } catch { return jsonResponse({ error: 'bad_json' }, 400, allowed); }
+    try {
+      await removeSubscription(env, body && body.endpoint);
+      return jsonResponse({ ok: true }, 200, allowed);
+    } catch {
+      return jsonResponse({ error: 'no_kv' }, 503, allowed);
+    }
+  }
+
+  return jsonResponse({ error: 'not_found' }, 404, allowed);
 }
 
 export const CONFIG = { MAX_CHARS, MIN_CHARS, RATE_LIMIT, RATE_WINDOW_MS, ALLOWED_ORIGINS, DEFAULT_MODEL };

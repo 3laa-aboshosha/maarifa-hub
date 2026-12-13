@@ -1,0 +1,129 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إشعارات الموقع | إدارة موسوعة المعرفة</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1230">
+<style>:root{--bg:#050a18;--panel:#0b1330;--line:#1b2a57;--ink:#e8eefc;--mut:#8b9bc4;--acc:#3b82f6;--acc2:#60a5fa;--bad:#ef4444;--good:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.8}
+.w{max-width:720px;margin:0 auto;padding:16px 16px 40px}a{color:var(--acc2)}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 14px}.top img{width:40px;height:40px;border-radius:10px}.top a{text-decoration:none;font-weight:700}
+h1{font-size:24px;margin:8px 0}.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+label{display:block;font-weight:700;margin:10px 0 6px}
+input[type=password],input[type=text],textarea{width:100%;background:#060c1e;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;border-radius:12px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:#0f1a3d;color:var(--ink);font-weight:700}
+button.go{background:linear-gradient(135deg,#3b82f6,#7c3aed);border:0;color:#fff}
+button[disabled]{opacity:.6;cursor:progress}
+.note{border-inline-start:3px solid var(--warn);background:#1a1405;border-radius:8px;padding:8px 12px;margin:14px 0;color:#f3d9a0;font-size:14px}
+.out{margin-top:14px;background:#060c1e;border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+.ok{color:#86efac}.err{color:#ffb4b4}
+.foot{color:var(--mut);font-size:13px;margin-top:20px;border-top:1px solid var(--line);padding-top:12px}</style></head><body><main class="w">
+<div class="top"><img src="/assets/2-appicon512.png" alt=""><a href="/">موسوعة المعرفة</a></div>
+<h1>إشعارات الموقع</h1>
+<p class="lead">صفحة إدارة. بتكتب الإعلان وتبعته لكل اللي فعّلوا الإشعارات. محتاجة توكن الإدارة، ومحدش بيشوفها غيرك.</p>
+
+<div class="card">
+  <label for="tok">توكن الإدارة</label>
+  <input id="tok" type="password" autocomplete="off" placeholder="التوكن اللي حطيته في ADMIN_TOKEN">
+  <label style="font-weight:400;color:var(--mut)"><input type="checkbox" id="keep"> افتكرني على الجهاز ده</label>
+
+  <label for="title">عنوان الإشعار</label>
+  <input id="title" type="text" maxlength="120" placeholder="مثال: شرح جديد على الموقع">
+  <label for="body">نص الإشعار</label>
+  <textarea id="body" maxlength="400" placeholder="سطر أو سطرين بس، هيظهروا في الإشعار نفسه."></textarea>
+  <label for="url">الرابط اللي يفتح لما حد يضغط</label>
+  <input id="url" type="text" value="/" placeholder="/t/اسم-الشرح/">
+
+  <div class="btns">
+    <button type="button" class="go" id="send">ابعت للكل</button>
+    <button type="button" id="try">ابعت تجربة لجهازي</button>
+    <button type="button" id="count">عدد المشتركين</button>
+  </div>
+  <div class="out" id="out">جاهز.</div>
+  <div class="note">الإرسال لكل المشتركين بيتبعت مرة واحدة ومش بيتلغي. استخدم «ابعت تجربة لجهازي» الأول لو عايز تشوف شكل الإشعار. زرار التجربة بيبعت للجهاز اللي فاتح الصفحة دي بس، ولازم تكون مفعّل الإشعارات عليه.</div>
+</div>
+
+<div class="foot">إعداد وتطوير: علاء أبوشوشة · الصفحة دي مش جزء من الموقع العام ومش مربوطة من أي مكان فيه.</div>
+</main>
+<script>
+(function () {
+  var ENDPOINT = 'https://maarifa-post-check.3laa-aa-ibrahim.workers.dev';
+  var tok = document.getElementById('tok'), keep = document.getElementById('keep');
+  var title = document.getElementById('title'), body = document.getElementById('body'), url = document.getElementById('url');
+  var out = document.getElementById('out'), send = document.getElementById('send'), count = document.getElementById('count');
+
+  var saved = localStorage.getItem('maarifa_admin_token');
+  if (saved) { tok.value = saved; keep.checked = true; }
+
+  function say(t, cls) { out.textContent = t; out.className = 'out' + (cls ? ' ' + cls : ''); }
+  function token() {
+    var t = tok.value.trim();
+    if (keep.checked) localStorage.setItem('maarifa_admin_token', t);
+    else localStorage.removeItem('maarifa_admin_token');
+    return t;
+  }
+
+  count.addEventListener('click', function () {
+    var t = token();
+    if (!t) { say('اكتب توكن الإدارة الأول.', 'err'); return; }
+    count.disabled = true;
+    fetch(ENDPOINT + '/push/stats', { headers: { authorization: 'Bearer ' + t } })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.s === 200) say('عدد المشتركين دلوقتي: ' + x.j.count, 'ok');
+        else if (x.s === 401) say('التوكن غلط.', 'err');
+        else say('مشكلة: ' + JSON.stringify(x.j), 'err');
+      })
+      .catch(function () { say('مش قادر أوصل للسيرفر.', 'err'); })
+      .then(function () { count.disabled = false; });
+  });
+
+  var tryBtn = document.getElementById('try');
+  tryBtn.addEventListener('click', function () {
+    var t = token();
+    if (!t) { say('اكتب توكن الإدارة الأول.', 'err'); return; }
+    tryBtn.disabled = true;
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      return reg ? reg.pushManager.getSubscription() : null;
+    }).then(function (sub) {
+      if (!sub) throw new Error('no_subscription');
+      return fetch(ENDPOINT + '/push/test', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t },
+        body: JSON.stringify({ subscription: sub, title: title.value.trim() || 'تجربة إشعار', body: body.value.trim() || 'ده إشعار تجربة من موقع موسوعة المعرفة.', url: url.value.trim() || '/' })
+      }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); });
+    }).then(function (x) {
+      if (x.s === 200 && x.j.ok) say('اتبعتت التجربة. بص على الإشعارات في الجهاز ده.', 'ok');
+      else if (x.s === 200) say('خدمة الإشعارات رفضت الطلب (كود ' + x.j.status + '). الاشتراك على الجهاز ده غالبًا انتهى؛ الغي التفعيل وفعّله تاني.', 'err');
+      else if (x.s === 401) say('التوكن غلط.', 'err');
+      else say('مشكلة: ' + JSON.stringify(x.j), 'err');
+    }).catch(function (e) {
+      say(String(e && e.message) === 'no_subscription' ? 'الجهاز ده مش مفعّل عليه الإشعارات. فعّلها من الصفحة الرئيسية الأول.' : 'مش قادر أوصل للسيرفر.', 'err');
+    }).then(function () { tryBtn.disabled = false; });
+  });
+
+  send.addEventListener('click', function () {
+    var t = token();
+    if (!t) { say('اكتب توكن الإدارة الأول.', 'err'); return; }
+    if (!title.value.trim() || !body.value.trim()) { say('العنوان والنص مطلوبين.', 'err'); return; }
+    if (!confirm('هيتبعت إشعار لكل المشتركين دلوقتي. متأكد؟')) return;
+    send.disabled = true;
+    say('بيبعت...');
+    fetch(ENDPOINT + '/push/send', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + t },
+      body: JSON.stringify({ title: title.value.trim(), body: body.value.trim(), url: url.value.trim() || '/' })
+    }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.s === 200) say('اتبعت لـ' + x.j.sent + ' من ' + x.j.total + ' مشترك.\nفشل: ' + x.j.failed + ' · اتشال: ' + x.j.removed, 'ok');
+        else if (x.s === 401) say('التوكن غلط.', 'err');
+        else say('مشكلة: ' + JSON.stringify(x.j), 'err');
+      })
+      .catch(function () { say('مش قادر أوصل للسيرفر.', 'err'); })
+      .then(function () { send.disabled = false; });
+  });
+})();
+</script>
+</body></html>
