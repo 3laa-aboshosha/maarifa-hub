@@ -6,6 +6,8 @@
   "compatibility_date": "2026-12-01",
   // خلي المتغيّرات والأسرار اللي في لوحة Cloudflare تفضل موجودة بعد كل نشر من المستودع.
   "keep_vars": true,
+  // مخزن المشتركين في إشعارات الويب (Cloudflare KV). الـid مش سر، عادي يبقى في المستودع.
+  "kv_namespaces": [{ "binding": "PUSH_SUBS", "id": "c8d1d2ff27234943a759e44af0b9f615" }],
   // Workers AI: طبقة بديلة لما مفتاح Gemini مش موجود (الاستخدام المجاني 10,000 Neurons/يوم)
   "ai": { "binding": "AI" }
 }
