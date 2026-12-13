@@ -4,6 +4,8 @@
   "name": "maarifa-post-check",
   "main": "index.js",
   "compatibility_date": "2026-12-01",
+  // خلي المتغيّرات والأسرار اللي في لوحة Cloudflare تفضل موجودة بعد كل نشر من المستودع.
+  "keep_vars": true,
   // Workers AI: طبقة بديلة لما مفتاح Gemini مش موجود (الاستخدام المجاني 10,000 Neurons/يوم)
   "ai": { "binding": "AI" }
 }
