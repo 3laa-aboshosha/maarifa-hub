@@ -21,6 +21,7 @@ export const AI_OUTPUT_HINT = '\n\nرد بـJSON بس، بالمفاتيح دي 
 
 
 import { getVapid, b64urlEncode, saveSubscription, removeSubscription, listSubscriptions, broadcast, sendPush } from './push.js';
+import { checkTopics, cronStatus } from './topics.js';
 
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
@@ -318,6 +319,14 @@ export default {
           return jsonResponse({ error: 'no_kv', message_ar: 'الإشعارات مش متظبطة على السيرفر لسه.' }, 503, allowed || '');
         }
       }
+      // حالة التشغيل الدوري بتاع الإشعارات التلقائية (مفيش فيها أي بيانات شخصية).
+      if (path === '/push/cron') {
+        try {
+          return jsonResponse(await cronStatus(env), 200, allowed || '');
+        } catch {
+          return jsonResponse({ error: 'no_kv' }, 503, allowed || '');
+        }
+      }
       if (path === '/push/stats') {
         if (!adminOk(request, env)) return jsonResponse({ error: 'unauthorized' }, 401, allowed || '');
         try {
@@ -451,6 +460,18 @@ export default {
       return jsonResponse({ error: 'unparsable', message_ar: 'مش قادر أطلع حكم واضح من الرد. جرب تاني.' }, 502, allowed);
     }
     return jsonResponse(decorate(parsed), 200, allowed);
+  },
+
+  /**
+   * التشغيل الدوري (cron trigger كل ساعة): بيبعت إشعار للمشتركين بكل موضوع جديد
+   * على الموقع. الشغل كله جوه الـWorker، فمحتاجش أي توكن.
+   */
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(
+      checkTopics(env)
+        .then((status) => console.log('cron_ok', JSON.stringify(status)))
+        .catch((e) => console.error('cron_failed', String((e && e.message) || e))),
+    );
   },
 };
 
