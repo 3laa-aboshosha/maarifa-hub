@@ -17,6 +17,9 @@
 const DEFAULT_MODEL = 'gemini-3.8-flash';
 // موديل Workers AI للطبقة البديلة (مجاني ضمن 10,000 Neurons/يوم).
 export const AI_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+export const AI_OUTPUT_HINT = '\n\nرد بـJSON بس، بالمفاتيح دي بالحرف: verdict (واحدة من violating أو fine أو unclear)، standard_key (مفتاح إنجليزي من القايمة)، quote، reason_ar، confidence (high أو medium أو low)، could_change.';
+
+
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
 
 const MAX_CHARS = 4000;
@@ -147,6 +150,55 @@ export function buildRequestBody(post, model) {
 }
 
 const clip = (s, n) => String(s == null ? '' : s).trim().slice(0, n);
+
+// موديلات Workers AI مش بتلتزم بمخطط JSON زي Gemini، فبنصلّح القيم الشائعة قبل التحقق.
+const AI_VERDICT_ALIASES = {
+  violation: 'violating', violates: 'violating', violating: 'violating', breaking: 'violating',
+  'مخالف': 'violating', 'مخالفة': 'violating',
+  safe: 'fine', ok: 'fine', clean: 'fine', fine: 'fine', no_violation: 'fine', not_violating: 'fine', allowed: 'fine',
+  'سليم': 'fine', 'مقبول': 'fine',
+  unclear: 'unclear', needs_review: 'unclear', needs_human: 'unclear', uncertain: 'unclear', ambiguous: 'unclear',
+  'محتاج_عين_بشرية': 'unclear', 'غير_واضح': 'unclear',
+};
+
+const STANDARD_BY_TEXT = (() => {
+  const map = new Map();
+  for (const st of STANDARDS) {
+    for (const v of [st.key, st.en, st.ar]) {
+      if (typeof v === 'string' && v) map.set(v.trim().toLowerCase().replace(/[\s-]+/g, '_'), st.key);
+    }
+  }
+  return map;
+})();
+
+export function normalizeAiJson(raw) {
+  const text = String(raw || '');
+  const start = text.indexOf('{');
+  const end = text.lastIndexOf('}');
+  if (start === -1 || end <= start) return text;
+  let obj;
+  try {
+    obj = JSON.parse(text.slice(start, end + 1));
+  } catch {
+    return text;
+  }
+  if (!obj || typeof obj !== 'object') return text;
+  if (typeof obj.verdict === 'string') {
+    const k = obj.verdict.trim().toLowerCase().replace(/[\s-]+/g, '_');
+    if (AI_VERDICT_ALIASES[k]) obj.verdict = AI_VERDICT_ALIASES[k];
+  }
+  if (typeof obj.standard_key === 'string') {
+    const k = obj.standard_key.trim().toLowerCase().replace(/[\s-]+/g, '_');
+    if (STANDARD_BY_TEXT.has(k)) obj.standard_key = STANDARD_BY_TEXT.get(k);
+    else if (ALL_KEYS.includes(k)) obj.standard_key = k;
+    else obj.standard_key = 'none';
+  }
+  if (typeof obj.confidence === 'string') {
+    const c = obj.confidence.trim().toLowerCase();
+    obj.confidence = ['high', 'medium', 'low'].includes(c) ? c : 'low';
+  }
+  return JSON.stringify(obj);
+}
 
 /** بيحوّل نص الموديل لحكم متحقق منه. أي حاجة مش متطابقة بترجع unclear. */
 export function parseVerdict(raw, post) {
@@ -300,7 +352,7 @@ export default {
         aiOut = await env.AI.run(AI_MODEL, {
           messages: [
             { role: 'system', content: SYSTEM_PROMPT },
-            { role: 'user', content: buildUserPayload(post) },
+            { role: 'user', content: buildUserPayload(post) + AI_OUTPUT_HINT },
           ],
           max_tokens: MAX_OUTPUT_TOKENS,
           temperature: 0.1,
@@ -309,7 +361,7 @@ export default {
         return jsonResponse({ error: 'upstream_unreachable', message_ar: 'مش قادر أوصل للموديل دلوقتي. جرب تاني بعد شوية.' }, 502, allowed);
       }
       const aiText = typeof aiOut === 'string' ? aiOut : (aiOut && typeof aiOut.response === 'string' ? aiOut.response : '');
-      const aiParsed = parseVerdict(aiText, post);
+      const aiParsed = parseVerdict(normalizeAiJson(aiText), post);
       if (!aiParsed) {
         return jsonResponse({ error: 'unparsable', message_ar: 'مش قادر أطلع حكم واضح من الرد. جرب تاني.' }, 502, allowed);
       }
