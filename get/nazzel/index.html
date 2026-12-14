@@ -203,6 +203,9 @@ footer a:hover{color:#9cc6ff}
 </style></head><body>
 <header class="top"><div class="topin"><img src="/assets/2-appicon512.png" alt=""><div><b>نزّل</b><span class="sub">أندرويد ٧ وأعلى</span></div><div class="sp"></div><a class="apps" href="/">موسوعة المعرفة</a></div></header>
 <div class="w">
+  <div id="stale" hidden style="margin:14px auto 0;max-width:920px;padding:12px 16px;border-radius:14px;background:rgba(242,196,107,.14);border:1px solid rgba(242,196,107,.45);color:#ffe6b0;font-size:14px;text-align:center">
+    في نسخة أحدث من الصفحة دي. <a id="staleLink" href="" style="color:#ffe6b0;text-decoration:underline">اضغط هنا تفتحها</a>
+  </div>
   <section class="hero">
     <span class="badge">مجاني · بدون إعلانات · من غير حساب</span>
     <h1>نزّل<br><em>فيديو وصوت من أي منصة</em></h1>
@@ -245,6 +248,28 @@ footer a:hover{color:#9cc6ff}
   <div class="note"><b>امسح النسخة القديمة مرة واحدة:</b> من إعدادات الموبايل ← التطبيقات ← نزّل ← «إلغاء التثبيت»، وبعدين ثبّت الملف الجديد. بعد كده كل التحديثات الجاية هتتمشي عادي من غير مسح، لأن كلها بتتوقّع بنفس المفتاح.</div>
 
   <div class="note"><b>حمّله من هنا بس</b><p>الملف اللي على الصفحة دي هو النسخة الرسمية، وبصمته مكتوبة فوق — قارنها بعد التحميل لو حبيت. أي نسخة من مكان تاني مش مضمونة.</p></div>
+
+  <script>
+  // الصفحة دي بتتخزن في المتصفح ١٠ دقايق (إعداد GitHub Pages)، فبعد كل إصدار
+  // فيه ناس بتشوف نسخة قديمة. الملف الصغير ده بيتقري من غير كاش، ولو رقم
+  // الإصدار اللي فيه مختلف عن اللي مكتوب فوق، بنقول له بصراحة.
+  (function () {
+    var shown = '0.3.7';
+    try {
+      fetch('/get/nazzel/version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || !data.version || data.version === shown) return;
+          var box = document.getElementById('stale');
+          var link = document.getElementById('staleLink');
+          if (!box || !link) return;
+          link.href = location.pathname + '?v=' + encodeURIComponent(data.version);
+          box.hidden = false;
+        })
+        .catch(function () {});
+    } catch (e) {}
+  })();
+  </script>
 
   <div class="foot">إعداد وتطوير: علاء أبوشوشة · جميع الحقوق محفوظة<br>تابع قناتي على تليجرام: <a href="https://t.me/AlaaAboshosha" rel="noopener">@AlaaAboshosha</a></div>
 </div>
