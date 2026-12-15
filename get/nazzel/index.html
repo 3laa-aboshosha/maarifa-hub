@@ -211,13 +211,16 @@ footer a:hover{color:#9cc6ff}
     <h1>نزّل<br><em>فيديو وصوت من أي منصة</em></h1>
     <p class="lead">تطبيق أندرويد بيحمّل الفيديو والصوت من يوتيوب وفيسبوك وانستجرام وتيك توك وإكس وفيميو وساوند كلاود وغيرهم: الزق الرابط، اختار الجودة — MP4 لحد 4K أو MP3 — والتحميل بيكمل في الخلفية، وبعدها تفتح الملف أو تشاركه من قائمة التحميلات. الواجهة عربية من اليمين للشمال.</p>
     <div class="cta">
-      <a class="btn btn-main" id="dl" style="flex:1 1 auto;justify-content:center" href="https://github.com/3laa-aboshosha/maarifa-hub/releases/download/nazzel-0.3.7/nazzel-0.3.7-universal.apk" download="nazzel-0.3.7-universal.apk" rel="noopener">
+      <a class="btn btn-main" id="dl" style="flex:1 1 auto;justify-content:center" href="https://github.com/3laa-aboshosha/maarifa-hub/releases/download/nazzel-0.3.7.1/nazzel-0.3.7.1-universal.apk" download="nazzel-0.3.7.1-universal.apk" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
         حمّل نزّل <small>114 ميجا · ملف واحد لكل الموبايلات</small>
       </a>
     </div>
-    <p class="under">الإصدار <b>٠.٣.٧</b> · تحميل مباشر من الموقع، من غير متجر ومن غير حساب.<br>ملف واحد بيشتغل على كل الموبايلات (arm64 و arm32) — مفيش نسختين تختار بينهم.</p>
+    <p class="under">الإصدار <b>٠.٣.٧.١</b> · تحميل مباشر من الموقع، من غير متجر ومن غير حساب.<br>ملف واحد بيشتغل على كل الموبايلات (arm64 و arm32) — مفيش نسختين تختار بينهم.</p>
   </section>
+
+  <h2 class="sec">الجديد في ٠.٣.٧.١</h2>
+  <p class="sub">روابط فيسبوك مابقتش تتحوّل لروابط يوتيوب، ورسالة «الفيديو مش متاح» بقت واضحة، والمحرك بيتحدّث لوحده كل فترة.</p>
 
   <div class="phones">
     <div class="phone pl"><div class="scr"><img src="shot-browser.jpg" alt="متصفح الفيديو جوه نزّل مع وصف الفيديو وزرار تنزيل"></div></div>
@@ -235,11 +238,11 @@ footer a:hover{color:#9cc6ff}
 
   <h2 class="sec">الملفات والبصمات</h2>
   <div class="file">
-    <div class="row"><span>الإصدار</span><b>٠.٣.٧</b></div>
-    <div class="row"><span>اسم الملف</span><b class="mono">nazzel-0.3.7-universal.apk</b></div>
+    <div class="row"><span>الإصدار</span><b>٠.٣.٧.١</b></div>
+    <div class="row"><span>اسم الملف</span><b class="mono">nazzel-0.3.7.1-universal.apk</b></div>
     <div class="row"><span>الحجم</span><b>114 ميجا</b></div>
     <div class="row"><span>المعالجات</span><b>arm64-v8a + armeabi-v7a (ملف واحد)</b></div>
-    <div class="row sharow"><span>بصمة الملف <small style="font-weight:400;color:var(--mut)">SHA-256</small></span><b class="mono sha">c7757553a7dd98644a2b577ea978f95b6b656f19eebc632d4da1baef961c16b8</b></div>
+    <div class="row sharow"><span>بصمة الملف <small style="font-weight:400;color:var(--mut)">SHA-256</small></span><b class="mono sha">3d7ad0cb59640f8684d5158064b5de5e8edfdbfb27fde7717c18dec62198be8d</b></div>
     <div class="row"><span>بصمة شهادة التوقيع</span><b class="mono sha">68:51:00:0D:F2:0B:F7:0C:F5:5A:0A:24:CB:81:B4:D6:CE:9B:D9:9A:7D:5E:AF:19:42:7C:DA:48:77:0D:C9:92</b></div>
   </div>
 
@@ -254,7 +257,7 @@ footer a:hover{color:#9cc6ff}
   // فيه ناس بتشوف نسخة قديمة. الملف الصغير ده بيتقري من غير كاش، ولو رقم
   // الإصدار اللي فيه مختلف عن اللي مكتوب فوق، بنقول له بصراحة.
   (function () {
-    var shown = '0.3.7';
+    var shown = '0.3.7.1';
     try {
       fetch('/get/nazzel/version.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
