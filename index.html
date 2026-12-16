@@ -30,13 +30,19 @@ a{color:inherit;text-decoration:none}
 .links button:hover{color:var(--ink)}
 .links a.appslink{display:flex;align-items:center;gap:8px;color:var(--mut);font:inherit;font-size:15px;padding:10px 16px;border-radius:12px;text-decoration:none}.links a.appslink:hover{color:var(--ink)}
 .appbar{display:flex;align-items:center;gap:12px;margin:14px 0 6px;padding:10px 14px;border:1.5px solid transparent;border-radius:16px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#101c44,#0a1130) padding-box,linear-gradient(135deg,#60a5fa,#7c3aed 60%,#3b82f6) border-box;box-shadow:0 10px 22px -12px rgba(59,130,246,.5),0 0 0 1px rgba(124,58,237,.08),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .15s,box-shadow .15s}.appbar:hover,.appbar:active{transform:translateY(-1px);box-shadow:0 14px 26px -12px rgba(96,165,250,.7),inset 0 1px 0 rgba(255,255,255,.1)}.appbar .ai svg{filter:drop-shadow(0 4px 7px rgba(59,130,246,.35));display:block;height:72px;width:auto}.appbar .ai{flex:none;width:42px;height:72px;margin:0;display:flex;align-items:center;justify-content:center;background:none;box-shadow:none;border-radius:0}.appbar .at{flex:1;min-width:0}.appbar b{display:block;font-size:15px;line-height:1.35}.appbar small{display:block;color:var(--mut);font-size:12.5px;line-height:1.45}.appbar .ar{flex:none;color:var(--acc2)}
-.appcards{max-width:1147px;margin:2px auto 12px;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(min-width:641px){.appcards{grid-template-columns:repeat(4,1fr);gap:10px}}
-.appcard{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:13px;text-decoration:none;color:var(--ink);
- background:linear-gradient(160deg,#101c44,#0a1130);border:1px solid var(--line);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
-.appcard:hover,.appcard:active{transform:translateY(-1px);border-color:var(--line2);box-shadow:0 12px 22px -16px rgba(96,165,250,.85)}
-.appcard b{font-size:13px;line-height:1.35;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.appcard small{font-size:11px;color:var(--mut);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appcards{max-width:1147px;margin:2px auto 12px;padding:0 12px;display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:641px){.appcards{grid-template-columns:1fr 1fr;gap:11px}}
+.appcard{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:15px;text-decoration:none;color:var(--ink);min-height:70px;
+ background:linear-gradient(160deg,#101c44,#0a1130);border:1px solid var(--line);-webkit-tap-highlight-color:transparent;
+ transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.appcard:hover,.appcard:active{transform:translateY(-1px);border-color:var(--line2);box-shadow:0 14px 26px -18px rgba(96,165,250,.9)}
+.appcard img{width:44px;height:44px;border-radius:12px;flex:none;object-fit:cover;background:#0f1a3d;
+ box-shadow:0 8px 18px -12px #000,0 0 0 1px rgba(255,255,255,.09)}
+.appcard .acb{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.appcard b{font-size:13.5px;line-height:1.35;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appcard .acd{font-size:11.5px;color:#a8b6d8;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appcard .acm{font-size:11px;color:var(--mut);line-height:1.4;margin-top:1px}
+.appcard .acg{flex:none;display:flex;color:#5b7ab5}
 .links button.on{color:var(--acc2)}
 .links button.on:after{content:"";position:absolute;inset:auto 14px 2px;height:2px;border-radius:2px;background:var(--acc)}
 .nsearch{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--mut);min-width:240px}
@@ -397,7 +403,7 @@ body.reading .appstrip,body.reading .toolsec{display:none!important}
 <rect x="4.9" y="3.9" width="42.2" height="92.2" rx="7" fill="url(#in)"/>
 <rect x="4.9" y="3.9" width="42.2" height="92.2" rx="7" fill="url(#gl)"/>
 <rect x="2" y="1" width="48" height="97" rx="10" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".6"/></svg></span><span class="at"><b>برامجي</b><small>تطبيقات أندرويد من تصميمي: موسوعة المعرفة، نزّل، دليل الأطباء، وراوتر البيت</small></span><span class="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a>
-<div class="appcards"><a class="appcard" href="/get/"><b>موسوعة المعرفة</b><small>0.5.9 · 16.0 ميجا</small></a><a class="appcard" href="/get/nazzel/"><b>نزّل</b><small>0.3.7.1 · 114 ميجا</small></a><a class="appcard" href="/get/doctors/"><b>دليل الأطباء</b><small>0.9.6 · 19.4 ميجا</small></a><a class="appcard" href="/get/router-albait/"><b>راوتر البيت</b><small>1.0.18 · 121 كيلو</small></a></div>
+<div class="appcards"><a class="appcard" href="/get/"><img src="/assets/2-appicon512.png" alt="" width="44" height="44" loading="lazy"><span class="acb"><b>موسوعة المعرفة</b><span class="acd">شروحات تقنية وحماية بالعربي في تطبيق على موبايلك.</span><span class="acm">الإصدار 0.5.9 · 16.0 ميجا</span></span><span class="acg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a><a class="appcard" href="/get/nazzel/"><img src="/assets/nazzel-icon.png" alt="" width="44" height="44" loading="lazy"><span class="acb"><b>نزّل</b><span class="acd">تحميل فيديو وصوت من يوتيوب وفيسبوك وانستجرام وتيك توك.</span><span class="acm">الإصدار 0.3.7.1 · 114 ميجا</span></span><span class="acg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a><a class="appcard" href="/get/doctors/"><img src="/get/doctors/1-doctors-icon.png" alt="" width="44" height="44" loading="lazy"><span class="acb"><b>دليل الأطباء</b><span class="acd">دليل أطباء ومعامل بالأسماء، مع إبلاغ عن رقم أو تصحيح.</span><span class="acm">الإصدار 0.9.6 · 19.4 ميجا</span></span><span class="acg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a><a class="appcard" href="/get/router-albait/"><img src="/get/router-albait/router-icon.png" alt="" width="44" height="44" loading="lazy"><span class="acb"><b>راوتر البيت</b><span class="acd">بيدير راوتر WE من الموبايل: الأجهزة، الحجب، والواي فاي.</span><span class="acm">الإصدار 1.0.18 · 121 كيلو</span></span><span class="acg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a></div>
 <section class="pushc" id="pushCard">
 <style>
 .pushc{margin:26px 0 0;background:#0b1330;border:1px solid var(--line,#1b2a57);border-radius:16px;padding:16px}
