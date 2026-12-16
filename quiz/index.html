@@ -46,6 +46,12 @@ button{font:inherit;border:0;border-radius:12px;padding:10px 15px;cursor:pointer
 <div class="top"><img src="../assets/2-appicon512.png" alt=""><a href="../">موسوعة المعرفة</a></div>
 <h1>اختبر حفظك</h1>
 <p class="lead">آية من القرآن فيها كلمة مكانها نقط، تفكر فيها، وبعدين تضغط عشان تشوف الإجابة وتعرف درجتك. كل الأسئلة متأكدين منها من النص القرآني نفسه، ومقارنة بمصدرين.</p>
+<a class="set" href="advanced/">
+  <b><span class="num">متقدم</span> المرحلة المتقدمة <span class="tag">٩٠٠ سؤال</span></b>
+  <small>كلمتين أو تلاتة ناقصين في الآية، وبتكتبهم — الدرجة للسؤال كله · ٣٠ جزءًا</small>
+  <div class="bar"><i style="width:0%" data-bar="advall"></i></div>
+  <small data-score="advall" style="margin-top:7px">٣٠ جزءًا · ٣٠ سؤال في كل جزء</small>
+</a>
 <a class="set" href="animals/">
   <b><span class="num">موضوعي</span> الحيوانات في القرآن <span class="tag">٣٠ سؤالًا</span></b>
   <small>30 آية من 21 سورة · من الجزء ١ إلى ٣٠</small>
@@ -248,6 +254,18 @@ button{font:inherit;border:0;border-radius:12px;padding:10px 15px;cursor:pointer
       }
     }catch(e){}
   });
+})();
+
+(function(){
+  var s=0,t=0;
+  for(var i=1;i<=30;i++){
+    try{var d=JSON.parse(localStorage.getItem('quiz.adv'+i)||'null'); if(d&&d.total){s+=d.score;t+=d.total;}}catch(e){}
+  }
+  if(t){
+    var pct=Math.round(s/t*100);
+    var bar=document.querySelector('[data-bar=advall]'); if(bar) bar.style.width=pct+'%';
+    var el=document.querySelector('[data-score=advall]'); if(el) el.textContent='آخر نتيجة: '+s+' من '+t;
+  }
 })();
 </script>
 </body></html>
