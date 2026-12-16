@@ -58,12 +58,18 @@ button{font:inherit;border:0;border-radius:12px;padding:10px 15px;cursor:pointer
   <div class="bar"><i style="width:0%" data-bar="juz1"></i></div>
   <small data-score="juz1" style="margin-top:7px">لسه ما بدأتش</small>
 </a>
+<a class="set" href="juz2/">
+  <b><span class="num">٣</span> الجزء الثاني <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من البقرة · الجزء ٢</small>
+  <div class="bar"><i style="width:0%" data-bar="juz2"></i></div>
+  <small data-score="juz2" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
 <div class="note">البنك بيكبر: كل مجموعة جديدة بتتضاف بنفس الترتيب، وبتقدر تكمل من اللي وقفت عنده.</div>
 <div class="foot">إعداد وتطوير: علاء أبوشوشة · جميع الحقوق محفوظة</div>
 </main>
 <script>
 (function(){
-  var ids=["animals", "juz1"];
+  var ids=["animals", "juz1", "juz2"];
   ids.forEach(function(id){
     try{
       var s=JSON.parse(localStorage.getItem('quiz.'+id)||'null');
