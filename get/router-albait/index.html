@@ -160,14 +160,35 @@ footer a:hover{color:#9cc6ff}
 .btn-web small{font-weight:700;opacity:.72;font-size:12.5px;letter-spacing:.2px;white-space:nowrap}
 @media(max-width:720px){.webopt{padding:17px 16px 16px}.webopt b{font-size:16px}.btn-web{font-size:15.5px;gap:9px}}
 
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px;padding:4px 0 2px}
-.shot{margin:0;min-width:0}
-.shot .fr{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#070e22;box-shadow:0 16px 28px -22px #000,inset 0 0 0 1px rgba(255,255,255,.05)}
-.shot .fr img{display:block;width:100%;height:auto}
-.shot figcaption{margin-top:7px;font-size:11.5px;line-height:1.5;color:var(--mut);text-align:center}
-@media(min-width:720px){.shots{grid-template-columns:repeat(4,1fr);gap:16px}
- .shot{flex:none}
- .shot figcaption{font-size:12.5px}
+/* screenshots showcase */
+.showcase{position:relative;margin:2px 0 0;padding:16px 12px 12px;border-radius:26px;border:1px solid var(--line2);
+ background:radial-gradient(120% 80% at 88% -12%,rgba(242,196,107,.11),transparent 58%),radial-gradient(95% 75% at 0% 112%,rgba(59,130,246,.13),transparent 62%),linear-gradient(180deg,#0c1633,#070e22);
+ box-shadow:0 34px 64px -54px #000,inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden}
+.showcase::before{content:"";position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:74%;height:56%;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(242,196,107,.13),rgba(59,130,246,.06) 60%,transparent 100%);pointer-events:none;filter:blur(6px)}
+.shots{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;flex-direction:column;align-items:center;padding:8px 0 4px}
+.dev{position:relative;width:min(74%,300px);border-radius:28px;padding:5px;background:linear-gradient(165deg,#3a4774,#161f3c 42%,#0a1124);
+ box-shadow:0 30px 52px -30px #000,0 0 0 1px rgba(255,255,255,.07)}
+.dev::after{content:"";position:absolute;inset:0;border-radius:28px;pointer-events:none;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.55)}
+.dev img{display:block;width:100%;height:auto;border-radius:23px;background:#070e22}
+.shot figcaption{margin-top:12px;text-align:center;line-height:1.45;max-width:17em}
+.shot figcaption b{display:block;font-size:13px;color:var(--ink);font-weight:700;letter-spacing:-.1px}
+.shot figcaption span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.dots{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;margin:12px 0 2px;height:14px}
+.dots .dot{width:6px;height:6px;padding:0;border:0;border-radius:99px;background:#2b3a63;cursor:pointer;transition:width .22s ease,background .22s ease}
+.dots .dot.on{width:18px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.demo{margin:12px 0 0;text-align:center;font-size:11.5px;color:#7f8fb5;line-height:1.7}
+@media(min-width:860px){
+ .showcase{padding:24px 20px 20px}
+ .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;overflow:visible}
+ .shot{flex:none;padding:0}
+ .dev{width:100%}
+ .dots{display:none}
+ .shot figcaption b{font-size:13px}
+ .shot figcaption span{font-size:11.5px}
 }
 </style><style>
 .phones{height:calc(var(--ch) + 46px)}
@@ -204,13 +225,42 @@ footer a:hover{color:#9cc6ff}
   <div class="note"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></div><div><b>كل تغيير بضغطة منك وتأكيد</b><p>التطبيق بيسأل الراوتر الأول عن اللي بيدعمه، وبيبدأ كل تغيير بضغطة منك وتأكيد، وبعدها بيعيد قراءة الصفحة ويقولك اللي اتغيّر فعلًا. اللي راوترك مابيدعمهوش بيظهر إنه عرض بس، بدل ما يبعت أمر مش هينفّذ.</p></div></div>
 
   <h2 class="sec" id="shots" style="scroll-margin-top:70px">شاشات من التطبيق</h2>
-  <p class="sub">من نسخة 1.0.18، والأرقام والأسماء اللي فيها تجريبية.</p>
-  <div class="shots">
-    <figure class="shot"><div class="fr"><img src="shot-home.webp" alt="الشاشة الرئيسية: موديل الراوتر، الخط الضوئي، واستهلاك WE" loading="lazy" width="380" height="822"></div><figcaption>الموديل والخط والاستهلاك</figcaption></figure>
-    <figure class="shot"><div class="fr"><img src="shot-wifi.webp" alt="شاشة الواي فاي: اسم الشبكة والباسورد لـ 2.4G و5G" loading="lazy" width="380" height="822"></div><figcaption>الواي فاي: الاسم والباسورد</figcaption></figure>
-    <figure class="shot"><div class="fr"><img src="shot-devices.webp" alt="شاشة الأجهزة المتصلة: كل جهاز بسرعته وIP والماك وزرار حجب" loading="lazy" width="380" height="822"></div><figcaption>الأجهزة المتصلة والحجب</figcaption></figure>
-    <figure class="shot"><div class="fr"><img src="shot-confirm.webp" alt="نافذة تأكيد تغيير اسم شبكة 5G قبل الحفظ" loading="lazy" width="380" height="822"></div><figcaption>تأكيد قبل أي تغيير</figcaption></figure>
+  <div class="showcase">
+    <div class="shots" id="shotsTrack">
+      <figure class="shot">
+        <div class="dev"><img src="shot-home.webp" alt="الشاشة الرئيسية: موديل الراوتر وجودة الخط واستهلاك الباقة" loading="lazy" width="560" height="1211"></div>
+        <figcaption><b>الرئيسية</b><span>الموديل والخط والاستهلاك</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="dev"><img src="shot-wifi.webp" alt="شاشة الواي فاي: اسم الشبكة والباسورد لشبكتي 2.4G و5G" loading="lazy" width="560" height="1211"></div>
+        <figcaption><b>الواي فاي</b><span>الاسم والباسورد لكل شبكة</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="dev"><img src="shot-devices.webp" alt="شاشة الأجهزة المتصلة: كل جهاز بسرعته والـIP والماك وزرار الحجب" loading="lazy" width="560" height="1211"></div>
+        <figcaption><b>الأجهزة المتصلة</b><span>مين على الشبكة والحجب بضغطة</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="dev"><img src="shot-confirm.webp" alt="نافذة تأكيد تغيير اسم شبكة 5G قبل الحفظ" loading="lazy" width="560" height="1211"></div>
+        <figcaption><b>تأكيد التغيير</b><span>قبل أي تعديل في الشبكة</span></figcaption>
+      </figure>
+    </div>
+    <div class="dots" id="shotsDots"></div>
   </div>
+  <p class="demo">الصور من نسخة 1.0.18، والأرقام والأسماء اللي فيها تجريبية.</p>
+<script>
+(function(){
+ var t=document.getElementById('shotsTrack'),d=document.getElementById('shotsDots');
+ if(!t||!d)return;var n=t.children.length,bs=[];
+ function go(i){var k=t.children[i];if(!k)return;var dt=k.getBoundingClientRect().left-t.getBoundingClientRect().left;
+  t.scrollTo({left:t.scrollLeft+dt-(t.clientWidth-k.offsetWidth)/2,behavior:'smooth'});}
+ for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.type='button';b.className='dot';
+  b.setAttribute('aria-label','شاشة '+(i+1));b.addEventListener('click',function(){go(i);});d.appendChild(b);bs.push(b);})(i);}
+ function upd(){var tr=t.getBoundingClientRect(),mid=tr.left+tr.width/2,best=0,bd=1e9;
+  for(var i=0;i<n;i++){var r=t.children[i].getBoundingClientRect(),c=r.left+r.width/2,dd=Math.abs(c-mid);if(dd<bd){bd=dd;best=i;}}
+  for(var i=0;i<bs.length;i++){bs[i].className='dot'+(i===best?' on':'');}}
+ t.addEventListener('scroll',function(){clearTimeout(t._t);t._t=setTimeout(upd,70);},{passive:true});
+ upd();})();
+</script>
 
   <h2 class="sec">الراوترات المدعومة</h2>
   <div class="note"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 13V9"/><path d="M17 13V9"/><path d="M12 16.5h.01"/></svg></div><div><b>عيلة Huawei HiSilicon اللي WE بتوزّعها</b><p>زي HG8145V5 و HG8245 و HG8546M وأشباهها. التطبيق بيعرف العيلة من صفحة الدخول نفسها مش من اسم الموديل، فماركة تانية بتظهر إنها غير متعرّف عليها بدل ما تتعامل كأنها هواوي. ولو الراوتر مردش باسمه، التطبيق يفضل على القراءة بس لحد ما يتأكد من اللي قدامه.</p></div></div>
