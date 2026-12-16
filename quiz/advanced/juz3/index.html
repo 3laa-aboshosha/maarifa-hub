@@ -173,7 +173,7 @@ function reveal(res, all){
       + (res[i].typed ? ' <span style="opacity:.65">(كتبت: ' + esc(res[i].typed) + ')</span>' : '') + '</div>';
   }).join('');
   const verdict = all
-    ? '<div class="verdict y">كل الفراغات صح ✅ — السؤال اتحسب</div>'
+    ? '<div class="verdict y">كل الفراغات صح — السؤال اتحسب</div>'
     : '<div class="verdict n">' + (res ? 'مش كله صح — السؤال مش محسوب' : 'الإجابة ظهرت — السؤال مش محسوب') + '</div>';
   after.innerHTML =
     '<div class="verse" style="margin-top:12px">' + verseHtml(q, true) + '</div>'
