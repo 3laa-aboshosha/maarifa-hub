@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبر حفظك | موسوعة المعرفة</title>
+<meta name="description" content="اختبارات حفظ من القرآن الكريم: آية فيها فراغ، تفكر في الكلمة، وتضغط عشان تشوف الإجابة، وفي الآخر تطلع درجتك.">
+<link rel="canonical" href="https://maarifa.rweb.site/quiz/">
+<link rel="icon" href="../assets/1-appicon192.png">
+<meta name="theme-color" content="#0b1230">
+<style>
+:root{--bg:#050a18;--panel:#0b1330;--line:#1b2a57;--ink:#e8eefc;--mut:#8b9bc4;--acc:#3b82f6;--acc2:#60a5fa;--gold:#f2c46b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 420px at 70% -160px,#122a63 0%,#070d20 55%,#050a18 100%);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;min-height:100vh}
+.w{max-width:760px;margin:0 auto;padding:18px 16px 46px}
+a{color:var(--acc2)}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 18px}
+.top img{width:38px;height:38px;border-radius:11px}
+.top a{text-decoration:none;font-weight:700}
+h1{font-size:27px;margin:6px 0 6px;line-height:1.4}
+.lead{color:var(--mut);margin:0 0 18px;font-size:14px}
+.set{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px}
+.set b{display:block;font-size:16.5px;margin-bottom:4px}
+.set small{display:block;color:var(--mut);font-size:12.5px}
+.bar{height:7px;border-radius:99px;background:#16224a;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#7c3aed);border-radius:99px}
+.tag{display:inline-block;font-size:11.5px;color:#cfe0ff;background:#1e3a8a;border-radius:99px;padding:1px 10px;margin-inline-start:6px}
+.note{border-inline-start:3px solid var(--gold);background:#1a1405;border-radius:10px;padding:10px 13px;margin:16px 0;color:#f3d9a0;font-size:13px}
+.foot{color:var(--mut);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+/* quiz */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px}
+.qref{font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.verse{font-size:19px;line-height:2.15;font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic","Segoe UI",Tahoma,serif}
+.verse .dots{color:var(--acc2);letter-spacing:1px;font-weight:700}
+.verse .ans{color:#7ef2b0;font-weight:700}
+.opt{font-size:12px;color:var(--mut);margin-top:6px}
+input[type=text]{width:100%;background:#0a1433;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;margin-top:10px}
+.row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:700;font-size:13.5px}
+.reveal{background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff}
+.knew{background:#0f3a26;color:#8bf0b7;border:1px solid #1f6b47}
+.miss{background:#2a1220;color:#f0a3b8;border:1px solid #6b2040}
+.hidden{display:none}
+.done{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.big{font-size:34px;font-weight:800;color:var(--acc2)}
+</style></head><body><main class="w">
+<div class="top"><img src="../assets/2-appicon512.png" alt=""><a href="../">موسوعة المعرفة</a></div>
+<h1>اختبر حفظك</h1>
+<p class="lead">آية من القرآن فيها كلمة مكانها نقط، تفكر فيها، وبعدين تضغط عشان تشوف الإجابة وتعرف درجتك. كل الأسئلة متأكدين منها من النص القرآني نفسه.</p>
+<a class="set" href="animals/">
+  <b>الحيوانات في القرآن <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من 21 سورة · من الجزء ١ إلى ٣٠</small>
+  <div class="bar"><i style="width:0%" data-bar="animals"></i></div>
+  <small data-score="animals" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<div class="note">البنك بيكبر: كل مجموعة جديدة بتتضاف بنفس الترتيب، وبتقدر تكمل من اللي وقفت عنده.</div>
+<div class="foot">إعداد وتطوير: علاء أبوشوشة · جميع الحقوق محفوظة</div>
+</main>
+<script>
+(function(){
+  try{
+    var s=JSON.parse(localStorage.getItem('quiz.animals')||'null');
+    if(s&&s.total){
+      var pct=Math.round(s.score/s.total*100);
+      var bar=document.querySelector('[data-bar=animals]'); if(bar) bar.style.width=pct+'%';
+      var t=document.querySelector('[data-score=animals]'); if(t) t.textContent='آخر نتيجة: '+s.score+' من '+s.total;
+    }
+  }catch(e){}
+})();
+</script>
+</body></html>
