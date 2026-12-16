@@ -214,7 +214,12 @@ footer a:hover{color:#9cc6ff}
 .note b{color:#ffe0a8;font-size:14.5px;display:block;margin-bottom:4px}
 .note p{margin:6px 0 0;color:#d9c9a8;font-size:13.5px;line-height:1.9}
 .foot{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 0 34px;line-height:2}
-@media(max-width:520px){.card{padding:15px 14px 13px;border-radius:16px}.card h2{font-size:16.5px}.list,.card p{font-size:14px}.sha{font-size:11.5px}}
+.shot{margin:0 0 16px}
+.shot:last-child{margin-bottom:0}
+.shot a{display:block}
+.shot img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line2);background:#050a18}
+.shot figcaption{margin-top:8px;font-size:13px;color:var(--mut);text-align:center;line-height:1.7}
+@media(max-width:520px){.card{padding:15px 14px 13px;border-radius:16px}.card h2{font-size:16.5px}.list,.card p{font-size:14px}.sha{font-size:11.5px}.shot{margin-bottom:14px}.shot figcaption{font-size:12.5px}}
 </style></head><body>
 <header class="top"><div class="topin"><img src="/assets/2-appicon512.png" alt=""><div><b>نظيف</b><span class="sub">ويندوز ٣٢ و٦٤ بت · .NET 4.0</span></div><div class="sp"></div><a class="apps" href="/">موسوعة المعرفة</a></div></header>
 <div class="w">
@@ -254,6 +259,35 @@ footer a:hover{color:#9cc6ff}
       <li>بيشغّل فحص <b>Microsoft Defender</b> على الدرايف بعد التنضيف، عشان أي حاجة تانية تتصاد بالفحص الرسمي.</li>
       <li>بيوريك تقرير بكل اللي اتعمل: كام ملف اتشال، وكام ملف رجع، ونتيجة الفحص.</li>
     </ul>
+  </section>
+
+  <section class="card" id="shots">
+    <h2>شكله إيه؟</h2>
+    <p>دي صور من البرنامج نفسه زي ما هو، من غير أي تعديل. دوس على أي صورة تشوفها بحجمها الكبير.</p>
+    <figure class="shot">
+      <a href="/get/nazif/shots/main.webp" target="_blank" rel="noopener">
+        <img src="/get/nazif/shots/main.webp" alt="نافذة نظيف الرئيسية: الحارس شغّال، ونتيجة آخر فحص للكمبيوتر، واختيار فلاشة KINGSTON وفحصها" width="1800" height="1240" loading="lazy" decoding="async">
+      </a>
+      <figcaption>النافذة الرئيسية</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="/get/nazif/shots/results.webp" target="_blank" rel="noopener">
+        <img src="/get/nazif/shots/results.webp" alt="قايمة نتائج الفحص: ملفات مصابة ومش متأكد منها، مع سبب كل ملف وزرار اعمل خطة تنظيف" width="1800" height="1240" loading="lazy" decoding="async">
+      </a>
+      <figcaption>نتائج الفحص</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="/get/nazif/shots/quarantine.webp" target="_blank" rel="noopener">
+        <img src="/get/nazif/shots/quarantine.webp" alt="شاشة الحجر: الملفات اللي اتشالت مع تاريخها وحجمها، وزرار رجّع لكل ملف، ومساحة الحجر" width="1800" height="1240" loading="lazy" decoding="async">
+      </a>
+      <figcaption>الحجر</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="/get/nazif/shots/notification.webp" target="_blank" rel="noopener">
+        <img src="/get/nazif/shots/notification.webp" alt="إشعار نظيف اللي بيظهر لما يخلص فلاشة: اتحجر ملفين والملفات المخفية رجعت" width="1800" height="1240" loading="lazy" decoding="async">
+      </a>
+      <figcaption>الإشعار</figcaption>
+    </figure>
   </section>
 
   <section class="card">
