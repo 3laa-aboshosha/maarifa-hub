@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /quiz/advanced/
 
 Sitemap: https://maarifa.rweb.site/sitemap.xml
