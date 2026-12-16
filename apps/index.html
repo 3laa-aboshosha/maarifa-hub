@@ -10,26 +10,26 @@
 .w{max-width:760px;margin:0 auto;padding:16px 16px 40px}a{color:var(--acc2)}
 .top{display:flex;align-items:center;gap:10px;margin:6px 0 14px}.top img{width:40px;height:40px;border-radius:10px}.top a{text-decoration:none;font-weight:700}
 h1{font-size:26px;margin:8px 0}h2.s{font-size:19px;margin:22px 0 6px}.lead{color:var(--mut);margin:0 0 16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
-.card h2{margin:0 0 4px;font-size:19px}.ver{font-size:13px;color:var(--mut)}
-.badge{display:inline-block;background:#1e3a8a;color:#cfe0ff;border-radius:999px;padding:1px 10px;font-size:12px;margin-inline-start:6px;font-weight:400}
-.btn{display:inline-block;background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff;border-radius:12px;padding:9px 16px;text-decoration:none;font-weight:700;margin-top:8px}
-.soon{display:inline-block;border:1px dashed var(--line);color:var(--mut);border-radius:12px;padding:9px 16px;margin-top:8px}
+.card{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin:0 0 10px;text-decoration:none;color:var(--ink);transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover,.card:active{transform:translateY(-1px);border-color:#2b4a8f;box-shadow:0 12px 26px -20px #000}
+.card .ic{flex:none;width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px -10px #000,0 0 0 1px rgba(255,255,255,.08)}
+.card .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.card .tx b{font-size:16px;line-height:1.4;font-weight:800}
+.card .ds{font-size:12.5px;line-height:1.6;color:#b3c0e2}
+.card .ver{font-size:11.5px;line-height:1.5;color:var(--mut)}
+.card .ar{flex:none;color:#5b6f9e;display:flex}
+.card.soon{opacity:.9}.card.soon .ar{display:none}
 .note{border-inline-start:3px solid #f59e0b;background:#1a1405;border-radius:8px;padding:8px 12px;margin:14px 0;color:#f3d9a0}
 ol{padding-inline-start:22px;margin:6px 0}.foot{color:var(--mut);font-size:14px;margin-top:20px;border-top:1px solid var(--line);padding-top:12px}</style></head><body><main class="w">
 <div class="top"><img src="../assets/2-appicon512.png" alt=""><a href="../">موسوعة المعرفة</a></div>
 <h1>برامجي</h1>
 <p class="lead">هنا البرامج اللي من تصميمي وإعدادي. كل برنامج مجاني، وليه زر تحميل مباشر.</p>
-<div class="card"><h2>موسوعة المعرفة <span class="badge">أندرويد</span></h2><div class="ver">الإصدار 0.5.9 · حوالي 16.0 ميجا</div>
-<p>شروحات تقنية وحماية بالعربي في تطبيق على موبايلك.</p><a class="btn" href="/get/">حمّل التطبيق</a></div>
-<div class="card"><h2>نزّل <span class="badge">أندرويد</span></h2><div class="ver">الإصدار 0.3.7.1 · حوالي 114 ميجا</div>
-<p>تحميل فيديو وصوت من يوتيوب وفيسبوك وانستجرام وتيك توك وإكس وساوند كلاود، بأي جودة لحد 4K.</p><a class="btn" href="/get/nazzel/">حمّل التطبيق</a></div>
-<div class="card"><h2>دليل الأطباء <span class="badge">أندرويد</span></h2><div class="ver">الإصدار 0.9.6 · حوالي 20.4 ميجا</div>
-<p>دليل أطباء ومعامل بالأسماء، مع إبلاغ عن رقم أو تصحيح.</p><a class="btn" href="/get/doctors/">حمّل التطبيق</a></div>
-<div class="card"><h2>راوتر البيت <span class="badge">أندرويد</span></h2><div class="ver">الإصدار 1.0.18 · حوالي 121 كيلو</div><p>بيدير راوتر WE من الموبايل: الأجهزة المتصلة والحجب وفلتر الماك، والواي فاي وشبكة الضيوف وإعادة التشغيل على قد ما راوترك بيدعمه. متأكد على عيلة Huawei HiSilicon، وأي ماركة تانية بتظهر كغير متعرّف عليها.</p><a class="btn" href="/get/router-albait/">حمّل التطبيق</a></div>
-<div class="card"><h2>وِردي <span class="badge">أندرويد</span></h2><div class="ver">تحت الإنشاء · قريبًا إن شاء الله</div>
-<p>مسبحة وأذكار ومواقيت صلاة، تشتغل من غير إنترنت.</p><span class="soon">لسه مش متاح للتحميل</span></div>
-<div class="card"><h2>أداة المعرفة <span class="badge">ويندوز</span></h2><div class="ver">الإصدار 0.7.4 · حوالي 26.6 ميجا</div><p>برنامج ويندوز بيدير موبايل أندرويد: تطبيقات، تثبيت APK، مرايا الشاشة، وحجب نت أي تطبيق.</p><a class="btn" href="/get/maarifa-app-tool/">حمّل البرنامج</a></div>
+<a class="card" href="/get/"><img class="ic" src="/assets/2-appicon512.png" alt="" width="46" height="46"><span class="tx"><b>موسوعة المعرفة</b><span class="ds">شروحات تقنية وحماية بالعربي في تطبيق على موبايلك.</span><span class="ver">الإصدار 0.5.9 · 16.0 ميجا</span></span><span class="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+<a class="card" href="/get/nazzel/"><img class="ic" src="/assets/nazzel-icon.png" alt="" width="46" height="46"><span class="tx"><b>نزّل</b><span class="ds">تحميل فيديو وصوت من يوتيوب وفيسبوك وانستجرام وتيك توك وإكس وساوند كلاود، بأي جودة لحد 4K.</span><span class="ver">الإصدار 0.3.7.1 · 114 ميجا</span></span><span class="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+<a class="card" href="/get/doctors/"><img class="ic" src="/get/doctors/1-doctors-icon.png" alt="" width="46" height="46"><span class="tx"><b>دليل الأطباء</b><span class="ds">دليل أطباء ومعامل بالأسماء، مع إبلاغ عن رقم أو تصحيح.</span><span class="ver">الإصدار 0.9.6 · 20.4 ميجا</span></span><span class="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+<a class="card" href="/get/router-albait/"><img class="ic" src="/get/router-albait/router-icon.png" alt="" width="46" height="46"><span class="tx"><b>راوتر البيت</b><span class="ds">بيدير راوتر WE من الموبايل: الأجهزة المتصلة والحجب وفلتر الماك، والواي فاي وشبكة الضيوف وإعادة التشغيل على قد ما راوترك بيدعمه.</span><span class="ver">الإصدار 1.0.18 · 121 كيلو</span></span><span class="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a>
+<div class="card soon"><img class="ic" src="/get/wirdi/wirdi-icon.png" alt="" width="46" height="46"><span class="tx"><b>وِردي</b><span class="ds">مسبحة وأذكار ومواقيت صلاة، تشتغل من غير إنترنت.</span><span class="ver">تحت الإنشاء · قريبًا إن شاء الله</span></span></div>
+<a class="card" href="/get/maarifa-app-tool/"><img class="ic" src="/assets/maarifa-app-tool-icon.png" alt="" width="46" height="46"><span class="tx"><b>أداة المعرفة</b><span class="ds">برنامج ويندوز بيدير موبايل أندرويد: تطبيقات، تثبيت APK، مرايا الشاشة، وحجب نت أي تطبيق.</span><span class="ver">الإصدار 0.7.4 · 26.6 ميجا</span></span><span class="ar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span></a>
 <h2 class="s">إزاي تثبّت التطبيق</h2><ol><li>حمّل الملف من الزر.</li><li>افتحه من التحميلات. لو أندرويد سأل عن السماح، اسمح للمتصفح بتثبيت التطبيقات مرة واحدة.</li><li>لما يطلع إصدار جديد، افتح «عن التطبيق» واضغط «التحقق من التحديثات».</li></ol>
 <div class="note">حمّل البرامج من هذه الصفحة بس. أي نسخة من مكان تاني مش مضمونة.</div>
 <div class="foot">إعداد وتطوير: علاء أبوشوشة · جميع الحقوق محفوظة<br>تابع قناتي على تليجرام: <a href="https://t.me/AlaaAboshosha" rel="noopener">@AlaaAboshosha</a></div>
