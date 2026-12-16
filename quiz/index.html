@@ -64,12 +64,24 @@ button{font:inherit;border:0;border-radius:12px;padding:10px 15px;cursor:pointer
   <div class="bar"><i style="width:0%" data-bar="juz2"></i></div>
   <small data-score="juz2" style="margin-top:7px">لسه ما بدأتش</small>
 </a>
+<a class="set" href="juz3/">
+  <b><span class="num">٤</span> الجزء الثالث <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من البقرة وآل عمران · الجزء ٣</small>
+  <div class="bar"><i style="width:0%" data-bar="juz3"></i></div>
+  <small data-score="juz3" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="juz4/">
+  <b><span class="num">٥</span> الجزء الرابع <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من آل عمران · الجزء ٤</small>
+  <div class="bar"><i style="width:0%" data-bar="juz4"></i></div>
+  <small data-score="juz4" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
 <div class="note">البنك بيكبر: كل مجموعة جديدة بتتضاف بنفس الترتيب، وبتقدر تكمل من اللي وقفت عنده.</div>
 <div class="foot">إعداد وتطوير: علاء أبوشوشة · جميع الحقوق محفوظة</div>
 </main>
 <script>
 (function(){
-  var ids=["animals", "juz1", "juz2"];
+  var ids=["animals", "juz1", "juz2", "juz3", "juz4"];
   ids.forEach(function(id){
     try{
       var s=JSON.parse(localStorage.getItem('quiz.'+id)||'null');
