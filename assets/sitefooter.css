@@ -1,0 +1,3 @@
+.sfoot{max-width:1148px;margin:22px auto 12px;padding:0 14px;text-align:center;font:inherit;font-size:12.5px;line-height:1.95;color:#5d6d99}
+.sfoot>div:last-child{color:#4f5f88;font-size:12px}
+@media(max-width:640px){.sfoot{margin:18px auto 10px;font-size:12px}.sfoot>div:last-child{font-size:11.5px}}
