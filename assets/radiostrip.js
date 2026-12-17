@@ -17,16 +17,14 @@
       name: 'الحرم المكي',
       sub: 'بث مباشر من المسجد الحرام — مكة',
       type: 'hls',
-      src: 'https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-mp4a_145600_ara=3.m3u8',
-      backup: 'https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/index.m3u8'
+      src: 'https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-mp4a_145600_ara=3.m3u8'
     },
     {
       id: 'madinah',
       name: 'المسجد النبوي',
       sub: 'بث مباشر من المسجد النبوي — المدينة',
       type: 'hls',
-      src: 'https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-mp4a_145600_ara=3.m3u8',
-      backup: 'https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/index.m3u8'
+      src: 'https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-mp4a_145600_ara=3.m3u8'
     }
   ];
   var HLS_LIB = '/assets/hls.light.min.js';
@@ -195,7 +193,6 @@
 
   var hls = null;
   var hlsBusy = false;
-  var hlsBackupTried = false;
 
   function stop() {
     if (hls) { try { hls.destroy(); } catch (e) {} hls = null; }
@@ -205,13 +202,11 @@
 
   function startHls() {
     var url = station().src;
-    hlsBackupTried = false;
     // iOS/Safari بيشغّل HLS لوحده
     if (video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = url;
       var p0 = video.play();
-      // لو المسار الأساسي فشل، مستمع error تحت بيجرّب الاحتياطي — مانقفلش التشغيل في النص
-      if (p0 && p0.catch) p0.catch(function () { if (!hlsBackupTried) stop(); });
+      if (p0 && p0.catch) p0.catch(function () { stop(); });
       return;
     }
     if (window.Hls && window.Hls.isSupported()) { attachHls(url); return; }
@@ -236,16 +231,7 @@
         if (p && p.catch) p.catch(function () {});
       });
       hls.on(window.Hls.Events.ERROR, function (e, data) {
-        if (!data || !data.fatal) return;
-        var bk = station().backup;
-        if (!hlsBackupTried && bk && url !== bk) {
-          hlsBackupTried = true;
-          try { hls.destroy(); } catch (e2) {}
-          hls = null;
-          attachHls(bk);
-          return;
-        }
-        stop();
+        if (data && data.fatal) stop();
       });
       hls.loadSource(url);
       hls.attachMedia(video);
@@ -291,19 +277,7 @@
   [audio, video].forEach(function (m) {
     m.addEventListener('playing', function () { if (m === media()) paint(true); });
     m.addEventListener('pause', function () { if (m === media()) paint(false); });
-    m.addEventListener('error', function () {
-      if (m !== media()) return;
-      // HLS على سفاري/iOS: لو المسار الصوتي فشل، جرّب الـindex.m3u8 الاحتياطي مرة واحدة
-      var bk = station().backup;
-      if (m === video && !hlsBackupTried && bk) {
-        hlsBackupTried = true;
-        video.src = bk;
-        var pb = video.play();
-        if (pb && pb.catch) pb.catch(function () { stop(); });
-        return;
-      }
-      stop();
-    });
+    m.addEventListener('error', function () { if (m === media()) stop(); });
   });
 
   if ('mediaSession' in navigator) {
