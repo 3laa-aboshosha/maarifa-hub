@@ -1,0 +1,41 @@
+name: APK manifest
+
+# شبكة أمان: لو حد بدّل get/1-maarifa.apk ونسي المانيفست، الـworkflow ده بيجدد
+# maarifa-latest.json من الملف نفسه (الإصدار والحجم والبصمة) وبيعمل كوميت.
+on:
+  push:
+    paths:
+      - get/1-maarifa.apk
+      - scripts/apk_manifest.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk-manifest
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate maarifa-latest.json from the APK
+        run: |
+          set -euo pipefail
+          python3 scripts/apk_manifest.py --apk get/1-maarifa.apk --write maarifa-latest.json
+          cat maarifa-latest.json
+      - name: Commit when it changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- maarifa-latest.json; then
+            echo "المانيفست مطابق للملف — مفيش حاجة تتكتب."
+            exit 0
+          fi
+          git config user.name "maarifa-sync"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- maarifa-latest.json
+          git commit -m "maarifa-latest.json: تحديث تلقائي من ملف الـAPK"
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}"
