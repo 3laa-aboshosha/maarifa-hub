@@ -225,6 +225,15 @@ footer a:hover{color:#9cc6ff}
 .note b{display:block;margin-bottom:4px}
 .soon{opacity:.9;filter:saturate(.55);cursor:default;pointer-events:none}
 @media(max-width:720px){.phones{--cw:170px;--ch:344px;--sw:136px;--sh:276px;--off:88px;margin-top:24px;height:calc(var(--ch) + 42px)}.phones .pcap{font-size:11px}.phone{padding:3px;border-radius:28px}.phone .scr{border-radius:25px}}
+/* نسختين بس: واحدة عدلة في النص، والتانية مايلة على جنبها */
+.phones.two{--cw:240px;--ch:520px;--sw:186px;--sh:403px}
+.phones.three{--cw:240px;--ch:520px;--sw:186px;--sh:403px;--off:140px}
+.phones.two .phone.pc{left:calc(50% - 98px)}
+.phones.two .phone.pr{left:calc(50% + 120px);transform:translateX(-50%) rotate(7deg);filter:brightness(.92) saturate(.96)}
+.phones.two .pcap.p1{left:calc(50% - 98px)}
+.phones.two .pcap.p2{left:calc(50% + 120px)}
+@media(max-width:720px){.phones.three{--cw:170px;--ch:368px;--sw:132px;--sh:286px;--off:88px}}
+@media(max-width:720px){.phones.two{--cw:170px;--ch:368px;--sw:132px;--sh:286px}.phones.two .phone.pc,.phones.two .pcap.p1{left:calc(50% - 67px)}.phones.two .phone.pr,.phones.two .pcap.p2{left:calc(50% + 82px)}}
 </style>
 <link rel="stylesheet" href="../../assets/sitefooter.css">
 <style>
@@ -280,12 +289,16 @@ footer a:hover{color:#9cc6ff}
   </div>
 
   <h2 class="sec">شكل التطبيق</h2>
-  <p class="sub">شاشة التنزيلات ومعاها شريط اللصق، والقائمة الجانبية.</p>
-  <div class="shots2">
-    <div><div class="shot"><div class="scr"><img src="shot-home.jpg" alt="شاشة التنزيلات في دُرج: فولدرات وملفات بصور مصغّرة، وشريط اللصق تحت" width="591" height="1280" loading="lazy"></div></div><span class="lb">شريط اللصق</span></div>
-    <div><div class="shot"><div class="scr"><img src="shot-drawer.jpg" alt="القائمة الجانبية في دُرج: الرئيسية، المفضلة، بحث، جديد، إعدادات، عن التطبيق" width="591" height="1280" loading="lazy"></div></div><span class="lb">القائمة الجانبية</span></div>
+  <p class="sub">الرئيسية، والإعدادات، والقائمة الجانبية.</p>
+  <div class="phones three">
+    <div class="phone pl"><div class="scr"><img src="shot-settings.jpg" alt="الإعدادات في دُرج 1.3.0: الصلاحيات، العرض، سلة المحذوفات، وعن التطبيق" width="591" height="1280"></div></div>
+    <div class="phone pr"><div class="scr"><img src="shot-drawer.jpg" alt="القائمة الجانبية في دُرج 1.3.0: الرئيسية، الملفات، المفضلة، الشبكة، الخزنة، الإعدادات، عن التطبيق" width="591" height="1280"></div></div>
+    <div class="phone pc"><div class="scr"><img src="shot-home.jpg" alt="الرئيسية في دُرج 1.3.0: المساحة وشريط التخزين، ووصول سريع، وذاكرة الجهاز" width="591" height="1280"></div></div>
+    <div class="pcap p1">الإعدادات</div>
+    <div class="pcap p2">الرئيسية</div>
+    <div class="pcap p3">القائمة الجانبية</div>
   </div>
-  <p class="shots-cap">الشاشات دي تصميم واجهات التطبيق، مش لقطات من موبايل — الشكل نفسه اللي هتلاقيه لما تفتحه.</p>
+  <p class="shots-cap">شاشات من موبايل علاء على النسخة 1.3.0</p>
 
   <h2 class="sec">لما تفتح الملف</h2>
   <p class="sub">التطبيق مش على بلاي ستور، فهو بيتثبّت من الملف مباشرة.</p>
