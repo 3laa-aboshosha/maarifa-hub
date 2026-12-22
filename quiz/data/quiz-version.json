@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "updated": "2026-12-22T18:35:56+02:00",
+ "site": "https://maarifa.rweb.site",
+ "base": "https://maarifa.rweb.site/quiz/data/",
+ "note": "نسخة أسئلة الموقع لاستخدام التطبيق. غيّر version عند أي تعديل في أي ملف.",
+ "files": {
+  "normal": {
+   "file": "normal.json",
+   "count": 900,
+   "stages": 30,
+   "per_stage": 30
+  },
+  "advanced": {
+   "file": "advanced.json",
+   "count": 900,
+   "stages": 30,
+   "per_stage": 30
+  },
+  "animals": {
+   "file": "animals.json",
+   "count": 30
+  },
+  "mutashabihat": {
+   "file": "mutashabihat.json",
+   "groups": 381,
+   "ayahs": 964
+  },
+  "quran": {
+   "file": "quran.json",
+   "surahs": 114,
+   "ayahs": 6236
+  }
+ }
+}
