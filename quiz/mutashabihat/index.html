@@ -1,0 +1,87 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المتشابهات | موسوعة المعرفة</title>
+<meta name="description" content="الآيات المتشابهات في القرآن كله، مجموعة بالسورة مع بيان الفرق بينها.">
+<link rel="canonical" href="https://maarifa.rweb.site/quiz/mutashabihat/">
+<link rel="icon" href="../../../assets/1-appicon192.png">
+<meta name="theme-color" content="#0b1230">
+<style>
+:root{--bg:#050a18;--panel:#0b1330;--line:#1b2a57;--ink:#e8eefc;--mut:#8b9bc4;--acc:#3b82f6;--acc2:#60a5fa;--gold:#f2c46b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 420px at 70% -160px,#122a63 0%,#070d20 55%,#050a18 100%);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;min-height:100vh}
+.w{max-width:760px;margin:0 auto;padding:18px 16px 46px}
+a{color:var(--acc2)}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 18px}
+.top img{width:38px;height:38px;border-radius:11px}
+.top a{text-decoration:none;font-weight:700}
+h1{font-size:27px;margin:6px 0 6px;line-height:1.4}
+.lead{color:var(--mut);margin:0 0 18px;font-size:14px}
+.set{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px}
+.set b{display:block;font-size:16.5px;margin-bottom:4px}
+.set small{display:block;color:var(--mut);font-size:12.5px}
+.bar{height:7px;border-radius:99px;background:#16224a;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#7c3aed);border-radius:99px}
+.tag{display:inline-block;font-size:11.5px;color:#cfe0ff;background:#1e3a8a;border-radius:99px;padding:1px 10px;margin-inline-start:6px}
+.note{border-inline-start:3px solid var(--gold);background:#1a1405;border-radius:10px;padding:10px 13px;margin:16px 0;color:#f3d9a0;font-size:13px}
+.foot{color:var(--mut);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+/* quiz */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px}
+.qref{font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.verse{font-size:19px;line-height:2.15;font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic","Segoe UI",Tahoma,serif}
+.verse .dots{color:var(--acc2);letter-spacing:1px;font-weight:700}
+.verse .ans{color:#7ef2b0;font-weight:700}
+.opt{font-size:12px;color:var(--mut);margin-top:6px}
+input[type=text]{width:100%;background:#0a1433;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;margin-top:10px}
+.row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:700;font-size:13.5px}
+.reveal{background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff}
+.knew{background:#0f3a26;color:#8bf0b7;border:1px solid #1f6b47}
+.miss{background:#2a1220;color:#f0a3b8;border:1px solid #6b2040}
+.hidden{display:none}
+.done{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.big{font-size:34px;font-weight:800;color:var(--acc2)}
+
+.num{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:7px;background:#1e3a8a;color:#cfe0ff;font-size:12px;margin-inline-end:6px;padding:0 7px;white-space:nowrap}
+a,button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}a:focus,input:focus,button:focus{outline:none}a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid #5eead4;outline-offset:3px;border-radius:inherit}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.optbtn{text-align:right;background:#0a1433;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 13px;font:inherit;font-size:15px;line-height:1.9;font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic","Segoe UI",Tahoma,serif;cursor:pointer}
+.optbtn.sel{border-color:var(--acc2);background:#10214a}
+.optbtn.right{border-color:#1f6b47;background:#0f3a26;color:#bdf7d4}
+.optbtn.wrong{border-color:#6b2040;background:#2a1220;color:#f7c9d7}
+.optbtn:disabled{cursor:default}
+
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.grp .gref{font-size:12px;color:var(--mut);margin-bottom:8px}
+.grp .v{font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic","Segoe UI",Tahoma,serif;font-size:18px;line-height:2.1;margin:0 0 8px;padding-inline-start:10px;border-inline-start:2px solid #1b2a57}
+.grp .v .vr{display:block;font-family:"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;font-size:11.5px;color:#8b9bc4;margin-bottom:2px}
+.grp .v b{color:var(--acc2);font-weight:700}
+.df{color:#f2c46b;font-weight:700;background:rgba(242,196,107,.09);border-radius:5px;padding:0 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin:14px 0}
+.grid a{display:block;text-align:center;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 4px;color:var(--ink);font-size:13px}
+.grid a b{display:block;font-size:14px}
+.grid a small{color:var(--mut);font-size:11px}
+.stat{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px}
+.stat div{flex:1 1 140px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:22px;color:var(--acc2)}
+.stat small{color:var(--mut);font-size:12px}
+</style><link rel="stylesheet" href="../../assets/sitefooter.css">
+</head><body><main class="w">
+<div class="top"><img src="../../assets/2-appicon512.png" alt=""><a href="../../">موسوعة المعرفة</a></div>
+<p style="margin:0 0 4px"><a href="../">اختبر حفظك</a> › المتشابهات</p>
+<h1>المتشابهات</h1>
+<p class="lead">الآيات اللي بتتشابه في اللفظ وبتختلف في كلمة. اتجمّعت من القرآن كله آليًا، ومجموعة بمجموعة، والكلمة اللي بتفرّق بينهم متعلّمة بلون دهبي.</p>
+<div class="stat">
+  <div><b>381</b><small>مجموعة متشابهات</small></div>
+  <div><b>964</b><small>آية داخلة في المجموعات</small></div>
+  <div><b>90</b><small>سورة فيها متشابهات</small></div>
+</div>
+<a class="set" href="quiz/" style="margin-top:14px">
+  <b><span class="num">اختبر</span> اختبر نفسك في المتشابهات <span class="tag">٢٤ سؤالًا</span></b>
+  <small>اختار الصيغة الصح، سمّي السورة، وكمّل الفراغ — بنفس نظام اختبر حفظك</small>
+</a>
+<h2 style="font-size:19px;margin:20px 0 4px">اتفرّج بالسورة</h2>
+<div class="grid"><a href="s/2/"><b>2</b><small>البَقَرَةِ</small><small>81 مجموعة</small></a><a href="s/3/"><b>3</b><small>آلِ عِمۡرَانَ</small><small>33 مجموعة</small></a><a href="s/4/"><b>4</b><small>النِّسَاءِ</small><small>29 مجموعة</small></a><a href="s/5/"><b>5</b><small>المَائـِدَةِ</small><small>23 مجموعة</small></a><a href="s/6/"><b>6</b><small>الأَنۡعَامِ</small><small>37 مجموعة</small></a><a href="s/7/"><b>7</b><small>الأَعۡرَافِ</small><small>44 مجموعة</small></a><a href="s/8/"><b>8</b><small>الأَنفَالِ</small><small>10 مجموعة</small></a><a href="s/9/"><b>9</b><small>التَّوۡبَةِ</small><small>13 مجموعة</small></a><a href="s/10/"><b>10</b><small>يُونُسَ</small><small>23 مجموعة</small></a><a href="s/11/"><b>11</b><small>هُودٍ</small><small>22 مجموعة</small></a><a href="s/12/"><b>12</b><small>يُوسُفَ</small><small>8 مجموعة</small></a><a href="s/13/"><b>13</b><small>الرَّعۡدِ</small><small>7 مجموعة</small></a><a href="s/14/"><b>14</b><small>إِبۡرَاهِيمَ</small><small>8 مجموعة</small></a><a href="s/15/"><b>15</b><small>الحِجۡرِ</small><small>25 مجموعة</small></a><a href="s/16/"><b>16</b><small>النَّحۡلِ</small><small>20 مجموعة</small></a><a href="s/17/"><b>17</b><small>الإِسۡرَاءِ</small><small>11 مجموعة</small></a><a href="s/18/"><b>18</b><small>الكَهۡفِ</small><small>11 مجموعة</small></a><a href="s/19/"><b>19</b><small>مَرۡيَمَ</small><small>15 مجموعة</small></a><a href="s/20/"><b>20</b><small>طه</small><small>15 مجموعة</small></a><a href="s/21/"><b>21</b><small>الأَنبِيَاءِ</small><small>14 مجموعة</small></a><a href="s/22/"><b>22</b><small>الحَجِّ</small><small>19 مجموعة</small></a><a href="s/23/"><b>23</b><small>المُؤۡمِنُونَ</small><small>31 مجموعة</small></a><a href="s/24/"><b>24</b><small>النُّورِ</small><small>14 مجموعة</small></a><a href="s/25/"><b>25</b><small>الفُرۡقَانِ</small><small>8 مجموعة</small></a><a href="s/26/"><b>26</b><small>الشُّعَرَاءِ</small><small>48 مجموعة</small></a><a href="s/27/"><b>27</b><small>النَّمۡلِ</small><small>15 مجموعة</small></a><a href="s/28/"><b>28</b><small>القَصَصِ</small><small>11 مجموعة</small></a><a href="s/29/"><b>29</b><small>العَنكَبُوتِ</small><small>18 مجموعة</small></a><a href="s/30/"><b>30</b><small>الرُّومِ</small><small>15 مجموعة</small></a><a href="s/31/"><b>31</b><small>لُقۡمَانَ</small><small>8 مجموعة</small></a><a href="s/32/"><b>32</b><small>السَّجۡدَةِ</small><small>5 مجموعة</small></a><a href="s/33/"><b>33</b><small>الأَحۡزَابِ</small><small>9 مجموعة</small></a><a href="s/34/"><b>34</b><small>سَبَإٍ</small><small>8 مجموعة</small></a><a href="s/35/"><b>35</b><small>فَاطِرٍ</small><small>10 مجموعة</small></a><a href="s/36/"><b>36</b><small>يسٓ</small><small>9 مجموعة</small></a><a href="s/37/"><b>37</b><small>الصَّافَّاتِ</small><small>24 مجموعة</small></a><a href="s/38/"><b>38</b><small>صٓ</small><small>16 مجموعة</small></a><a href="s/39/"><b>39</b><small>الزُّمَرِ</small><small>18 مجموعة</small></a><a href="s/40/"><b>40</b><small>غَافِرٍ</small><small>17 مجموعة</small></a><a href="s/41/"><b>41</b><small>فُصِّلَتۡ</small><small>9 مجموعة</small></a><a href="s/42/"><b>42</b><small>الشُّورَىٰ</small><small>6 مجموعة</small></a><a href="s/43/"><b>43</b><small>الزُّخۡرُفِ</small><small>6 مجموعة</small></a><a href="s/44/"><b>44</b><small>الدُّخَانِ</small><small>3 مجموعة</small></a><a href="s/45/"><b>45</b><small>الجَاثِيَةِ</small><small>7 مجموعة</small></a><a href="s/46/"><b>46</b><small>الأَحۡقَافِ</small><small>10 مجموعة</small></a><a href="s/47/"><b>47</b><small>مُحَمَّدٍ</small><small>9 مجموعة</small></a><a href="s/48/"><b>48</b><small>الفَتۡحِ</small><small>5 مجموعة</small></a><a href="s/49/"><b>49</b><small>الحُجُرَاتِ</small><small>2 مجموعة</small></a><a href="s/50/"><b>50</b><small>قٓ</small><small>7 مجموعة</small></a><a href="s/51/"><b>51</b><small>الذَّارِيَاتِ</small><small>6 مجموعة</small></a><a href="s/52/"><b>52</b><small>الطُّورِ</small><small>6 مجموعة</small></a><a href="s/53/"><b>53</b><small>النَّجۡمِ</small><small>3 مجموعة</small></a><a href="s/54/"><b>54</b><small>القَمَرِ</small><small>8 مجموعة</small></a><a href="s/55/"><b>55</b><small>الرَّحۡمَٰن</small><small>2 مجموعة</small></a><a href="s/56/"><b>56</b><small>الوَاقِعَةِ</small><small>7 مجموعة</small></a><a href="s/57/"><b>57</b><small>الحَدِيدِ</small><small>9 مجموعة</small></a><a href="s/58/"><b>58</b><small>المُجَادلَةِ</small><small>10 مجموعة</small></a><a href="s/59/"><b>59</b><small>الحَشۡرِ</small><small>6 مجموعة</small></a><a href="s/61/"><b>61</b><small>الصَّفِّ</small><small>5 مجموعة</small></a><a href="s/62/"><b>62</b><small>الجُمُعَةِ</small><small>3 مجموعة</small></a><a href="s/63/"><b>63</b><small>المُنَافِقُونَ</small><small>2 مجموعة</small></a><a href="s/64/"><b>64</b><small>التَّغَابُنِ</small><small>7 مجموعة</small></a><a href="s/65/"><b>65</b><small>الطَّلَاقِ</small><small>1 مجموعة</small></a><a href="s/66/"><b>66</b><small>التَّحۡرِيمِ</small><small>1 مجموعة</small></a><a href="s/67/"><b>67</b><small>المُلۡكِ</small><small>4 مجموعة</small></a><a href="s/68/"><b>68</b><small>القَلَمِ</small><small>10 مجموعة</small></a><a href="s/69/"><b>69</b><small>الحَاقَّةِ</small><small>9 مجموعة</small></a><a href="s/70/"><b>70</b><small>المَعَارِجِ</small><small>6 مجموعة</small></a><a href="s/72/"><b>72</b><small>الجِنِّ</small><small>2 مجموعة</small></a><a href="s/73/"><b>73</b><small>المُزَّمِّلِ</small><small>1 مجموعة</small></a><a href="s/74/"><b>74</b><small>المُدَّثِّرِ</small><small>2 مجموعة</small></a><a href="s/76/"><b>76</b><small>الإِنسَانِ</small><small>3 مجموعة</small></a><a href="s/77/"><b>77</b><small>المُرۡسَلَاتِ</small><small>3 مجموعة</small></a><a href="s/78/"><b>78</b><small>النَّبَإِ</small><small>3 مجموعة</small></a><a href="s/79/"><b>79</b><small>النَّازِعَاتِ</small><small>3 مجموعة</small></a><a href="s/81/"><b>81</b><small>التَّكۡوِيرِ</small><small>4 مجموعة</small></a><a href="s/82/"><b>82</b><small>الانفِطَارِ</small><small>2 مجموعة</small></a><a href="s/83/"><b>83</b><small>المُطَفِّفِينَ</small><small>2 مجموعة</small></a><a href="s/84/"><b>84</b><small>الانشِقَاقِ</small><small>3 مجموعة</small></a><a href="s/85/"><b>85</b><small>البُرُوجِ</small><small>3 مجموعة</small></a><a href="s/89/"><b>89</b><small>الفَجۡرِ</small><small>1 مجموعة</small></a><a href="s/90/"><b>90</b><small>البَلَدِ</small><small>1 مجموعة</small></a><a href="s/95/"><b>95</b><small>التِّينِ</small><small>2 مجموعة</small></a><a href="s/98/"><b>98</b><small>البَيِّنَةِ</small><small>1 مجموعة</small></a><a href="s/101/"><b>101</b><small>القَارِعَةِ</small><small>1 مجموعة</small></a><a href="s/103/"><b>103</b><small>العَصۡرِ</small><small>1 مجموعة</small></a><a href="s/107/"><b>107</b><small>المَاعُونِ</small><small>1 مجموعة</small></a><a href="s/109/"><b>109</b><small>الكَافِرُونَ</small><small>2 مجموعة</small></a><a href="s/113/"><b>113</b><small>الفَلَقِ</small><small>1 مجموعة</small></a><a href="s/114/"><b>114</b><small>النَّاسِ</small><small>1 مجموعة</small></a></div>
+<div class="foot">النص القرآني من مصحف المدينة (رسم عثماني) عن طريق alquran.cloud — نسخة quran-uthmani. الآيات اللي بتتشابه اتجمّعت آليًا من نص القرآن كله، وكل آية اتقارنت بمصدر تاني (Quran.com) قبل النشر.</div>
+</main>
+<div class="sfoot"><div>إعداد وتطوير: مهندس علاء أبوشوشة</div><div>© 2026 — جميع الحقوق محفوظة</div></div>
+</body></html>

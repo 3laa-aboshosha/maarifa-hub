@@ -1,0 +1,277 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المرحلة العادية | اختبر حفظك</title>
+<meta name="description" content="اختبارات حفظ من القرآن الكريم: آية فيها فراغ، تفكر في الكلمة، وتضغط عشان تشوف الإجابة، وفي الآخر تطلع درجتك.">
+<link rel="canonical" href="https://maarifa.rweb.site/quiz/juz/">
+<link rel="icon" href="../../assets/1-appicon192.png">
+<meta name="theme-color" content="#0b1230">
+<style>
+:root{--bg:#050a18;--panel:#0b1330;--line:#1b2a57;--ink:#e8eefc;--mut:#8b9bc4;--acc:#3b82f6;--acc2:#60a5fa;--gold:#f2c46b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 420px at 70% -160px,#122a63 0%,#070d20 55%,#050a18 100%);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.9;min-height:100vh}
+.w{max-width:760px;margin:0 auto;padding:18px 16px 46px}
+a{color:var(--acc2)}
+.top{display:flex;align-items:center;gap:10px;margin:6px 0 18px}
+.top img{width:38px;height:38px;border-radius:11px}
+.top a{text-decoration:none;font-weight:700}
+h1{font-size:27px;margin:6px 0 6px;line-height:1.4}
+.lead{color:var(--mut);margin:0 0 18px;font-size:14px}
+.set{display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px}
+.set b{display:block;font-size:16.5px;margin-bottom:4px}
+.set small{display:block;color:var(--mut);font-size:12.5px}
+.bar{height:7px;border-radius:99px;background:#16224a;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#7c3aed);border-radius:99px}
+.tag{display:inline-block;font-size:11.5px;color:#cfe0ff;background:#1e3a8a;border-radius:99px;padding:1px 10px;margin-inline-start:6px}
+
+.set.hero{border:1.5px solid transparent;background:linear-gradient(135deg,#151f42,#0c1330) padding-box,linear-gradient(135deg,#e8a46a,#c4703a 55%,#9a4f22) border-box;box-shadow:0 12px 26px -18px rgba(196,112,58,.65),inset 0 1px 0 rgba(255,238,220,.07)}
+.set.hero b{color:#ffe9d4}
+.set.hero small{color:#c9b39c}
+.set.hero .num{background:linear-gradient(135deg,#e8914f,#9a4f22);color:#221206;font-weight:700}
+.set.hero .tag{background:#3a2413;color:#ffd9b0}
+.set.hero .bar{background:#2b1d13}
+.set.hero .bar i{background:linear-gradient(90deg,#e8a46a,#c4703a 60%,#9a4f22)}
+
+.set.subject{border:1.5px solid transparent;background:linear-gradient(135deg,#101c37,#0a142c) padding-box,linear-gradient(135deg,#34d399,#0d9488 55%,#047857) border-box;box-shadow:0 10px 24px -18px rgba(13,148,136,.6),inset 0 1px 0 rgba(200,255,235,.06)}
+.set.subject b{color:#d8fff1}
+.set.subject small{color:#9fb8c9}
+.set.subject .num{background:linear-gradient(135deg,#34d399,#0d9488);color:#04211b;font-weight:700}
+.set.subject .tag{background:#0b3b33;color:#b9f4e2}
+.set.subject .bar{background:#12332e}
+.set.subject .bar i{background:linear-gradient(90deg,#34d399,#0d9488)}
+.note{border-inline-start:3px solid var(--gold);background:#1a1405;border-radius:10px;padding:10px 13px;margin:16px 0;color:#f3d9a0;font-size:13px}
+.foot{color:var(--mut);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+/* quiz */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:0 0 12px}
+.qref{font-size:12.5px;color:var(--mut);margin-bottom:8px}
+.verse{font-size:19px;line-height:2.15;font-family:"Traditional Arabic","Amiri","Noto Naskh Arabic","Segoe UI",Tahoma,serif}
+.verse .dots{color:var(--acc2);letter-spacing:1px;font-weight:700}
+.verse .ans{color:#7ef2b0;font-weight:700}
+.opt{font-size:12px;color:var(--mut);margin-top:6px}
+input[type=text]{width:100%;background:#0a1433;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;margin-top:10px}
+.row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+button{font:inherit;border:0;border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:700;font-size:13.5px}
+.reveal{background:linear-gradient(135deg,#3b82f6,#7c3aed);color:#fff}
+.knew{background:#0f3a26;color:#8bf0b7;border:1px solid #1f6b47}
+.miss{background:#2a1220;color:#f0a3b8;border:1px solid #6b2040}
+.hidden{display:none}
+.done{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.big{font-size:34px;font-weight:800;color:var(--acc2)}
+
+.num{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:7px;background:#1e3a8a;color:#cfe0ff;font-size:12px;margin-inline-end:6px;padding:0 7px;white-space:nowrap}
+a,button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}a:focus,input:focus,button:focus{outline:none}a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid #5eead4;outline-offset:3px;border-radius:inherit}</style><link rel="stylesheet" href="../../assets/sitefooter.css">
+</head><body><main class="w"><div class="top"><img src="../../assets/2-appicon512.png" alt=""><a href="../">موسوعة المعرفة</a></div>
+<p style="margin:0 0 4px"><a href="../">اختبر حفظك</a> › المرحلة العادية</p>
+<h1>المرحلة العادية</h1>
+<p class="lead">٣٠ جزءًا، كل جزء ٣٠ سؤال. آية فيها كلمة ناقصة، تفكر فيها، وبعدين تكشف الإجابة وتعرف درجتك. اختار الجزء اللي انت واقف عنده.</p>
+<div class="set hero" style="cursor:default">
+  <b><span class="num">تقدّمك</span> مجموع المراحل كلها <span class="tag">٩٠٠ سؤال</span></b>
+  <small>بيتحسب من نتايج الأجزاء اللي خلصتها على الجهاز ده</small>
+  <div class="bar"><i style="width:0%" data-bar="juzall"></i></div>
+  <small data-score="juzall" style="margin-top:7px">٣٠ جزءًا · ٣٠ سؤال في كل جزء</small>
+</div>
+<a class="set" href="../juz1/">
+  <b><span class="num">١</span> الجزء الأول <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من ٱلْفَاتِحَةِ والبَقَرَةِ · الجزء ١</small>
+  <div class="bar"><i style="width:0%" data-bar="juz1"></i></div>
+  <small data-score="juz1" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz2/">
+  <b><span class="num">٢</span> الجزء الثاني <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من البَقَرَةِ · الجزء ٢</small>
+  <div class="bar"><i style="width:0%" data-bar="juz2"></i></div>
+  <small data-score="juz2" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz3/">
+  <b><span class="num">٣</span> الجزء الثالث <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من البَقَرَةِ وآلِ عِمۡرَانَ · الجزء ٣</small>
+  <div class="bar"><i style="width:0%" data-bar="juz3"></i></div>
+  <small data-score="juz3" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz4/">
+  <b><span class="num">٤</span> الجزء الرابع <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من آلِ عِمۡرَانَ · الجزء ٤</small>
+  <div class="bar"><i style="width:0%" data-bar="juz4"></i></div>
+  <small data-score="juz4" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz5/">
+  <b><span class="num">٥</span> الجزء الخامس <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من النِّسَاءِ · الجزء ٥</small>
+  <div class="bar"><i style="width:0%" data-bar="juz5"></i></div>
+  <small data-score="juz5" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz6/">
+  <b><span class="num">٦</span> الجزء السادس <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من النِّسَاءِ والمَائـِدَةِ · الجزء ٦</small>
+  <div class="bar"><i style="width:0%" data-bar="juz6"></i></div>
+  <small data-score="juz6" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz7/">
+  <b><span class="num">٧</span> الجزء السابع <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من المَائـِدَةِ والأَنۡعَامِ · الجزء ٧</small>
+  <div class="bar"><i style="width:0%" data-bar="juz7"></i></div>
+  <small data-score="juz7" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz8/">
+  <b><span class="num">٨</span> الجزء الثامن <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الأَنۡعَامِ والأَعۡرَافِ · الجزء ٨</small>
+  <div class="bar"><i style="width:0%" data-bar="juz8"></i></div>
+  <small data-score="juz8" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz9/">
+  <b><span class="num">٩</span> الجزء التاسع <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الأَعۡرَافِ والأَنفَالِ · الجزء ٩</small>
+  <div class="bar"><i style="width:0%" data-bar="juz9"></i></div>
+  <small data-score="juz9" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz10/">
+  <b><span class="num">١٠</span> الجزء العاشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الأَنفَالِ والتَّوۡبَةِ · الجزء ١٠</small>
+  <div class="bar"><i style="width:0%" data-bar="juz10"></i></div>
+  <small data-score="juz10" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz11/">
+  <b><span class="num">١١</span> الجزء الحادي عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من التَّوۡبَةِ ويُونُسَ · الجزء ١١</small>
+  <div class="bar"><i style="width:0%" data-bar="juz11"></i></div>
+  <small data-score="juz11" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz12/">
+  <b><span class="num">١٢</span> الجزء الثاني عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من هُودٍ · الجزء ١٢</small>
+  <div class="bar"><i style="width:0%" data-bar="juz12"></i></div>
+  <small data-score="juz12" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz13/">
+  <b><span class="num">١٣</span> الجزء الثالث عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من يُوسُفَ والرَّعۡدِ وإِبۡرَاهِيمَ · الجزء ١٣</small>
+  <div class="bar"><i style="width:0%" data-bar="juz13"></i></div>
+  <small data-score="juz13" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz14/">
+  <b><span class="num">١٤</span> الجزء الرابع عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الحِجۡرِ والنَّحۡلِ · الجزء ١٤</small>
+  <div class="bar"><i style="width:0%" data-bar="juz14"></i></div>
+  <small data-score="juz14" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz15/">
+  <b><span class="num">١٥</span> الجزء الخامس عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الإِسۡرَاءِ والكَهۡفِ · الجزء ١٥</small>
+  <div class="bar"><i style="width:0%" data-bar="juz15"></i></div>
+  <small data-score="juz15" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz16/">
+  <b><span class="num">١٦</span> الجزء السادس عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الكَهۡفِ ومَرۡيَمَ وطه · الجزء ١٦</small>
+  <div class="bar"><i style="width:0%" data-bar="juz16"></i></div>
+  <small data-score="juz16" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz17/">
+  <b><span class="num">١٧</span> الجزء السابع عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الأَنبِيَاءِ والحَجِّ · الجزء ١٧</small>
+  <div class="bar"><i style="width:0%" data-bar="juz17"></i></div>
+  <small data-score="juz17" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz18/">
+  <b><span class="num">١٨</span> الجزء الثامن عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من المُؤۡمِنُونَ والنُّورِ · الجزء ١٨</small>
+  <div class="bar"><i style="width:0%" data-bar="juz18"></i></div>
+  <small data-score="juz18" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz19/">
+  <b><span class="num">١٩</span> الجزء التاسع عشر <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الفُرۡقَانِ والشُّعَرَاءِ · الجزء ١٩</small>
+  <div class="bar"><i style="width:0%" data-bar="juz19"></i></div>
+  <small data-score="juz19" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz20/">
+  <b><span class="num">٢٠</span> الجزء العشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من النَّمۡلِ والقَصَصِ · الجزء ٢٠</small>
+  <div class="bar"><i style="width:0%" data-bar="juz20"></i></div>
+  <small data-score="juz20" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz21/">
+  <b><span class="num">٢١</span> الجزء الحادي والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من العَنكَبُوتِ والرُّومِ ولُقۡمَانَ والسَّجۡدَةِ والأَحۡزَابِ · الجزء ٢١</small>
+  <div class="bar"><i style="width:0%" data-bar="juz21"></i></div>
+  <small data-score="juz21" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz22/">
+  <b><span class="num">٢٢</span> الجزء الثاني والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الأَحۡزَابِ وسَبَإٍ وفَاطِرٍ · الجزء ٢٢</small>
+  <div class="bar"><i style="width:0%" data-bar="juz22"></i></div>
+  <small data-score="juz22" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz23/">
+  <b><span class="num">٢٣</span> الجزء الثالث والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من يسٓ والصَّافَّاتِ وصٓ · الجزء ٢٣</small>
+  <div class="bar"><i style="width:0%" data-bar="juz23"></i></div>
+  <small data-score="juz23" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz24/">
+  <b><span class="num">٢٤</span> الجزء الرابع والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الزُّمَرِ وغَافِرٍ وفُصِّلَتۡ · الجزء ٢٤</small>
+  <div class="bar"><i style="width:0%" data-bar="juz24"></i></div>
+  <small data-score="juz24" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz25/">
+  <b><span class="num">٢٥</span> الجزء الخامس والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من فُصِّلَتۡ والشُّورَىٰ والزُّخۡرُفِ والدُّخَانِ · الجزء ٢٥</small>
+  <div class="bar"><i style="width:0%" data-bar="juz25"></i></div>
+  <small data-score="juz25" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz26/">
+  <b><span class="num">٢٦</span> الجزء السادس والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الأَحۡقَافِ ومُحَمَّدٍ والفَتۡحِ والحُجُرَاتِ وقٓ · الجزء ٢٦</small>
+  <div class="bar"><i style="width:0%" data-bar="juz26"></i></div>
+  <small data-score="juz26" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz27/">
+  <b><span class="num">٢٧</span> الجزء السابع والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من الذَّارِيَاتِ والطُّورِ والنَّجۡمِ والقَمَرِ والرَّحۡمَٰن · الجزء ٢٧</small>
+  <div class="bar"><i style="width:0%" data-bar="juz27"></i></div>
+  <small data-score="juz27" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz28/">
+  <b><span class="num">٢٨</span> الجزء الثامن والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من المُجَادلَةِ والحَشۡرِ والمُمۡتَحنَةِ والصَّفِّ والجُمُعَةِ والمُنَافِقُونَ والتَّغَابُنِ · الجزء ٢٨</small>
+  <div class="bar"><i style="width:0%" data-bar="juz28"></i></div>
+  <small data-score="juz28" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz29/">
+  <b><span class="num">٢٩</span> الجزء التاسع والعشرون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من المُلۡكِ والقَلَمِ والحَاقَّةِ والمَعَارِجِ ونُوحٍ والجِنِّ والمُزَّمِّلِ · الجزء ٢٩</small>
+  <div class="bar"><i style="width:0%" data-bar="juz29"></i></div>
+  <small data-score="juz29" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+<a class="set" href="../juz30/">
+  <b><span class="num">٣٠</span> الجزء الثلاثون <span class="tag">٣٠ سؤالًا</span></b>
+  <small>30 آية من النَّبَإِ والنَّازِعَاتِ وعَبَسَ والتَّكۡوِيرِ والانفِطَارِ والمُطَفِّفِينَ والانشِقَاقِ والبُرُوجِ والطَّارِقِ والأَعۡلَىٰ والغَاشِيَةِ والفَجۡرِ والبَلَدِ والشَّمۡسِ واللَّيۡلِ والتِّينِ والقَدۡرِ والبَيِّنَةِ والزَّلۡزَلَةِ والنَّصۡرِ · الجزء ٣٠</small>
+  <div class="bar"><i style="width:0%" data-bar="juz30"></i></div>
+  <small data-score="juz30" style="margin-top:7px">لسه ما بدأتش</small>
+</a>
+
+<div class="foot">إعداد وتطوير: علاء أبوشوشة · جميع الحقوق محفوظة</div>
+</main>
+<script>
+(function(){
+  var ids=[];
+  for(var i=1;i<=30;i++) ids.push('juz'+i);
+  ids.forEach(function(id){
+    try{
+      var s=JSON.parse(localStorage.getItem('quiz.'+id)||'null');
+      if(s&&s.total){
+        var pct=Math.round(s.score/s.total*100);
+        var bar=document.querySelector('[data-bar='+id+']'); if(bar) bar.style.width=pct+'%';
+        var t=document.querySelector('[data-score='+id+']'); if(t) t.textContent='آخر نتيجة: '+s.score+' من '+s.total;
+      }
+    }catch(e){}
+  });
+  var s=0,t=0;
+  for(var i=1;i<=30;i++){ try{var d=JSON.parse(localStorage.getItem('quiz.juz'+i)||'null'); if(d&&d.total){s+=d.score;t+=d.total;}}catch(e){} }
+  if(t){ var pct=Math.round(s/t*100);
+    var bar=document.querySelector('[data-bar=juzall]'); if(bar) bar.style.width=pct+'%';
+    var el=document.querySelector('[data-score=juzall]'); if(el) el.textContent='آخر نتيجة: '+s+' من '+t; }
+})();
+</script>
+<div class="sfoot"><div>إعداد وتطوير: مهندس علاء أبوشوشة</div><div>© 2026 — جميع الحقوق محفوظة</div></div>
+</body></html>
