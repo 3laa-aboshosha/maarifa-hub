@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المرحلة المتقدمة: الجزء السادس والعشرون | موسوعة المعرفة</title>
-<meta name="description" content="آيات من الجزء السادس والعشرون فيها كلمتين أو تلاتة ناقصة. اكتبهم كلهم صح عشان السؤال يتحسب.">
+<meta name="description" content="آيات من الجزء السادس والعشرون فيها كلمتين أو ثلاثة ناقصة. اكتبها كلها صحيحة حتى يُحتسب السؤال.">
 <link rel="canonical" href="https://maarifa.rweb.site/quiz/advanced/juz26/">
 <link rel="icon" href="../../../assets/1-appicon192.png">
 <meta name="theme-color" content="#0b1230">
@@ -62,10 +62,10 @@ a,button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-moz-u
 <div class="top"><img src="../../../assets/2-appicon512.png" alt=""><a href="../../../">موسوعة المعرفة</a></div>
 <p style="margin:0 0 4px"><a href="../../">اختبر حفظك</a> › <a href="../">المرحلة المتقدمة</a> › الجزء السادس والعشرون</p>
 <h1>الجزء السادس والعشرون</h1>
-<p class="lead" id="lead">٣٠ آية من الجزء السادس والعشرون. في كل آية كلمتين أو تلاتة مكانهم فراغ، وبتكتبهم. السؤال بيتحسب بس لو كل الفراغات صح.</p>
+<p class="lead" id="lead">٣٠ آية من الجزء السادس والعشرون. في كل آية كلمتان أو ثلاث موضعها فراغ، وتكتبها. يُحتسب السؤال فقط إذا كانت الفراغات كلها صحيحة.</p>
 <div id="list"></div>
 <div id="done" class="done hidden"></div>
-<div class="foot">النص القرآني من مصحف المدينة (رسم عثماني) عن طريق alquran.cloud — نسخة quran-uthmani. كل آية اتقارنت حرف بحرف بمصدر تاني (Quran.com) قبل ما تتحط، وأي آية اختلف فيها المصدرين اتشالت.</div>
+<div class="foot">النص القرآني من مصحف المدينة (رسم عثماني) عن طريق alquran.cloud — نسخة quran-uthmani. كل آية قُورنت حرفًا بحرف بمصدر آخر (Quran.com) قبل أن تُدرَج، وأي آية اختلف فيها المصدرين اتشالت.</div>
 </main>
 <script>
 
@@ -132,7 +132,7 @@ function render(){
     + '<div class="qref">سؤال ' + (cur+1) + ' من ' + Q.length + ' · ' + refText(q) + ' · ' + nTxt + ' · صح ' + score + '</div>'
     + '<div class="verse" id="v">' + verseHtml(q, false) + '</div>'
     + fields
-    + '<div class="row" id="btns"><button class="reveal" id="ck">تحقق</button><button class="skip" id="sk">مش فاكر</button></div>'
+    + '<div class="row" id="btns"><button class="reveal" id="ck">تحقق</button><button class="skip" id="sk">لا أتذكر</button></div>'
     + '<div id="after" class="hidden"></div>'
     + '</div>';
   const inputs = q.ans.map(function(a,i){ return document.getElementById('in'+i); });
@@ -174,11 +174,11 @@ function reveal(res, all){
   }).join('');
   const verdict = all
     ? '<div class="verdict y">كل الفراغات صح — السؤال اتحسب</div>'
-    : '<div class="verdict n">' + (res ? 'مش كله صح — السؤال مش محسوب' : 'الإجابة ظهرت — السؤال مش محسوب') + '</div>';
+    : '<div class="verdict n">' + (res ? 'ليس كله صحيحًا — السؤال غير محتسب' : 'الإجابة ظهرت — السؤال غير محتسب') + '</div>';
   after.innerHTML =
     '<div class="verse" style="margin-top:12px">' + verseHtml(q, true) + '</div>'
     + verdict + lines
-    + '<div class="row"><button class="reveal" id="nx">' + (cur === Q.length-1 ? 'النتيجة' : 'السؤال اللي بعده') + '</button></div>';
+    + '<div class="row"><button class="reveal" id="nx">' + (cur === Q.length-1 ? 'النتيجة' : 'السؤال التالي') + '</button></div>';
   document.getElementById('nx').onclick = function(){ cur++; render(); window.scrollTo({top:0,behavior:'smooth'}); };
 }
 function finish(){
@@ -187,9 +187,9 @@ function finish(){
   doneBox.classList.remove('hidden');
   doneBox.innerHTML = '<div class="big">' + score + ' / ' + Q.length + '</div>'
     + '<div style="color:var(--mut);margin:6px 0 12px">' + pct + '% — '
-    + (pct>=80 ? 'ما شاء الله، حفظك متين.' : (pct>=50 ? 'كويس، وفيه آيات محتاجة مراجعة.' : 'المرحلة دي صعبة فعلًا، والمراجعة هي الحل.'))
+    + (pct>=80 ? 'ما شاء الله، حفظك متين.' : (pct>=50 ? 'جيد، وفيه آيات تحتاج مراجعة.' : 'المرحلة هذه صعبة فعلًا، والمراجعة هي الحل.'))
     + '</div>'
-    + '<button class="reveal" onclick="location.reload()">جرّبها تاني</button>'
+    + '<button class="reveal" onclick="location.reload()">حاول مرة أخرى</button>'
     + '<div class="row" style="justify-content:center"><a href="../" style="font-size:13px">ارجع للمرحلة المتقدمة</a></div>';
   try{ localStorage.setItem('quiz.' + SETID, JSON.stringify({score:score,total:Q.length,at:Date.now()})); }catch(e){}
 }
