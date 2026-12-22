@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اختبر حفظك: المتشابهات | موسوعة المعرفة</title>
-<meta name="description" content="٢٤ سؤالًا في الآيات المتشابهة: اختر الصيغة الصحيحة للآية، وسمِّ السورة، وأكمل الفراغ. النص من مصحف المدينة (رسم عثماني) ومقارن بمصدرين.">
+<title>اختبر نفسك: المتشابهات وأكمل الآية | موسوعة المعرفة</title>
+<meta name="description" content="اختبر نفسك في آيات القرآن المتشابهة، أو أكمل الآيات من أول كلمة لحد آخر النطاق اللي تختاره — بالكتابة ويقارنها الموقع، أو بالكشف وتقارن بنفسك.">
 <link rel="canonical" href="https://maarifa.rweb.site/quiz/mutashabihat/quiz/">
 <link rel="icon" href="../../../assets/1-appicon192.png">
 <meta name="theme-color" content="#0b1230">
@@ -49,14 +49,27 @@ a,button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;-moz-u
 .optbtn.right{border-color:#1f6b47;background:#0f3a26;color:#bdf7d4}
 .optbtn.wrong{border-color:#6b2040;background:#2a1220;color:#f7c9d7}
 .optbtn:disabled{cursor:default}
-</style><link rel="stylesheet" href="../../../assets/sitefooter.css">
+.tabs{display:flex;gap:8px;margin:0 0 14px}
+.tab{flex:1;text-align:center;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:var(--mut);background:#08102a;border:1px solid var(--line);border-radius:12px;padding:10px 8px}
+.tab.on{color:#fff;background:linear-gradient(135deg,#1e3a8a,#3b2f7a);border-color:#2f4f9e}
+</style><link rel="stylesheet" href="../../complete/complete.css"><link rel="stylesheet" href="../../../assets/sitefooter.css">
 </head><body><main class="w">
 <div class="top"><img src="../../../assets/2-appicon512.png" alt=""><a href="../../../">موسوعة المعرفة</a></div>
-<p style="margin:0 0 4px"><a href="../../">اختبر حفظك</a> › المتشابهات</p>
-<h1>المتشابهات</h1>
+<p style="margin:0 0 4px"><a href="../../">اختبر حفظك</a> › اختبر نفسك</p>
+<h1>اختبر نفسك</h1>
+<div class="tabs" role="tablist">
+  <button class="tab on" data-tab="mut" role="tab" aria-selected="true">المتشابهات</button>
+  <button class="tab" data-tab="cmp" role="tab" aria-selected="false">أكمل الآية</button>
+</div>
+<div data-pane="mut">
 <p class="lead" id="lead">٢٤ سؤالًا في الآيات التي تتشابه في اللفظ وتختلف في السورة. اختر الصيغة الصحيحة، أو سمِّ السورة، ثم اكشف الإجابة وقل: عرفتها أم لا.</p>
 <div id="list"></div>
 <div id="done" class="done hidden"></div>
+</div>
+<div data-pane="cmp" hidden>
+<p class="lead">اختار السورة والآيات، يعرض لك الموقع أول كلمات الآية، وأكمل أنت بقية الآيات حتى الآية التي حددتها — بالكتابة ويقارنها الموقع، أو بالكشف وتقارن بنفسك.</p>
+<div class="cmp" id="cmpRoot"></div>
+</div>
 <div class="foot">النص القرآني من مصحف المدينة (رسم عثماني) عن طريق alquran.cloud — نسخة quran-uthmani. كل آية قُورنت بمصدر آخر (Quran.com) قبل النشر.</div>
 </main>
 <script>
@@ -121,6 +134,34 @@ function finish(){
   try{ localStorage.setItem('quiz.'+SETID,JSON.stringify({score:score,total:Q.length,at:Date.now()})); }catch(e){}
 }
 render();
+
+/* تبويب «أكمل الآية»: بيحمّل بيانات القرآن أول مرة بس */
+(function(){
+  var tabs=document.querySelectorAll('.tab');
+  var loaded=false;
+  function load(cb){
+    if(loaded){cb();return}
+    var s1=document.createElement('script'); s1.src='../../complete/quran-data.js';
+    s1.onload=function(){
+      var s2=document.createElement('script'); s2.src='../../complete/complete.js';
+      s2.onload=function(){loaded=true;cb()};
+      document.body.appendChild(s2);
+    };
+    document.body.appendChild(s1);
+  }
+  Array.prototype.forEach.call(tabs,function(t){
+    t.addEventListener('click',function(){
+      Array.prototype.forEach.call(tabs,function(x){x.classList.remove('on');x.setAttribute('aria-selected','false')});
+      t.classList.add('on'); t.setAttribute('aria-selected','true');
+      var which=t.getAttribute('data-tab');
+      document.querySelectorAll('[data-pane]').forEach(function(p){p.hidden = p.getAttribute('data-pane')!==which});
+      if(which==='cmp'){
+        load(function(){ if(window.initComplete) initComplete(document.getElementById('cmpRoot')); });
+      }
+      window.scrollTo(0,0);
+    });
+  });
+})();
 </script>
 <div class="sfoot"><div>إعداد وتطوير: مهندس علاء أبوشوشة</div><div>© 2026 — جميع الحقوق محفوظة</div></div>
 </body></html>
