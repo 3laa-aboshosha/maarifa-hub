@@ -2,8 +2,8 @@
 (function () {
   if (document.querySelector('.appstrip')) return;
   var APK = '/get/1-maarifa.apk';
-  var VER = '٠.٨.٠';
-  var SIZE = '١٦.٠ ميجا';
+  var VER = '٠.٨.٣';
+  var SIZE = '٣٤٫٢ ميجا';
   var css = ''
     + '.appstrip{max-width:1147px;margin:14px auto 2px;padding:10px 13px;display:flex;align-items:center;gap:12px;'
     + 'background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(124,58,237,.10) 55%,rgba(11,19,48,.9)),var(--panel);'
@@ -37,7 +37,7 @@
     + '<span class="ameta"><span class="aver"><i></i>' + VER + '</span>'
     + '<span class="adot"></span><span>' + SIZE + '</span>'
     + '<span class="adot aopt"></span><span class="aopt">بدون نت</span></span></div>'
-    + '<a class="abtn" href="' + APK + '" download="maarifa-' + '0.7.1' + '.apk">'
+    + '<a class="abtn" href="' + APK + '" download="maarifa-' + '0.8.3' + '.apk">'
     + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>حمّل</a>';
   var tools = document.querySelector('.toolsec');
   var nav = document.querySelector('nav');
