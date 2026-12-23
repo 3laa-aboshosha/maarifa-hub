@@ -1,8 +1,8 @@
 {
   "app": "nazzel",
-  "version": "0.3.7.1",
-  "build": 12,
-  "file": "nazzel-0.3.7.1-universal.apk",
-  "sha256": "3d7ad0cb59640f8684d5158064b5de5e8edfdbfb27fde7717c18dec62198be8d",
-  "released": "2026-12-14"
+  "version": "0.3.8.5",
+  "build": 18,
+  "file": "nazzel-0.3.8.5-universal.apk",
+  "sha256": "245755e054e22fb98d0636082682ab0dade0aa7eb72e6c2514f6bd0b8a98f7f1",
+  "released": "2026-12-23"
 }
