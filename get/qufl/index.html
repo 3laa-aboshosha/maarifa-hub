@@ -48,98 +48,15 @@ h1 em{font-style:normal;background:linear-gradient(120deg,var(--gold),#ffeec6 50
 .under b{color:#e6d3ab;font-weight:700}
 
 /* three phones */
-.phones{--cw:248px;--ch:500px;--sw:198px;--sh:402px;--off:143px;
- position:relative;height:calc(var(--ch) + 8px);margin:22px auto 0;max-width:660px;isolation:isolate}
-.phones::before{content:"";position:absolute;left:50%;top:6%;width:min(560px,92%);height:88%;transform:translateX(-50%);
- background:radial-gradient(closest-side,rgba(242,196,107,.34),rgba(59,130,246,.16) 52%,transparent 76%);filter:blur(14px);z-index:0}
-.phone{position:absolute;top:0;padding:4px;border-radius:34px;
+.shotsrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 2px 12px;margin:20px 0 0;scrollbar-width:thin}
+.shotcard{flex:0 0 auto;width:212px;margin:0;scroll-snap-align:center}
+.shotcard .phone{position:relative;width:100%;aspect-ratio:720/1280;padding:4px;border-radius:28px;
  background:linear-gradient(160deg,#ffecc4 0%,#e6b459 22%,#a97a25 48%,#f6d193 72%,#c9963a 100%);
- box-shadow:0 34px 70px -30px #000,0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.7)}
-.phone .scr{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#050a18;box-shadow:inset 0 0 0 2px rgba(0,0,0,.75)}
-.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.phone.pc{width:var(--cw);height:var(--ch);left:50%;transform:translateX(-50%);z-index:3}
-.phone.pl{width:var(--sw);height:var(--sh);left:calc(50% - var(--off) - var(--sw)/2);top:calc((var(--ch) - var(--sh))/2 + 8px);
- transform:rotate(-8deg);z-index:1;filter:brightness(.82) saturate(.95)}
-.phone.pr{width:var(--sw);height:var(--sh);left:calc(50% + var(--off) - var(--sw)/2);top:calc((var(--ch) - var(--sh))/2 + 8px);
- transform:rotate(8deg);z-index:1;filter:brightness(.82) saturate(.95)}
-.phones .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-4px;font-size:12px;color:var(--mut);z-index:4}
-.phones::after{content:"";position:absolute;left:50%;bottom:-18px;width:min(500px,84%);height:44px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent 74%);filter:blur(10px);z-index:0}
-/* labels under each phone (same treatment as /get/wirdi/) */
-.phones{height:calc(var(--ch) + 44px)}
-.phones .cap{top:calc(var(--ch) + 14px);bottom:auto;letter-spacing:.2px;white-space:nowrap}
-.phones .cap.c1{left:calc(50% - var(--off))}
-.phones .cap.c2{left:50%}
-.phones .cap.c3{left:calc(50% + var(--off))}
-.shots-cap{text-align:center;color:var(--mut);font-size:12px;margin:16px 0 0}
-/* coverage */
-.cov{margin:18px 0 0;display:grid;gap:10px}
-.covrow{background:linear-gradient(180deg,rgba(17,29,66,.9),rgba(9,16,40,.9));border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.covrow .h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.covrow b{font-size:16px;color:#e9f0ff}
-.covrow .n{font-size:12.5px;color:var(--gold);white-space:nowrap}
-.covrow p{margin:6px 0 0;font-size:13px;color:var(--mut);line-height:1.9}
-.file .row.sharow{display:block}
-.file .row.sharow>span{display:block;margin-bottom:6px}
-/* splash */
-.splashwrap{margin:26px auto 0;max-width:190px;text-align:center}
-.splashwrap img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line2);box-shadow:0 18px 40px -24px #000}
-.splashwrap span{display:block;margin-top:8px;font-size:11.5px;color:var(--mut)}
-.file .sha{display:block;font-size:11px;direction:ltr;text-align:left;word-break:break-all;line-height:1.6;color:#bcd0f5;font-weight:400}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:38px 0 6px}
-.stat{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(17,29,66,.95),rgba(9,16,40,.95));border:1px solid var(--line);border-radius:18px;padding:18px 12px 16px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
-.stat::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,rgba(242,196,107,.7),transparent)}
-.stat b{display:block;font-size:24px;color:var(--gold);line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-.stat span{display:block;margin-top:4px;font-size:12.5px;color:var(--mut);letter-spacing:.2px}
-.stat b.w{font-size:18px;padding-top:4px;letter-spacing:0}
-/* sections */
-h2.sec{font-size:clamp(20px,3.4vw,25px);margin:52px 0 6px;letter-spacing:-.4px;display:flex;align-items:center;gap:11px;font-weight:800}
-h2.sec::before{content:"";flex:none;width:5px;height:23px;border-radius:99px;background:linear-gradient(180deg,var(--gold),var(--gold2));box-shadow:0 6px 16px -6px rgba(242,196,107,.9)}
-p.sub{color:var(--mut);margin:0 0 20px;font-size:14.5px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"ic t" "ic p";column-gap:15px;align-items:start;background:linear-gradient(180deg,rgba(15,26,61,.92),rgba(9,16,40,.92));border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 17px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.f:hover{transform:translateY(-3px);border-color:#2c4280;box-shadow:0 22px 40px -28px #000}
-.f .ic{grid-area:ic;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(150deg,rgba(242,196,107,.22),rgba(59,130,246,.14));border:1px solid rgba(242,196,107,.3);color:var(--gold);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.f .ic svg{width:22px;height:22px}
-.f b{grid-area:t;font-size:16px;margin:2px 0 4px;letter-spacing:-.2px;line-height:1.6}
-.f p{grid-area:p;margin:0;font-size:13.8px;color:var(--mut);line-height:1.8}
-/* steps */
-.steps{display:grid;gap:14px;grid-template-columns:1fr}
-.st{display:flex;gap:14px;background:linear-gradient(180deg,rgba(15,26,61,.92),rgba(9,16,40,.92));border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.st .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:15px;color:#1b1305;background:linear-gradient(180deg,#ffe6ad,#e7b558);border:1px solid #c8933a;box-shadow:0 3px 0 #a9741f,inset 0 1px 0 rgba(255,255,255,.85)}
-.st b{display:block;font-size:15.5px;margin-bottom:3px}
-.st p{margin:0;color:var(--mut);font-size:13.8px;line-height:1.85}
-@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}.st{flex-direction:column;gap:12px}}
-.note{display:flex;gap:14px;background:linear-gradient(180deg,rgba(242,196,107,.1),rgba(242,196,107,.045));border:1px solid rgba(242,196,107,.3);border-inline-start:3px solid var(--gold);border-radius:16px;padding:16px 18px;margin:16px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.note .ic{flex:none;color:var(--gold);margin-top:3px}
-.note .ic svg{width:22px;height:22px}
-.note b{color:#ffe0a8;font-size:14.5px;display:block;margin-bottom:3px}
-.note p{margin:0;font-size:13.8px;color:#d9c9a8;line-height:1.85}
-/* file card */
-.file{background:linear-gradient(180deg,rgba(15,26,61,.95),rgba(8,15,38,.95));border:1px solid var(--line);border-radius:var(--r);padding:8px 20px;margin-top:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
-.file .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(27,42,87,.7);font-size:14px}
-.file .row:last-child{border:0;padding-bottom:16px}
-.file .row span{color:var(--mut)}
-.file .row b{font-weight:700;color:#eef3ff}
-bdi{unicode-bidi:isolate;white-space:nowrap}
-.phones{--cw:248px;--ch:500px;--sw:198px;--sh:402px;--off:143px;
- position:relative;height:calc(var(--ch) + 8px);margin:22px auto 0;max-width:660px;isolation:isolate}
-.phones::before{content:"";position:absolute;left:50%;top:6%;width:min(560px,92%);height:88%;transform:translateX(-50%);
- background:radial-gradient(closest-side,rgba(242,196,107,.34),rgba(59,130,246,.16) 52%,transparent 76%);filter:blur(14px);z-index:0}
-.phone{position:absolute;top:0;padding:4px;border-radius:34px;
- background:linear-gradient(160deg,#ffecc4 0%,#e6b459 22%,#a97a25 48%,#f6d193 72%,#c9963a 100%);
- box-shadow:0 34px 70px -30px #000,0 0 0 1px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.7)}
-.phone .scr{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#050a18;box-shadow:inset 0 0 0 2px rgba(0,0,0,.75)}
-.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
-.phone.pc{width:var(--cw);height:var(--ch);left:50%;transform:translateX(-50%);z-index:3}
-.phone.pl{width:var(--sw);height:var(--sh);left:calc(50% - var(--off) - var(--sw)/2);top:calc((var(--ch) - var(--sh))/2 + 8px);
- transform:rotate(-8deg);z-index:1;filter:brightness(.82) saturate(.95)}
-.phone.pr{width:var(--sw);height:var(--sh);left:calc(50% + var(--off) - var(--sw)/2);top:calc((var(--ch) - var(--sh))/2 + 8px);
- transform:rotate(8deg);z-index:1;filter:brightness(.82) saturate(.95)}
-.phones::after{content:"";position:absolute;left:50%;bottom:-18px;width:min(500px,84%);height:44px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent 74%);filter:blur(10px);z-index:0}
-.shots-cap{text-align:center;color:var(--mut);font-size:12px;margin:16px 0 0}
-@media(max-width:720px){.phones{--cw:170px;--ch:344px;--sw:136px;--sh:276px;--off:88px;margin-top:24px;height:calc(var(--ch) + 18px)}
- .phone{padding:3px;border-radius:28px}.phone .scr{border-radius:25px}}
+ box-shadow:0 26px 50px -28px #000,0 0 0 1px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.7)}
+.shotcard .scr{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:#050a18;box-shadow:inset 0 0 0 2px rgba(0,0,0,.75)}
+.shotcard img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.shotcard figcaption{text-align:center;font-size:12px;color:var(--mut);margin-top:9px;line-height:1.6}
+@media(min-width:760px){.shotcard{width:244px}}
 .mono{font-family:"Courier New",ui-monospace,monospace;font-size:12.5px;direction:ltr;unicode-bidi:embed;word-break:break-all;color:#cfe0ff;background:rgba(59,130,246,.09);border:1px solid rgba(59,130,246,.25);border-radius:9px;padding:3px 9px;display:inline-block}
 .file .row.col{display:block;padding-top:14px}
 .file .row.col span{display:block;margin-bottom:8px}
@@ -257,12 +174,12 @@ footer a:hover{color:#9cc6ff}
 
   <h2 class="sec">شكل التطبيق</h2>
   <p class="sub">تلات شاشات من التطبيق نفسه: القفل وهو طالع فوق تطبيق مقفول، قايمة التطبيقات، وشاشة الأمان.</p>
-  <div class="phones">
-    <div class="phone pl"><div class="scr"><img src="shot-lock.png" alt="شاشة القفل فوق تطبيق الكاميرا: أيقونة التطبيق واسمه، أربع خانات للرقم، ولوحة أرقام وزرار بصمة" loading="lazy" width="720" height="1280"></div></div>
-    <div class="phone pc"><div class="scr"><img src="shot-apps.png" alt="شاشة التطبيقات: بحث، وتاب المقفولة وكل التطبيقات، وقايمة تطبيقات بسويتش لكل واحد" loading="lazy" width="720" height="1280"></div></div>
-    <div class="phone pr"><div class="scr"><img src="shot-security.png" alt="شاشة الأمان: حالة الحماية والصلاحيات التلاتة، والقفل التلقائي والبصمة والتطبيقات الجديدة" loading="lazy" width="720" height="1280"></div></div>
+  <div class="shotsrow">
+    <figure class="shotcard"><div class="phone"><div class="scr"><img src="shot-lock.png" alt="شاشة القفل فوق تطبيق الكاميرا: أيقونة التطبيق واسمه، أربع خانات للرقم، ولوحة أرقام وزرار بصمة" loading="lazy" width="720" height="1280"></div></div><figcaption>القفل فوق تطبيق مقفول</figcaption></figure>
+    <figure class="shotcard"><div class="phone"><div class="scr"><img src="shot-apps.png" alt="شاشة التطبيقات: بحث، وتاب المقفولة وكل التطبيقات، وقايمة تطبيقات بسويتش لكل واحد" loading="lazy" width="720" height="1280"></div></div><figcaption>قايمة التطبيقات</figcaption></figure>
+    <figure class="shotcard"><div class="phone"><div class="scr"><img src="shot-security.png" alt="شاشة الأمان: حالة الحماية والصلاحيات التلاتة، والقفل التلقائي والبصمة والتطبيقات الجديدة" loading="lazy" width="720" height="1280"></div></div><figcaption>شاشة الأمان</figcaption></figure>
   </div>
-  <p class="shots-cap">القفل · التطبيقات · الأمان — من نسخة 1.0.1</p>
+  <p class="shots-cap">شاشات من التطبيق نفسه — نسخة 1.0.1</p>
 
   <h2 class="sec">إيه اللي بيعمله</h2>
   <p class="sub">من أول ما تحدد الرقم لحد ما القفل يطلع فوق التطبيق.</p>
