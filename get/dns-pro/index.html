@@ -200,6 +200,7 @@ footer a:hover{color:#9cc6ff}
 .btn-web:active{transform:translateY(5px);box-shadow:0 1px 0 #0b7a5f,0 3px 0 -1px rgba(0,0,0,.4),0 8px 16px -12px rgba(52,211,153,.8),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(8,80,62,.3)}
 .btn-web small{font-weight:700;opacity:.72;font-size:12.5px;letter-spacing:.2px;white-space:nowrap}
 bdi{unicode-bidi:isolate;white-space:nowrap}
+img{max-width:100%;height:auto}svg{max-width:100%}
 </style>
 <style>
 .duo{display:flex;gap:16px;justify-content:center;align-items:flex-start;margin:24px auto 0;max-width:520px}
@@ -230,7 +231,7 @@ bdi{unicode-bidi:isolate;white-space:nowrap}
     <p class="lead">تطبيق أندرويد بيوجّه استعلامات الـDNS على الموبايل لسيرفر فلترة، وبيسدّ الطلبات المتجهة لدومينات إعلانات ومتتبعات معروفة قبل ما توصل. وفيه سويتش اختياري لحجب المواقع الإباحية. دائرة كبيرة في نص الشاشة بتوريك الحماية شغالة ولا واقفة، ومعاها مدة الاتصال بالثانية، والواجهة عربي أو إنجليزي حسب اختيارك.</p>
     <div class="cta">
       <a class="btn btn-main" href="dns-pro-3.3.apk" download="dns-pro-3.3.apk" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
         حمّل <bdi>DNS Pro</bdi> <small>٠.٩٨ ميجا · أندرويد ٧ وأعلى</small>
       </a>
     </div>
@@ -241,17 +242,17 @@ bdi{unicode-bidi:isolate;white-space:nowrap}
   <h2 class="sec">شكل التطبيق</h2>
   <p class="sub">شاشتين من التطبيق نفسه: الحماية شغالة، والحماية واقفة.</p>
   <div class="duo">
-    <figure><div class="phone"><div class="scr"><img src="shot-on.jpg" alt="DNS Pro والحماية شغالة: الدائرة خضرا ومدة الاتصال ظاهرة"></div></div><figcaption>الحماية شغالة</figcaption></figure>
-    <figure><div class="phone"><div class="scr"><img src="shot-off.jpg" alt="DNS Pro والحماية واقفة: الدائرة دهبي ومدة الاتصال صفر"></div></div><figcaption>الحماية واقفة</figcaption></figure>
+    <figure><div class="phone"><div class="scr"><img width="591" height="1280" src="shot-on.jpg" alt="DNS Pro والحماية شغالة: الدائرة خضرا ومدة الاتصال ظاهرة"></div></div><figcaption>الحماية شغالة</figcaption></figure>
+    <figure><div class="phone"><div class="scr"><img width="591" height="1280" src="shot-off.jpg" alt="DNS Pro والحماية واقفة: الدائرة دهبي ومدة الاتصال صفر"></div></div><figcaption>الحماية واقفة</figcaption></figure>
   </div>
 
   <h2 class="sec">بيعمل إيه</h2>
   <div class="feat">
-    <div class="fitem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg></div><div><b>فلترة <bdi>DNS</bdi></b><p>التطبيق بيوجّه استعلامات الـDNS على الموبايل لسيرفر فلترة بدل سيرفر الشبكة الافتراضي، ولما الحماية تقف بيرجّع الاستعلامات زي ما كانت.</p></div></div>
-    <div class="fitem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>حجب الإعلانات والمتتبعات</b><p>بيعتمد على قوايم دومينات معروفة، فبيسدّ الطلبات المتجهة لسيرفرات إعلانات ومتتبعات من القوايم دي. يعني مش كل إعلان أو بوب أب بيتقفل — اللي بره القوايم بيعدّي عادي.</p></div></div>
-    <div class="fitem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><b>حجب المواقع الإباحية — اختياري</b><p>سويتش لوحده تقدر تشغّله أو تقفله في أي وقت. الحجب بالاسم، فالمحتوى اللي جوه موقع مسموح مش بيتقفل، والموقع المقفول مش بيعدّي.</p></div></div>
-    <div class="fitem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 21h10"/></svg></div><div><b>مؤشر واضح</b><p>دائرة في نص الشاشة: خضرا ومعاها مدة الاتصال لما الحماية شغالة، ودهبي لما تكون واقفة. ضغطة واحدة تشغّل أو تقفل.</p></div></div>
-    <div class="fitem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/></svg></div><div><b>واجهة عربي وإنجليزي</b><p>تقدر تختار لغة الواجهة، والاتجاه بيتظبط معاها.</p></div></div>
+    <div class="fitem"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18z"/></svg></div><div><b>فلترة <bdi>DNS</bdi></b><p>التطبيق بيوجّه استعلامات الـDNS على الموبايل لسيرفر فلترة بدل سيرفر الشبكة الافتراضي، ولما الحماية تقف بيرجّع الاستعلامات زي ما كانت.</p></div></div>
+    <div class="fitem"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>حجب الإعلانات والمتتبعات</b><p>بيعتمد على قوايم دومينات معروفة، فبيسدّ الطلبات المتجهة لسيرفرات إعلانات ومتتبعات من القوايم دي. يعني مش كل إعلان أو بوب أب بيتقفل — اللي بره القوايم بيعدّي عادي.</p></div></div>
+    <div class="fitem"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><b>حجب المواقع الإباحية — اختياري</b><p>سويتش لوحده تقدر تشغّله أو تقفله في أي وقت. الحجب بالاسم، فالمحتوى اللي جوه موقع مسموح مش بيتقفل، والموقع المقفول مش بيعدّي.</p></div></div>
+    <div class="fitem"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 8h14"/><path d="M7 21h10"/></svg></div><div><b>مؤشر واضح</b><p>دائرة في نص الشاشة: خضرا ومعاها مدة الاتصال لما الحماية شغالة، ودهبي لما تكون واقفة. ضغطة واحدة تشغّل أو تقفل.</p></div></div>
+    <div class="fitem"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/></svg></div><div><b>واجهة عربي وإنجليزي</b><p>تقدر تختار لغة الواجهة، والاتجاه بيتظبط معاها.</p></div></div>
   </div>
 
   <div class="note"><b>قبل ما تشغّله</b><p>لو مفعّل عندك «<bdi>Always-on</bdi> <bdi>VPN</bdi>» ومعاه «حجب الاتصالات من دون <bdi>VPN</bdi>»، فإيقاف الحماية بيوقف الإنترنت على الجهاز كله، لأن أندرويد بيرفض أي اتصال مش خارج من الـVPN. عشان كده سيب الحماية شغالة، ولو وقفت هتلاقي تنبيه.</p></div>
@@ -259,18 +260,18 @@ bdi{unicode-bidi:isolate;white-space:nowrap}
   <h2 class="sec">قفل وليّ الأمر</h2>
   <p class="sub">رمز من ٦ أرقام بيحمي إعدادات التطبيق، عشان الحماية متتقفلش بالغلط أو من غير علمك.</p>
   <div class="phones">
-    <div class="phone pl"><div class="scr"><img src="shot-lock-limits.jpg" alt="شاشة نسيت رمز وليّ الأمر: الرمز بيتحفظ على الجهاز، والقفل بيحمي إعدادات التطبيق بس"></div></div>
-    <div class="phone pr"><div class="scr"><img src="shot-lock-code.jpg" alt="شاشة إدخال رمز وليّ الأمر: ست خانات ولوحة أرقام"></div></div>
-    <div class="phone pc"><div class="scr"><img src="shot-lock-home.jpg" alt="الرئيسية والحماية شغالة، وصف قفل وليّ الأمر مكتوب جنبه مفعول"></div></div>
+    <div class="phone pl"><div class="scr"><img width="591" height="1280" src="shot-lock-limits.jpg" alt="شاشة نسيت رمز وليّ الأمر: الرمز بيتحفظ على الجهاز، والقفل بيحمي إعدادات التطبيق بس"></div></div>
+    <div class="phone pr"><div class="scr"><img width="591" height="1280" src="shot-lock-code.jpg" alt="شاشة إدخال رمز وليّ الأمر: ست خانات ولوحة أرقام"></div></div>
+    <div class="phone pc"><div class="scr"><img width="591" height="1280" src="shot-lock-home.jpg" alt="الرئيسية والحماية شغالة، وصف قفل وليّ الأمر مكتوب جنبه مفعول"></div></div>
     <div class="cap c1">نسيت الرمز</div>
     <div class="cap c2">القفل مفعول</div>
     <div class="cap c3">الرمز قبل أي تغيير</div>
   </div>
   <p class="shots-cap">شاشات من التطبيق نفسه</p>
   <div class="feat">
-    <div class="fitem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><b>إمتى بيتطلب الرمز؟</b><p>قبل إيقاف الحماية، وقبل تغيير فلتر المواقع، وقبل إضافة دومين في الاستثناءات. أي تغيير في الحاجات دي بيمر على الرمز.</p></div></div>
-    <div class="fitem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg></div><div><b>الرمز على الجهاز بس</b><p>بتحدده أول مرة من صف «قفل وليّ الأمر» في الرئيسية، وبيتحفظ على الموبايل نفسه. التطبيق مش بيبعته لأي مكان.</p></div></div>
-    <div class="fitem"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>بعد ٣ محاولات غلط</b><p>بيبقى فيه انتظار قصير قبل ما تقدر تجرب تاني، فالرمز مش بيتخمن بسرعة.</p></div></div>
+    <div class="fitem"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><b>إمتى بيتطلب الرمز؟</b><p>قبل إيقاف الحماية، وقبل تغيير فلتر المواقع، وقبل إضافة دومين في الاستثناءات. أي تغيير في الحاجات دي بيمر على الرمز.</p></div></div>
+    <div class="fitem"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M11 18h2"/></svg></div><div><b>الرمز على الجهاز بس</b><p>بتحدده أول مرة من صف «قفل وليّ الأمر» في الرئيسية، وبيتحفظ على الموبايل نفسه. التطبيق مش بيبعته لأي مكان.</p></div></div>
+    <div class="fitem"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>بعد ٣ محاولات غلط</b><p>بيبقى فيه انتظار قصير قبل ما تقدر تجرب تاني، فالرمز مش بيتخمن بسرعة.</p></div></div>
   </div>
   <div class="note"><b>اللي القفل مش بيعمله</b><p>القفل بيحمي إعدادات التطبيق بس. مش بيتحكم في إعدادات أندرويد، ولا بيمنع حذف التطبيق. ولو الرمز اتنسي مفيش استرجاع ليه: إعادة تثبيت التطبيق بتمسح إعداداته، ومنها الرمز نفسه.</p></div>
 
