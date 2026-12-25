@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قطارك — مواعيد قطارات مصر</title>
+<meta name="description" content="قطارك: مواعيد وأسعار قطارات مصر في مكان واحد. تطبيق ويب غير رسمي، البيانات من هيئة سكة حديد مصر.">
+<meta name="theme-color" content="#0C1330">
+<meta name="color-scheme" content="dark">
+<!-- iOS: يفتح standalone من الشاشة الرئيسية زي تطبيق الأطباء -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="قطارك">
+<meta name="application-name" content="قطارك">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="url(#g)"/>
+        <defs><radialGradient id="g" cx="34%" cy="28%" r="75%">
+          <stop offset="0" stop-color="#FFF6D8"/><stop offset=".34" stop-color="#FFD76E"/>
+          <stop offset=".72" stop-color="#F0B429"/><stop offset="1" stop-color="#9A6A05"/>
+        </radialGradient></defs>
+        <path d="M18 13h12a4 4 0 0 1 4 4v13a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V17a4 4 0 0 1 4-4Z" fill="#0C1330" opacity=".9"/>
+        <rect x="17" y="17" width="6" height="6" rx="1.4" fill="#FFD76E"/>
+        <rect x="25" y="17" width="6" height="6" rx="1.4" fill="#FFD76E"/>
+        <rect x="14" y="28" width="20" height="3" rx="1.5" fill="#FFD76E"/>
+        <circle cx="19" cy="35.5" r="2.4" fill="#FFD76E"/><circle cx="29" cy="35.5" r="2.4" fill="#FFD76E"/>
+      </svg>
+      <div class="word">قطارك</div>
+    </div>
+    <p class="tag">مواعيد قطارات مصر</p>
+  </header>
+
+  <main id="view"></main>
+
+  <footer class="foot">
+    <span>تطبيق غير رسمي · البيانات من هيئة سكة حديد مصر</span>
+    <a href="#" id="installBtn" class="install" hidden>ثبّت التطبيق</a>
+  </footer>
+</div>
+
+<div class="sheet-back" id="sheetBack" hidden>
+  <div class="sheet" id="sheet">
+    <div class="grip"></div>
+    <div class="sheet-head" id="sheetTitle">اختار المحطة</div>
+    <input id="sheetSearch" class="input" type="search" placeholder="اكتب اسم المحطة" autocomplete="off">
+    <div class="sheet-list" id="sheetList"></div>
+  </div>
+</div>
+
+<script src="stations.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
