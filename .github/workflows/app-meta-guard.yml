@@ -1,0 +1,55 @@
+name: App pages meta guard
+
+# حارس وسوم المشاركة لصفحتي التطبيقات.
+#
+# - /doctors-app/index.html ملك الموقع: لو أي وسم canonical/og/twitter ناقص،
+#   بيتضاف في الـ<head> وبس وبيتعمل كوميت بالملف ده لوحده. لو الوسوم موجودة،
+#   مفيش أي تغيير (idempotent) — فالتشغيل المتكرر آمن.
+# - /qatarek-app/index.html ملك وكيل التطبيق (بيتبني عنده وينزل في كل أبك)،
+#   فالحارس **بيبلّغ بس** في ملخص التشغيل ومابيعدّلش الملف أبدًا.
+# - أي حالة غريبة (وسوم مكررة، مفيش </head>، ملف مش موجود) بتوقف التشغيل بفشل
+#   واضح من غير أي كتابة، عشان تبان بدل ما تعدي ساكتة.
+#
+# نطاقه ضيق بالقصد: بيشتغل على الملفين دول بس، وبيعدّل صفحة الأطباء بس.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - doctors-app/index.html
+      - qatarek-app/index.html
+      - scripts/app_meta_guard.py
+      - .github/workflows/app-meta-guard.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-meta-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check head tags
+        run: |
+          set -euo pipefail
+          python3 scripts/app_meta_guard.py
+
+      - name: Commit when the doctors page changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- doctors-app/index.html; then
+            echo "صفحة الأطباء مطابقة — مفيش حاجة تتكتب."
+            exit 0
+          fi
+          git config user.name "maarifa-meta-guard"
+          git config user.email "actions@users.noreply.github.com"
+          git add -- doctors-app/index.html
+          git commit -m "حارس الميتا: إرجاع وسوم canonical وog في صفحة الأطباء"
+          git pull --rebase origin "${GITHUB_REF_NAME:-main}"
+          git push origin "HEAD:${GITHUB_REF_NAME:-main}"
