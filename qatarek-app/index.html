@@ -28,6 +28,9 @@
   if (c) c.setAttribute('content', t === 1 ? 'light' : 'dark');
   var b = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
   if (b) b.setAttribute('content', t === 1 ? 'default' : 'black-translucent');
+  var MAN = ['manifest.webmanifest', 'manifest-light.webmanifest', 'manifest-black.webmanifest'];
+  var l = document.querySelector('link[rel="manifest"]');
+  if (l) l.setAttribute('href', MAN[t]);
 })();
 </script>
 <link rel="manifest" href="manifest.webmanifest">

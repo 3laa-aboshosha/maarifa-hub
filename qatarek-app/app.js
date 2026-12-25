@@ -1975,10 +1975,27 @@ function handleHeard(alts, opts) {
 
 /* ------------------------------------------------------------------ theme / language / boot */
 const META_THEME = ['#0c1330', '#f3f5fb', '#000000'];
+const MANIFEST_BY_THEME = ['manifest.webmanifest', 'manifest-light.webmanifest', 'manifest-black.webmanifest'];
+/* شريط الحالة/التنقل في أندرويد بياخد اللون من theme-color أو من المانيفست.
+   بنعيد إنشاء الميتا (مش بس تغيير content) وبنبدّل المانيفست مع كل تغيير ثيم. */
+function setThemeColor(hex) {
+  const old = document.querySelectorAll('meta[name="theme-color"]');
+  for (let i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+  const m = document.createElement('meta');
+  m.setAttribute('name', 'theme-color');
+  m.setAttribute('content', hex);
+  document.head.appendChild(m);
+}
+function setManifestForTheme(i) {
+  const l = document.querySelector('link[rel="manifest"]');
+  if (!l) return;
+  const href = MANIFEST_BY_THEME[i] || MANIFEST_BY_THEME[0];
+  if (l.getAttribute('href') !== href) l.setAttribute('href', href);
+}
 function applyTheme() {
   document.documentElement.dataset.theme = String(S.theme);
-  const m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute('content', META_THEME[S.theme] || META_THEME[0]);
+  setThemeColor(META_THEME[S.theme] || META_THEME[0]);
+  setManifestForTheme(S.theme);
   const cs = document.querySelector('meta[name="color-scheme"]');
   if (cs) cs.setAttribute('content', S.theme === 1 ? 'light' : 'dark');
   const sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
