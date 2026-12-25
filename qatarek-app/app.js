@@ -362,8 +362,14 @@ function logoSVG() {
   const f = 24, cx = 12, cy = 12;
   const disc = (f * 0.44).toFixed(2);      // 10.56
   const trainScale = (10.56 * 1.36 / 24).toFixed(4);
+  const glowR = (parseFloat(disc) * 1.4).toFixed(2);
   return `<svg class="logo" viewBox="-12 -12 24 24" aria-hidden="true">
-    <circle class="glow" cx="0" cy="0" r="${(disc * 1.32).toFixed(2)}"/>
+    <defs><radialGradient id="logoGlow">
+      <stop offset="0" stop-color="#ffd76e" stop-opacity=".2"/>
+      <stop offset=".6" stop-color="#ffd76e" stop-opacity=".067"/>
+      <stop offset="1" stop-color="#ffd76e" stop-opacity="0"/>
+    </radialGradient></defs>
+    <circle class="glow" cx="0" cy="0" r="${glowR}" fill="url(#logoGlow)"/>
     <circle cx="0" cy="0" r="${disc}" fill="var(--logoDisc)"/>
     <g transform="scale(${trainScale}) translate(${-cx} ${-cy})">
       <rect x="5.6" y="3.9" width="12.8" height="11.5" rx="3.4" fill="var(--logoInk)"/>

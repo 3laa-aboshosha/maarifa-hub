@@ -67,9 +67,9 @@ a{color:inherit}
 
 
 /* هالة الشعار (LogoView) */
-.logo .glow{fill:var(--gold);opacity:.20;filter:blur(1.2px);transform-origin:50% 50%;
-  animation:logoPulse 4.2s ease-in-out infinite alternate}
-@keyframes logoPulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+.logo{overflow:visible}
+.logo .glow{transform-origin:50% 50%;animation:logoPulse 4.2s ease-in-out infinite alternate}
+@keyframes logoPulse{from{transform:scale(1)}to{transform:scale(1.077)}}
 @media (prefers-reduced-motion:reduce){.logo .glow{animation:none}}
 
 /* wordmark (LinearGradient + shine like WordmarkView) */
