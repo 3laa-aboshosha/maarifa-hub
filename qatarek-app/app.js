@@ -357,31 +357,34 @@ function globeSVG(size) {
     `<line x1="${(cx - r).toFixed(2)}" y1="${cy}" x2="${(cx + r).toFixed(2)}" y2="${cy}"/>` +
     `<ellipse cx="${cx}" cy="${cy}" rx="${(0.46 * r).toFixed(2)}" ry="${r.toFixed(2)}"/></g></svg>`;
 }
-/* logo: دائرة ذهبية + ترام التطبيق (LogoView) + هالة نابضة */
+/* logo: دائرة ذهبية + وش قطار (قبة) بكشاف منوّر + هالة نابضة */
 function logoSVG() {
-  const f = 24, cx = 12, cy = 12;
-  const disc = (f * 0.44).toFixed(2);      // 10.56
-  const trainScale = (10.56 * 1.36 / 24).toFixed(4);
-  const glowR = (parseFloat(disc) * 1.4).toFixed(2);
+  const disc = 10.56;
+  const glowR = (disc * 1.4).toFixed(2);
   return `<svg class="logo" viewBox="-12 -12 24 24" aria-hidden="true">
-    <defs><radialGradient id="logoGlow">
-      <stop offset="0" stop-color="#ffd76e" stop-opacity=".2"/>
-      <stop offset=".6" stop-color="#ffd76e" stop-opacity=".067"/>
-      <stop offset="1" stop-color="#ffd76e" stop-opacity="0"/>
-    </radialGradient></defs>
+    <defs>
+      <radialGradient id="logoGlow">
+        <stop class="lg-0" offset="0"/><stop class="lg-1" offset=".6"/><stop class="lg-2" offset="1"/>
+      </radialGradient>
+      <radialGradient id="logoLamp">
+        <stop class="lm-0" offset="0"/><stop class="lm-1" offset=".3"/><stop class="lm-2" offset=".62"/><stop class="lm-3" offset="1"/>
+      </radialGradient>
+    </defs>
     <circle class="glow" cx="0" cy="0" r="${glowR}" fill="url(#logoGlow)"/>
     <circle cx="0" cy="0" r="${disc}" fill="var(--logoDisc)"/>
-    <g transform="scale(${trainScale}) translate(${-cx} ${-cy})">
-      <rect x="5.6" y="3.9" width="12.8" height="11.5" rx="3.4" fill="var(--logoInk)"/>
-      <rect x="7.4" y="6.4" width="3.8" height="3.8" rx="1.1" fill="var(--logoDisc)"/>
-      <rect x="12.8" y="6.4" width="3.8" height="3.8" rx="1.1" fill="var(--logoDisc)"/>
-      <rect x="7.0" y="5.0" width="10.0" height="0.9" rx="0.45" fill="var(--logoDisc)"/>
-      <circle cx="12" cy="12.6" r="0.95" fill="var(--logoDisc)"/>
-      <path d="M6.9 15.2 L6.0 17.7 M17.1 15.2 L18.0 17.7" stroke="var(--logoInk)" stroke-width="1.5" stroke-linecap="round"/>
-      <circle cx="8.9" cy="16.9" r="1.5" fill="var(--logoInk)"/>
-      <circle cx="15.1" cy="16.9" r="1.5" fill="var(--logoInk)"/>
-      <circle cx="8.9" cy="16.9" r="0.45" fill="var(--logoDisc)"/>
-      <circle cx="15.1" cy="16.9" r="0.45" fill="var(--logoDisc)"/>
+    <g transform="scale(0.66) translate(-12 -12)">
+      <line x1="9.9" y1="2.8" x2="14.1" y2="2.8" stroke="var(--logoInk)" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M10.7 2.9 L12 5.5 M13.3 2.9 L12 5.5" stroke="var(--logoInk)" stroke-width="1.05" stroke-linecap="round"/>
+      <path d="M6.4 16.0 V10.4 Q6.4 5.2 12 5.2 Q17.6 5.2 17.6 10.4 V16.0 Q17.6 16.9 16.7 16.9 H7.3 Q6.4 16.9 6.4 16.0 Z" fill="var(--logoInk)"/>
+      <rect x="10.0" y="6.5" width="4.0" height="1.25" rx="0.62" fill="var(--logoDisc)"/>
+      <rect x="7.7" y="8.7" width="8.6" height="3.6" rx="1.6" fill="var(--logoDisc)"/>
+      <circle cx="12" cy="14.1" r="4.3" fill="url(#logoLamp)"/>
+      <circle cx="12" cy="14.1" r="1.25" fill="var(--lampCore)"/>
+      <circle cx="8.7" cy="17.2" r="1.5" fill="var(--logoInk)"/>
+      <circle cx="15.3" cy="17.2" r="1.5" fill="var(--logoInk)"/>
+      <circle cx="8.7" cy="17.2" r="0.45" fill="var(--logoDisc)"/>
+      <circle cx="15.3" cy="17.2" r="0.45" fill="var(--logoDisc)"/>
+      <path d="M4.6 19.3 H19.4 M4.6 20.3 H19.4" stroke="var(--logoInk)" stroke-width="1.1" stroke-linecap="round"/>
     </g></svg>`;
 }
 function orbMic() {

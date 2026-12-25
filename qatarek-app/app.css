@@ -5,7 +5,7 @@
   --txt:#eef2fb; --txt2:#c3cce4; --txt3:#8c9bc1;
   --gold:#ffd76e; --gold2:#f0b429; --onGold:#2a1f00; --teal:#5eead4; --pale:#ffe9b0;
   --badgeBg:rgba(246,195,74,.14); --badgeTxt:#ffd76e; --nav:#0a1024; --navMuted:#7f8db4;
-  --logoDisc:#ffd76e; --logoInk:#241b00;
+  --logoDisc:#ffd76e; --logoInk:#241b00; --lampColor:#ffdf8a; --lampCore:#fffaea;
   --wEdge:#d99a1c; --wMid:#ffe9b0; --wShine:#ffffff;
 }
 html[data-theme="1"]{
@@ -14,7 +14,7 @@ html[data-theme="1"]{
   --txt:#16204a; --txt2:#44507a; --txt3:#7a86a8;
   --gold:#b57c08; --gold2:#9a6a05; --onGold:#2a1f00; --teal:#0f766e; --pale:#ffe9b0;
   --badgeBg:rgba(217,154,28,.14); --badgeTxt:#8a6209; --nav:#ffffff; --navMuted:#7a86a8;
-  --logoDisc:#b57c08; --logoInk:#ffffff;
+  --logoDisc:#b57c08; --logoInk:#ffffff; --lampColor:#e08a00; --lampCore:#ffb300;
   --wEdge:#9a6a05; --wMid:#b57c08; --wShine:#7a4e00;
 }
 html[data-theme="2"]{
@@ -23,7 +23,7 @@ html[data-theme="2"]{
   --txt:#f7f7f7; --txt2:#c2c2c2; --txt3:#9c9c9c;
   --gold:#ffd76e; --gold2:#e8b53c; --onGold:#1a1300; --teal:#5eead4; --pale:#ffe9b0;
   --badgeBg:rgba(246,195,74,.14); --badgeTxt:#ffd76e; --nav:#000000; --navMuted:#8a8a8a;
-  --logoDisc:#ffd76e; --logoInk:#241b00;
+  --logoDisc:#ffd76e; --logoInk:#241b00; --lampColor:#ffdf8a; --lampCore:#fffaea;
   --wEdge:#d99a1c; --wMid:#ffe9b0; --wShine:#ffffff;
 }
 
@@ -69,6 +69,13 @@ a{color:inherit}
 /* هالة الشعار (LogoView) */
 .logo{overflow:visible}
 .logo .glow{transform-origin:50% 50%;animation:logoPulse 4.2s ease-in-out infinite alternate}
+.logo .lg-0{stop-color:#ffd76e;stop-opacity:.2}
+.logo .lg-1{stop-color:#ffd76e;stop-opacity:.067}
+.logo .lg-2{stop-color:#ffd76e;stop-opacity:0}
+.logo .lm-0{stop-color:var(--lampColor);stop-opacity:1}
+.logo .lm-1{stop-color:var(--lampColor);stop-opacity:.72}
+.logo .lm-2{stop-color:var(--lampColor);stop-opacity:.32}
+.logo .lm-3{stop-color:var(--lampColor);stop-opacity:0}
 @keyframes logoPulse{from{transform:scale(1)}to{transform:scale(1.077)}}
 @media (prefers-reduced-motion:reduce){.logo .glow{animation:none}}
 
