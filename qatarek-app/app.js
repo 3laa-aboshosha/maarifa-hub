@@ -1981,6 +1981,8 @@ function applyTheme() {
   if (m) m.setAttribute('content', META_THEME[S.theme] || META_THEME[0]);
   const cs = document.querySelector('meta[name="color-scheme"]');
   if (cs) cs.setAttribute('content', S.theme === 1 ? 'light' : 'dark');
+  const sb = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (sb) sb.setAttribute('content', S.theme === 1 ? 'default' : 'black-translucent');
 }
 function applyLang() {
   document.documentElement.lang = S.en ? 'en' : 'ar';

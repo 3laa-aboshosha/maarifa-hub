@@ -14,6 +14,22 @@
 <meta name="apple-mobile-web-app-title" content="قطارك">
 <meta name="application-name" content="قطارك">
 <meta name="format-detection" content="telephone=no">
+<script>
+/* تلوين شريط المتصفح/الحالة قبل أول رسم حسب الثيم المحفوظ */
+(function () {
+  var BG = ['#0c1330', '#f3f5fb', '#000000'];
+  var t = 0;
+  try { t = parseInt(localStorage.getItem('qatarek.theme') || '0', 10) || 0; } catch (e) {}
+  if (t < 0 || t > 2) t = 0;
+  document.documentElement.setAttribute('data-theme', String(t));
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', BG[t]);
+  var c = document.querySelector('meta[name="color-scheme"]');
+  if (c) c.setAttribute('content', t === 1 ? 'light' : 'dark');
+  var b = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (b) b.setAttribute('content', t === 1 ? 'default' : 'black-translucent');
+})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">

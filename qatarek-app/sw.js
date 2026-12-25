@@ -1,5 +1,5 @@
 /* يحفظ هيكل الصفحة عشان تفتح من غير إنترنت. المواعيد نفسها ما بتتحفظش هنا: بتتجيب من الهيئة لحظة البحث. */
-const CACHE = 'qatarek-v4';
+const CACHE = 'qatarek-v5';
 const SHELL = ['./', './index.html', './app.css', './app.js', './stations.js', './manifest.webmanifest',
                './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
 
