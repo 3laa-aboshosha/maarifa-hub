@@ -2,8 +2,8 @@
 (function () {
   if (document.querySelector('.appstrip')) return;
   var APK = '/get/1-maarifa.apk';
-  var VER = '٠.٨.٣';
-  var SIZE = '٣٤٫٢ ميجا';
+  var VER = '٠.٨.٦';
+  var SIZE = '٣٢٫٨ ميجا';
   var css = ''
     + '.appstrip{max-width:1147px;margin:14px auto 2px;padding:10px 13px;display:flex;align-items:center;gap:12px;'
     + 'background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(124,58,237,.10) 55%,rgba(11,19,48,.9)),var(--panel);'
