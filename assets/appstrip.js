@@ -3,6 +3,7 @@
   if (document.querySelector('.appstrip')) return;
   var APK = '/get/1-maarifa.apk';
   var VER = '٠.٨.٦';
+  var DL = 'maarifa-0.8.6.apk';
   var SIZE = '٣٢٫٨ ميجا';
   var css = ''
     + '.appstrip{max-width:1147px;margin:14px auto 2px;padding:10px 13px;display:flex;align-items:center;gap:12px;'
@@ -37,8 +38,17 @@
     + '<span class="ameta"><span class="aver"><i></i>' + VER + '</span>'
     + '<span class="adot"></span><span>' + SIZE + '</span>'
     + '<span class="adot aopt"></span><span class="aopt">بدون نت</span></span></div>'
-    + '<a class="abtn" href="' + APK + '" download="maarifa-' + '0.8.3' + '.apk">'
+    + '<a class="abtn" href="' + APK + '" download="' + DL + '">'
     + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>حمّل</a>';
+  // اسم ملف التحميل يتبع رقم الإصدار اللي في المانيفست (اللي بيتولّد من الـAPK نفسه)
+  try {
+    fetch('/maarifa-latest.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (m) {
+      if (!m || !m.versionName) return;
+      var a = sec.querySelector('.abtn');
+      if (a) a.setAttribute('download', 'maarifa-' + m.versionName + '.apk');
+    }).catch(function () {});
+  } catch (e) {}
+
   var tools = document.querySelector('.toolsec');
   var nav = document.querySelector('nav');
   if (tools && tools.parentNode) tools.parentNode.insertBefore(sec, tools);
