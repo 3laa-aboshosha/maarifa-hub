@@ -235,13 +235,13 @@ img{max-width:100%;height:auto}svg{max-width:100%}
     <h1>سكينة<br><em>إذاعة القرآن والقراء</em></h1>
     <p class="lead">استمع إلى إذاعة القرآن الكريم من القاهرة مباشرة، أو اختر قارئك من ٢٤٧ قارئًا، بواجهة عربية هادئة مصممة لتناسب التلاوة: أسطوانة فينيل تدور مع الصوت، وألوان ذهبية دافئة، وخطوط عربية أصيلة.</p>
     <div class="cta">
-      <a class="btn btn-main" id="dl" style="flex:1 1 auto;justify-content:center" href="sakina-1.0.0-release-arm64.apk" download="sakina-1.0.0-release-arm64.apk">
+      <a class="btn btn-main" id="dl" style="flex:1 1 auto;justify-content:center" href="sakina-1.0.1-release-arm64.apk" download="sakina-1.0.1-release-arm64.apk">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-        حمّل سكينة <small>٢٤٫٣ ميجا · APK</small>
+        حمّل سكينة <small>٢٤٫٤ ميجا · APK</small>
       </a>
     </div>
-    <p class="under" style="font-size:.82rem">لو التحميل مش شغّال عندك، جرّب <a href="https://drive.usercontent.google.com/download?id=15FYCchtr_Rb_U35kMb1lqxZ_rexwEb0Z&amp;export=download&amp;confirm=t" rel="noopener" style="color:inherit;text-decoration:underline">النسخة الاحتياطية على درايف</a>.</p>
-    <p class="under">الإصدار <b>١.٠.٠</b> · أندرويد <bdi>٧</bdi> وأعلى · <bdi>arm64</bdi> (للأجهزة الحديثة)<br>تحميل مباشر، من غير متجر ومن غير حساب.</p>
+    <p class="under" style="font-size:.82rem">لو التحميل مش شغّال عندك، جرّب <a href="https://drive.usercontent.google.com/download?id=1_oYoSomzpVonVwOalkbs4Oqh5CVyBDam&amp;export=download&amp;confirm=t" rel="noopener" style="color:inherit;text-decoration:underline">النسخة الاحتياطية على درايف</a>.</p>
+    <p class="under">الإصدار <b>١.٠.١</b> · أندرويد <bdi>٧</bdi> وأعلى · <bdi>arm64</bdi> (للأجهزة الحديثة)<br>تحميل مباشر، من غير متجر ومن غير حساب.</p>
   </section>
 
   <img class="fg" width="1024" height="500" src="feature-1024x500.jpg" alt="سكينة — إذاعة القرآن والقراء">
@@ -289,12 +289,12 @@ img{max-width:100%;height:auto}svg{max-width:100%}
 
   <h2 class="sec">الملفات والبصمات</h2>
   <div class="file">
-    <div class="row"><span>الإصدار</span><b>١.٠.٠</b></div>
-    <div class="row col"><span>اسم الملف</span><b class="mono full">sakina-1.0.0-release-arm64.apk</b></div>
-    <div class="row"><span>الحجم</span><b>٢٤٫٣ ميجا (٢٥٬٤٨٤٬٣٠٨ بايت)</b></div>
+    <div class="row"><span>الإصدار</span><b>١.٠.١</b></div>
+    <div class="row col"><span>اسم الملف</span><b class="mono full">sakina-1.0.1-release-arm64.apk</b></div>
+    <div class="row"><span>الحجم</span><b>٢٤٫٤ ميجا (٢٥٬٥٤٩٬٨٤٤ بايت)</b></div>
     <div class="row"><span>المعالجات</span><b><bdi>arm64-v8a</bdi> — للأجهزة الحديثة</b></div>
     <div class="row"><span>أندرويد</span><b>٧ وأعلى</b></div>
-    <div class="row sharow"><span>بصمة الملف <small style="font-weight:400;color:var(--mut)">SHA-256</small></span><b class="mono sha">6af0434451a5efe201c4ed0fbdd7f3d1ce6a202e22fdd1669b14183e1e4e87f8</b></div>
+    <div class="row sharow"><span>بصمة الملف <small style="font-weight:400;color:var(--mut)">SHA-256</small></span><b class="mono sha">dcc79ee6f30fa5a2d3e1a0d14964a6c6a95aeaed09676dd3d7dc159640733b3f</b></div>
     <div class="row sharow"><span>بصمة شهادة التوقيع <small style="font-weight:400;color:var(--mut)">SHA-256</small></span><b class="mono sha">D8:06:09:F6:C5:86:E1:8E:39:04:8F:CE:74:F1:0A:CE:F0:57:9E:B8:2B:15:78:31:04:80:70:01:5F:54:E3:52</b></div>
   </div>
 
@@ -309,7 +309,7 @@ img{max-width:100%;height:auto}svg{max-width:100%}
   // الصفحة بتتخزن في المتصفح ١٠ دقايق (إعداد GitHub Pages)، فبعد كل إصدار
   // فيه ناس بتشوف نسخة قديمة. الملف الصغير ده بيتقري من غير كاش.
   (function () {
-    var shown = '1.0.0';
+    var shown = '1.0.1';
     try {
       fetch('/get/sakina/version.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
