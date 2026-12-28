@@ -2005,6 +2005,7 @@ function applyLang() {
   document.documentElement.lang = S.en ? 'en' : 'ar';
   document.documentElement.dir = S.en ? 'ltr' : 'rtl';
   document.title = S.en ? 'Qatarek — Egypt train times' : 'قطارك — مواعيد قطارات مصر';
+  if (typeof Install !== 'undefined' && Install.el) Install.labels();
 }
 
 function showSplash() {
@@ -2022,11 +2023,116 @@ function showSplash() {
   setTimeout(() => { sp.hidden = true; sp.innerHTML = ''; }, 1650);
 }
 
+/* ------------------------------------------------------------------ install (PWA) */
+const Install = {
+  evt: null,
+  el: null,
+  sheetEl: null,
+  dismissed() { return LS.bool('install.hidden', false); },
+  standalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true;
+    } catch (e) { return false; }
+  },
+  isIOS() { return /iPhone|iPad|iPod/i.test(navigator.userAgent || ''); },
+  isAndroid() { return /Android/i.test(navigator.userAgent || ''); },
+  isMobile() { return this.isIOS() || this.isAndroid(); },
+  inApp() { return /FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|Twitter/i.test(navigator.userAgent || ''); },
+  labels() {
+    const a = $('#installTitle'), b = $('#installSub'), g = $('#installGo'), n = $('#installNo');
+    if (a) a.textContent = t('ثبّت قطارك على شاشتك', 'Install Qatarek');
+    if (b) b.textContent = t('يُفتح من الأيقونة زي أي تطبيق، وأسرع من المتصفح.', 'Opens from its icon like an app, and faster than the browser.');
+    if (g) g.textContent = t('تثبيت', 'Install');
+    if (n) n.textContent = t('لاحقًا', 'Later');
+  },
+  show() {
+    if (!this.el || this.dismissed() || this.standalone()) return;
+    this.el.hidden = false;
+  },
+  hide(remember) {
+    if (this.el) this.el.hidden = true;
+    if (remember) LS.set('install.hidden', '1');
+  },
+  go() {
+    if (this.evt) {
+      const e = this.evt;
+      this.evt = null;
+      try {
+        e.prompt();
+        Promise.resolve(e.userChoice).then(r => this.hide(!!(r && r.outcome === 'accepted')),
+          () => this.hide(false));
+      } catch (err) { this.hide(false); }
+      return;
+    }
+    this.sheet();
+  },
+  sheet() {
+    if (!this.sheetEl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'insheet';
+      wrap.hidden = true;
+      wrap.innerHTML = '<div class="box"><div class="bh"><b id="insTitle"></b>' +
+        '<button class="bx" type="button" aria-label="' + t('قفل', 'Close') + '">&times;</button></div>' +
+        '<ol id="insSteps"></ol><a class="dl" id="insDl" href="https://maarifa.rweb.site/get/qatarek/" rel="noopener"></a>' +
+        '<div class="nt" id="insNote"></div></div>';
+      document.body.appendChild(wrap);
+      wrap.querySelector('.bx').onclick = () => { wrap.hidden = true; };
+      wrap.addEventListener('click', ev => { if (ev.target === wrap) wrap.hidden = true; });
+      this.sheetEl = wrap;
+    }
+    const ios = this.isIOS(), andr = this.isAndroid();
+    const title = this.sheetEl.querySelector('#insTitle');
+    const steps = this.sheetEl.querySelector('#insSteps');
+    const dl = this.sheetEl.querySelector('#insDl');
+    const note = this.sheetEl.querySelector('#insNote');
+    if (ios) {
+      title.textContent = t('تثبيت على الآيفون والآيباد', 'Install on iPhone and iPad');
+      steps.innerHTML = t('<li>افتح الصفحة في Safari.</li><li>اضغط زر المشاركة (المربع اللي فيه سهم).</li>' +
+        '<li>اختار «إضافة إلى الشاشة الرئيسية» وبعدها «إضافة».</li>',
+        '<li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Choose “Add to Home Screen”, then “Add”.</li>');
+      dl.style.display = 'none';
+      note.textContent = t('بعد الإضافة بيفتح من الأيقونة زي أي تطبيق.', 'Once added, it opens from its icon like an app.');
+    } else if (andr) {
+      title.textContent = t('تثبيت التطبيق على أندرويد', 'Install on Android');
+      steps.innerHTML = t('<li>افتح الصفحة في Chrome.</li><li>من القائمة (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>',
+        '<li>Open this page in Chrome.</li><li>From the (⋮) menu choose “Install app” or “Add to Home screen”.</li>');
+      dl.style.display = 'block';
+      dl.textContent = t('أو نزّل تطبيق أندرويد', 'Or download the Android app');
+      note.textContent = this.inApp() ? t('لو مفيش قائمة، اضغط ⋮ فوق واختار «فتح في Chrome».', 'If there is no menu, tap ⋮ above and choose “Open in Chrome”.') : '';
+    } else {
+      title.textContent = t('تثبيت التطبيق', 'Install the app');
+      steps.innerHTML = t('<li>افتح اللينك ده على موبايلك.</li><li>من قائمة المتصفح اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>',
+        '<li>Open this link on your phone.</li><li>From the browser menu choose “Install app” or “Add to Home screen”.</li>');
+      dl.style.display = 'block';
+      dl.textContent = t('تطبيق أندرويد', 'Android app');
+      note.textContent = '';
+    }
+    this.sheetEl.hidden = false;
+  },
+  init() {
+    this.el = $('#install');
+    if (!this.el) return;
+    this.labels();
+    $('#installGo').onclick = () => this.go();
+    $('#installNo').onclick = () => this.hide(true);
+    if (this.dismissed() || this.standalone()) return;
+    if (this.evt || this.isMobile()) this.show();
+  }
+};
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  Install.evt = e;
+  if (Install.el) Install.show();
+});
+window.addEventListener('appinstalled', () => { Install.hide(true); });
+
 function boot() {
   S.theme = Store.theme();
   S.en = Store.en();
   applyTheme();
   applyLang();
+  Install.init();
 
   window.addEventListener('hashchange', render);
   if (!location.hash) { try { history.replaceState(null, '', '#search'); } catch (e) { /* ignore */ } }

@@ -146,6 +146,33 @@ a{color:inherit}
 .nav-item.on{color:var(--gold);font-weight:800}
 .nav-item svg{width:22px;height:22px;display:block}
 
+/* ------------------------------------------------------------------ install strip (زي صفحة الأطباء) */
+.install{display:flex;align-items:center;gap:10px;margin:10px 14px 0;padding:10px 12px;
+  border-radius:14px;background:var(--s1);border:1px solid var(--line2);flex:0 0 auto}
+.install[hidden]{display:none}
+.install .in-ic{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;
+  background:var(--badgeBg);color:var(--gold)}
+.install .in-txt{flex:1;min-width:0}
+.install .in-txt b{display:block;font-size:12.8px;font-weight:800;color:var(--txt)}
+.install .in-txt span{display:block;font-size:11px;font-weight:600;color:var(--txt2);padding-top:3px;line-height:1.55}
+.install .in-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.install .in-go{font-size:12.5px;font-weight:800;color:var(--onGold);padding:8px 13px;border-radius:10px;
+  background:linear-gradient(180deg,var(--gold),var(--gold2))}
+.install .in-no{font-size:11.5px;font-weight:700;color:var(--txt3);padding:8px 3px}
+
+/* ورقة خطوات التثبيت لما المتصفح ميديش زرار تثبيت مباشر */
+.insheet{position:fixed;inset:0;z-index:96;display:flex;align-items:flex-end;background:rgba(4,8,20,.62)}
+.insheet[hidden]{display:none}
+.insheet .box{width:100%;max-width:520px;margin:0 auto;background:var(--s1);border:1px solid var(--line2);
+  border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+.insheet .bh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.insheet .bh b{flex:1;font-size:14.5px;font-weight:800;color:var(--txt)}
+.insheet .bx{border:0;background:transparent;color:var(--txt3);font-size:22px;line-height:1;padding:2px 6px}
+.insheet ol{margin:0;padding-inline-start:18px;font-size:12.5px;line-height:2;color:var(--txt2);font-weight:600}
+.insheet .dl{display:block;text-align:center;margin-top:12px;font-size:13px;font-weight:800;color:var(--onGold);
+  padding:11px 14px;border-radius:12px;background:linear-gradient(180deg,var(--gold),var(--gold2));text-decoration:none}
+.insheet .nt{margin-top:9px;font-size:11px;font-weight:600;color:var(--txt3);line-height:1.7}
+
 /* ------------------------------------------------------------------ search screen */
 .stations{position:relative;padding:10px 16px}
 .stn{display:flex;align-items:center;padding:15px 0;padding-inline-end:58px;width:100%;text-align:start}
