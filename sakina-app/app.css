@@ -5,25 +5,35 @@
 :root{
   --bg:#120d07; --bg2:#0b0805; --card:#1c1509; --card2:#241b0d; --line:rgba(227,192,123,.18);
   --txt:#f4ead7; --dim:#b6a07a; --gold:#e3c07b; --gold2:#c79a4a; --on-gold:#241a08;
+  --radio:#7cc0f0; --radio2:#3d84bd; --on-radio:#04202f; --danger:#ff9c8a;
   --shadow:0 18px 40px rgba(0,0,0,.45); --radius:18px;
 }
 html[data-theme="1"]{
   --bg:#07120f; --bg2:#040c0a; --card:#0d1f1a; --card2:#112923; --line:rgba(111,214,192,.20);
   --txt:#e4f3ee; --dim:#8fb5aa; --gold:#6fd6c0; --gold2:#3fa893; --on-gold:#04201a;
+  --radio:#8fb0ff; --radio2:#4a6fd0; --on-radio:#0a1330; --danger:#ff9c8a;
 }
 html[data-theme="2"]{
   --bg:#ffffff; --bg2:#f4f2ec; --card:#f8f6f1; --card2:#efece4; --line:rgba(60,45,20,.14);
   --txt:#1c1710; --dim:#6e6353; --gold:#a9812f; --gold2:#8a6a2f; --on-gold:#fffdf7;
+  --radio:#1c6ea6; --radio2:#14527b; --on-radio:#ffffff; --danger:#b0392a;
   --shadow:0 14px 32px rgba(60,45,20,.12);
+}
+html[data-theme="4"]{
+  --bg:#000000; --bg2:#000000; --card:#0b0b0b; --card2:#141414; --line:rgba(227,192,123,.22);
+  --txt:#f6efdf; --dim:#a99b84; --gold:#e3c07b; --gold2:#c79a4a; --on-gold:#241a08;
+  --radio:#7cc0f0; --radio2:#3d84bd; --on-radio:#04202f; --danger:#ff9c8a;
+  --shadow:0 18px 40px rgba(0,0,0,.85); --radius:18px;
 }
 html[data-theme="3"]{
   --bg:#f6efe1; --bg2:#efe6d4; --card:#fffdf7; --card2:#f7f0e2; --line:rgba(90,70,35,.16);
   --txt:#2b2118; --dim:#6b5b45; --gold:#8a6a2f; --gold2:#6e5324; --on-gold:#fffdf7;
+  --radio:#1c6ea6; --radio2:#14527b; --on-radio:#ffffff; --danger:#b0392a;
   --shadow:0 14px 32px rgba(90,70,35,.14);
 }
 
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;background:var(--bg)}
 body{
   background:var(--bg); color:var(--txt); font-family:'Readex Pro',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;
   -webkit-font-smoothing:antialiased; overscroll-behavior-y:none;
@@ -34,10 +44,12 @@ bdi{unicode-bidi:isolate}
 
 /* ---------------------------------------------------------------- shell */
 .app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:720px;margin:0 auto;
-  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--gold) 8%,var(--bg)) 0%,var(--bg) 60%)}
-.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  background-color:var(--bg);
+  background-image:radial-gradient(90% 24% at 50% 28%,color-mix(in srgb,var(--gold) 9%,transparent) 0%,transparent 72%)}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
-.page{padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
+.page{padding:14px 16px calc(104px + env(safe-area-inset-bottom))}
+.app.has-mini .scroll{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent 100%)}
 
 /* ---------------------------------------------------------------- install strip */
 .install{display:flex;align-items:center;gap:10px;margin:10px 12px 0;padding:10px 12px;border-radius:14px;
@@ -162,8 +174,8 @@ h1,h2,h3{margin:0;font-weight:700}
 .set{display:flex;flex-direction:column;gap:8px}
 .set .item{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px}
 .set .item .v{margin-inline-start:auto;color:var(--dim);font-size:12px}
-.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
-.themes button{border-radius:14px;border:1px solid var(--line);padding:8px 4px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card)}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.themes button{border-radius:14px;border:1px solid var(--line);padding:8px 2px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card)}
 .themes button i{width:26px;height:26px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.15)}
 .themes button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 
@@ -172,9 +184,18 @@ h1,h2,h3{margin:0;font-weight:700}
 .foot a{color:var(--dim);text-decoration:underline}
 
 /* ---------------------------------------------------------------- player */
-.player{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;gap:0;
-  padding:14px 20px calc(20px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;
-  background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--gold) 16%,var(--bg)) 0%,var(--bg) 55%,var(--bg2) 100%)}
+.player{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:40;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  height:100vh;height:100dvh;min-height:100vh;min-height:100dvh;
+  padding:max(14px, env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+  max-width:720px;margin:0 auto;
+  background-color:var(--bg);
+  background-image:radial-gradient(62% 30% at 50% 42%,color-mix(in srgb,var(--gold) 14%,transparent) 0%,transparent 70%);
+  overscroll-behavior:contain}
+/* لون الثيم يمتد تحت المنطقة الآمنة (home indicator) ومفيش أي حاجة من ورا المشغل */
+.player::before{content:'';position:fixed;left:0;right:0;bottom:0;top:0;
+  height:100vh;height:100dvh;background:var(--bg);z-index:-1;pointer-events:none}
+.player > *{position:relative;z-index:1}
 .player[hidden]{display:none}
 .p-top{width:100%;display:flex;align-items:center;gap:8px}
 .p-kind{flex:1;text-align:center;font-size:11.5px;color:var(--dim);letter-spacing:.02em}
@@ -187,11 +208,15 @@ h1,h2,h3{margin:0;font-weight:700}
 .p-seek input{width:100%;-webkit-appearance:none;height:4px;border-radius:4px;background:var(--line);outline:none}
 .p-seek input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 22%,transparent)}
 .p-times{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:6px}
-.p-ctl{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:10px}
+.p-ctl{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:10px}
+.p-stop{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  color:var(--txt);background:color-mix(in srgb,var(--txt) 8%,transparent);border:1px solid var(--line)}
+.p-stop:active{background:color-mix(in srgb,var(--txt) 16%,transparent)}
 .p-play{width:66px;height:66px;border-radius:50%;background:var(--gold);color:var(--on-gold);display:grid;place-items:center;box-shadow:0 12px 26px color-mix(in srgb,var(--gold) 30%,transparent)}
 .p-row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;justify-content:center}
 .p-chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:12px;color:var(--txt)}
 .p-chip.on{color:var(--on-gold);background:var(--gold);border-color:var(--gold)}
+.p-chip-stop{color:var(--danger,#ff9c8a);border-color:color-mix(in srgb,var(--danger,#ff9c8a) 45%,transparent);font-weight:600}
 .p-note{font-size:11.5px;color:var(--gold);margin:12px 0 0;text-align:center}
 
 /* ---------------------------------------------------------------- sheet */
@@ -218,3 +243,98 @@ h1,h2,h3{margin:0;font-weight:700}
   .app{max-width:760px;border-inline:1px solid var(--line)}
   .disc.big{width:280px;height:280px}
 }
+
+/* صور القراء */
+.av.ph{position:relative;overflow:hidden;background:#1b150d}
+.av.ph>span{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .2s}
+.av.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+.av.ph.ok>img{opacity:1}
+.av.ph.ok>span{opacity:0}
+
+/* ---------------- ريلز التلاوة */
+.reel-entry{display:flex;align-items:center;gap:12px;margin:14px 0}
+.reel-entry .re-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+  background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold) 34%,transparent)}
+.reel-entry .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.reel-entry .tx b{font-size:15px;color:var(--txt)}
+.reel-entry .tx span{font-size:12px;color:var(--dim)}
+.reel-card{display:flex;flex-direction:column;gap:14px}
+.reel-card .rf{display:flex;flex-direction:column;gap:6px}
+.reel-card .rf.two{flex-direction:row;gap:10px}
+.reel-card .rf.two>div{flex:1;display:flex;flex-direction:column;gap:6px}
+.reel-card label{font-size:13px;color:var(--txt);opacity:.9;display:flex;gap:6px;align-items:baseline}
+.reel-card label .hint{font-size:11px;font-weight:400;color:var(--dim);opacity:1}
+.reel-card select,.reel-card input[type=number]{width:100%;padding:10px 12px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);color:var(--txt);font:inherit}
+.reel-card .thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.reel-card .th{width:74px;height:56px;border-radius:12px;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px;cursor:pointer}
+.reel-card .th.on{outline:2px solid var(--gold);outline-offset:1px}
+.reel-card .up{display:inline-block;margin-top:8px;font-size:12px;padding:8px 12px;border-radius:10px;
+  border:1px dashed color-mix(in srgb,var(--txt) 28%,transparent);color:var(--txt);cursor:pointer}
+.reel-card .scrim{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--txt);opacity:.9}
+.reel-card .scrim input{flex:1}
+.reel-card .rstat{font-size:12px;color:var(--dim);min-height:16px}
+.reel-card .rbar{height:4px;border-radius:99px;background:color-mix(in srgb,var(--txt) 14%,transparent);overflow:hidden}
+.reel-card .rbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.reel-card .rvid{width:100%;border-radius:14px;margin-top:10px;background:#000}
+.reel-pad{height:calc(56px + env(safe-area-inset-bottom))}
+
+/* شريط القراء المتحرك */
+.hrow.marq{overflow:hidden;position:relative}
+.hrow.marq .marq-in{display:flex;gap:10px;width:max-content;animation:marq 40s linear infinite}
+.hrow.marq .chip-rec{flex:none}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion: reduce){.hrow.marq .marq-in{animation:none}}
+
+/* زر «اصنع الريل» وزر التحميل — يبانوا أزرار فعلًا في كل الثيمات */
+.reel-card .play{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:14px 18px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  color:var(--on-gold);background:linear-gradient(180deg,var(--gold),var(--gold2));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--gold) 28%,transparent)}
+.reel-card .play:disabled{opacity:.6;box-shadow:none}
+.reel-card a.go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;
+  padding:13px 18px;border-radius:14px;text-decoration:none;font-weight:700;font-size:14px;
+  color:var(--on-gold);background:linear-gradient(180deg,var(--gold),var(--gold2))}
+
+/* ---------------------------------------------------------------- محطات الكارت الرئيسي */
+.hero .hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hero .hchip{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 72%,transparent);
+  color:var(--dim);border-radius:999px;padding:7px 15px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.hero .hchip.on{color:var(--on-gold);border-color:transparent;background:linear-gradient(180deg,var(--gold),var(--gold2))}
+.hero .play{margin-top:14px}
+
+.hero .play.on{background:color-mix(in srgb,var(--gold) 20%,var(--card));color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.hero .play:disabled{opacity:.75;cursor:progress}
+
+/* ---------------------------------------------------------------- منع تحديد النص في الواجهة */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,option,[contenteditable="true"],.sel,.selectable{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* no browser tap highlight, no default focus ring; keyboard focus still visible */
+html,body,*{-webkit-tap-highlight-color:transparent;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+a,button,input,select,textarea,summary,[tabindex],.item,.tab,.chip{-webkit-tap-highlight-color:transparent;outline:none}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* ---------------------------------------------------------------- الراديو بلون مختلف عن التشغيل */
+.hero{background:linear-gradient(150deg,color-mix(in srgb,var(--radio) 22%,var(--card)) 0%,var(--card) 55%,var(--bg2) 100%)}
+.hero .live{color:var(--radio);background:color-mix(in srgb,var(--radio) 12%,transparent);border-color:color-mix(in srgb,var(--radio) 34%,transparent)}
+.hero .play{color:var(--on-radio);background:linear-gradient(180deg,var(--radio),var(--radio2));
+  box-shadow:0 8px 20px color-mix(in srgb,var(--radio) 26%,transparent)}
+.hero .play.on{color:var(--radio);background:color-mix(in srgb,var(--radio) 16%,var(--card));
+  border:1px solid color-mix(in srgb,var(--radio) 45%,transparent);box-shadow:none}
+.hero .play:disabled{opacity:.75;box-shadow:none}
+.hero .hchip.on{color:var(--on-radio);background:linear-gradient(180deg,var(--radio),var(--radio2))}
+.row.st .av{color:var(--on-radio);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--radio) 88%,#fff),var(--radio2))}
+
+/* ---------------------------------------------------------------- لوجو الموقع في الإعدادات */
+.set .item .site-logo{display:inline-flex;align-items:center}
+.set .item .site-logo img{height:30px;width:30px;border-radius:9px;display:block;box-shadow:0 4px 12px rgba(30,58,158,.28)}
+
+/* ---------------------------------------------------------------- سطر التاريخ */
+.dateline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:center;
+  margin:0 0 10px;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+  font-size:12px;line-height:1.5;color:var(--dim)}
+.dateline .dl-h{color:var(--txt);font-weight:600}
+.dateline .dl-dot{opacity:.5}

@@ -1,11 +1,11 @@
 /* سكينة — بيحفظ هيكل الصفحة عشان تفتح من غير إنترنت. الصوت بيتجاب من الشبكة لحظة التشغيل. */
-const CACHE = 'sakina-v1';
-const SHELL = ['./', './index.html', './app.css', './app.js', './catalog.json', './manifest.webmanifest',
+const CACHE = 'sakina-v5f';
+const SHELL = ['./', './index.html', './app.css', './app.js', './photos.js', './quran.json.gz', './catalog.json', './manifest.webmanifest', './site-logo.png',
                './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png',
                './ReadexPro.ttf', './ArefRuqaa-Bold.ttf'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
