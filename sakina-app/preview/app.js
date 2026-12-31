@@ -36,6 +36,8 @@ const Store = {
     LS.set('favs', JSON.stringify(a));
     return i < 0;
   },
+  station() { return LS.get('station', 'cairo'); },
+  setStation(id) { LS.set('station', String(id)); },
   hiddenInstall() { return LS.get('installHidden', '0') === '1'; },
   hideInstall() { LS.set('installHidden', '1'); }
 };
@@ -163,8 +165,13 @@ function renderPlayerMeta() {
 
 function renderMini() {
   const mini = $('#mini');
-  const show = P.rid || P.station;
+  // على الرئيسية الكارت نفسه هو مشغل الراديو، فمش محتاجين شريط تحته يغطي المحتوى
+  const onCard = state.screen === 'home' && P.kind === 'station' && P.station === Store.station();
+  const show = (P.rid || P.station) && !onCard;
   mini.hidden = !show;
+  const app = document.querySelector('.app');
+  if (app) app.classList.toggle('has-mini', !!show);
+  renderHeroState();
   if (!show) return;
   const { title, sub } = currentLabel();
   $('#miniTitle').textContent = title;
@@ -172,6 +179,31 @@ function renderMini() {
   $('#miniPlay').innerHTML = P.playing
     ? '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
     : '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
+}
+
+function renderHeroState() {
+  const btn = document.querySelector('#heroBtn');
+  if (!btn) return;
+  const tx = btn.querySelector('#heroBtnTx');
+  const id = Store.station();
+  const busy = P.loadStation === id;
+  const live = P.kind === 'station' && P.station === id;
+  const on = live && P.playing;
+  btn.disabled = busy;
+  btn.classList.toggle('on', on);
+  const ic = btn.querySelector('svg');
+  if (busy) {
+    tx.textContent = 'جارٍ التشغيل…';
+    ic.innerHTML = '<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="34 14"><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur="0.9s" repeatCount="indefinite"/></circle>';
+    return;
+  }
+  if (on) {
+    tx.textContent = 'إيقاف';
+    ic.innerHTML = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+  } else {
+    tx.textContent = live ? 'كمّل الاستماع' : 'استمع الآن';
+    ic.innerHTML = '<path d="M8 5.5v13l11-6.5z"/>';
+  }
 }
 
 function renderPlayIcon() {
@@ -295,12 +327,13 @@ function nextSurah(dir) {
   playSurah(P.rid, list[j]);
 }
 
-function playStation(id) {
+function playStation(id, opts = {}) {
   const st = (CAT.radios || []).find(x => x.id === id);
   if (!st) return;
   P.kind = 'station'; P.station = id; P.rid = null; P.surah = null;
   const a = au();
   destroyHls();
+  P.loadStation = id; renderHeroState();
   const src = st.urls[0];
   if (st.type === 'hls' && !a.canPlayType('application/vnd.apple.mpegurl')) {
     if (window.Hls && window.Hls.isSupported()) {
@@ -318,7 +351,7 @@ function playStation(id) {
   } else {
     a.src = src;
   }
-  a.play().then(() => { renderPlayerMeta(); renderPlayIcon(); openPlayer(); }).catch(() => toast('المحطة مش بترد دلوقتي. جرّب محطة تانية.'));
+  a.play().then(() => { P.loadStation = null; renderPlayerMeta(); renderPlayIcon(); renderHeroState(); if (opts.open !== false) openPlayer(); }).catch(() => { P.loadStation = null; renderHeroState(); toast('المحطة مش بترد دلوقتي. جرّب محطة تانية.'); });
 }
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
 
@@ -404,17 +437,44 @@ function screenHome() {
   const p = page(); p.innerHTML = '';
   p.appendChild(header({ title: 'سكينة', sub: 'إذاعة القرآن والقراء' }));
 
-  const cairo = (CAT.radios || []).find(r => r.id === 'cairo') || (CAT.radios || [])[0];
-  if (cairo) {
+  const radios = CAT.radios || [];
+  if (radios.length) {
+    const CHIP = { cairo: 'القاهرة', makkah: 'مكة', madinah: 'المدينة' };
+    const chipName = r => CHIP[r.id] || (r.subtitle_ar || '').split('·')[0].trim() || r.name_ar;
+    const cur = radios.find(r => r.id === Store.station()) || radios[0];
     const hero = el('div', 'hero');
     hero.innerHTML = `<span class="live"><i class="dot"></i>على الهواء</span>
-      <h1>${esc(cairo.name_ar)}</h1>
-      <p>${esc(cairo.subtitle_ar)}</p>
-      <button class="play" type="button">
+      <h1 id="heroName">${esc(cur.name_ar)}</h1>
+      <p id="heroSub">${esc(cur.subtitle_ar)}</p>
+      <div class="hchips" role="group" aria-label="المحطات">
+        ${radios.map(r => `<button class="hchip${r.id === cur.id ? ' on' : ''}" type="button" data-st="${esc(r.id)}" aria-pressed="${r.id === cur.id}">${esc(chipName(r))}</button>`).join('')}
+      </div>
+      <button class="play" id="heroBtn" type="button">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
-        استمع الآن</button>`;
-    hero.querySelector('.play').addEventListener('click', () => playStation(cairo.id));
+        <span id="heroBtnTx">استمع الآن</span></button>`;
+    const pick = (r) => {
+      Store.setStation(r.id);
+      hero.querySelector('#heroName').textContent = r.name_ar;
+      hero.querySelector('#heroSub').textContent = r.subtitle_ar;
+      hero.querySelectorAll('.hchip').forEach(b => {
+        const on = b.dataset.st === r.id;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      playStation(r.id, { open: false });
+    };
+    hero.querySelectorAll('.hchip').forEach(b => b.addEventListener('click', () => {
+      const r = radios.find(x => x.id === b.dataset.st);
+      if (r) pick(r);
+    }));
+    hero.querySelector('#heroBtn').addEventListener('click', () => {
+      const id = Store.station();
+      const a = au();
+      if (P.kind === 'station' && P.station === id && P.playing) { a.pause(); return; }
+      playStation(id, { open: false });
+    });
     p.appendChild(hero);
+    setTimeout(renderHeroState, 0);
   }
 
   const last = Store.last();
@@ -504,7 +564,7 @@ function stationRow(s) {
   row.innerHTML = `<div class="av"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4"/><path d="M5 5a10 10 0 0 0 0 14M19 19a10 10 0 0 0 0-14"/></svg></div>
     <div class="tx"><b>${esc(s.name_ar)}</b><span>${esc(s.subtitle_ar)}</span></div>
     <span class="act"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>`;
-  row.addEventListener('click', () => playStation(s.id));
+  row.addEventListener('click', () => playStation(s.id, { open: false }));
   return row;
 }
 
@@ -723,6 +783,9 @@ async function doInstall(fromButton) {
 /* ---------------------------------------------------------------- router */
 function go(screen, arg) {
   if (screen === 'surahs') { state.reciter = arg; state.surahChunk = 60; }
+  if (state.screen !== screen) {
+    try { history.pushState({ s: screen, a: arg == null ? null : arg }, '', '#' + screen); } catch (e) {}
+  }
   state.screen = screen;
   renderNav();
   $('#scroll').scrollTop = 0;
@@ -739,6 +802,7 @@ function render() {
     case 'reel': screenReel(); break;
     case 'settings': screenSettings(); break;
   }
+  renderMini();
 }
 
 
@@ -1002,6 +1066,7 @@ function screenReel() {
     <div class="rbar"><i id="rBar"></i></div>
     <div id="rOut"></div>`;
   p.appendChild(card);
+  p.appendChild(el('div', 'reel-pad'));
 
   const recSel = card.querySelector('#rRec');
   CAT.reciters.slice(0, 60).forEach(r => {
@@ -1111,6 +1176,17 @@ async function boot() {
     s.defer = true;
     document.head.appendChild(s);
   }
+  // زر الرجوع في الجهاز/المتصفح يرجع للصفحة اللي قبله بدل ما يقفل التطبيق، والصوت بيفضل شغال
+  history.replaceState(Object.assign({ s: state.screen, a: state.reciter }, history.state || {}), '', location.href);
+  window.addEventListener('popstate', (e) => {
+    const st = e.state || {};
+    const screen = st.s || 'home';
+    state.screen = screen;
+    if (screen === 'surahs') { state.reciter = st.a == null ? state.reciter : st.a; state.surahChunk = 60; }
+    renderNav();
+    const sc = $('#scroll'); if (sc) sc.scrollTop = 0;
+    render();
+  });
   window.addEventListener('beforeunload', savePos);
   document.addEventListener('visibilitychange', () => { if (document.hidden) savePos(); });
   if ('serviceWorker' in navigator) {

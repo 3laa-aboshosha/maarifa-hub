@@ -35,9 +35,10 @@ bdi{unicode-bidi:isolate}
 /* ---------------------------------------------------------------- shell */
 .app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:720px;margin:0 auto;
   background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--gold) 8%,var(--bg)) 0%,var(--bg) 60%)}
-.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
-.page{padding:14px 16px calc(96px + env(safe-area-inset-bottom))}
+.page{padding:14px 16px calc(104px + env(safe-area-inset-bottom))}
+.app.has-mini .scroll{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 22px),transparent 100%)}
 
 /* ---------------------------------------------------------------- install strip */
 .install{display:flex;align-items:center;gap:10px;margin:10px 12px 0;padding:10px 12px;border-radius:14px;
@@ -229,29 +230,31 @@ h1,h2,h3{margin:0;font-weight:700}
 /* ---------------- ريلز التلاوة */
 .reel-entry{display:flex;align-items:center;gap:12px;margin:14px 0}
 .reel-entry .re-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;
-  background:rgba(240,212,155,.12);border:1px solid rgba(240,212,155,.28)}
+  background:color-mix(in srgb,var(--gold) 14%,transparent);border:1px solid color-mix(in srgb,var(--gold) 34%,transparent)}
 .reel-entry .tx{flex:1;display:flex;flex-direction:column;gap:2px}
-.reel-entry .tx b{font-size:15px}
-.reel-entry .tx span{font-size:12px;opacity:.65}
+.reel-entry .tx b{font-size:15px;color:var(--txt)}
+.reel-entry .tx span{font-size:12px;color:var(--dim)}
 .reel-card{display:flex;flex-direction:column;gap:14px}
 .reel-card .rf{display:flex;flex-direction:column;gap:6px}
 .reel-card .rf.two{flex-direction:row;gap:10px}
 .reel-card .rf.two>div{flex:1;display:flex;flex-direction:column;gap:6px}
-.reel-card label{font-size:12px;opacity:.7}
+.reel-card label{font-size:13px;color:var(--txt);opacity:.9;display:flex;gap:6px;align-items:baseline}
+.reel-card label .hint{font-size:11px;font-weight:400;color:var(--dim);opacity:1}
 .reel-card select,.reel-card input[type=number]{width:100%;padding:10px 12px;border-radius:12px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:inherit;font:inherit}
+  background:var(--card);border:1px solid var(--line);color:var(--txt);font:inherit}
 .reel-card .thumbs{display:flex;gap:8px;flex-wrap:wrap}
-.reel-card .th{width:74px;height:56px;border-radius:12px;border:1px solid rgba(255,255,255,.16);
-  display:grid;place-items:center;font-size:12px;cursor:pointer;background:#221a12}
-.reel-card .th.on{outline:2px solid #F0D49B;outline-offset:1px}
+.reel-card .th{width:74px;height:56px;border-radius:12px;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:12px;cursor:pointer}
+.reel-card .th.on{outline:2px solid var(--gold);outline-offset:1px}
 .reel-card .up{display:inline-block;margin-top:8px;font-size:12px;padding:8px 12px;border-radius:10px;
-  border:1px dashed rgba(255,255,255,.25);cursor:pointer}
-.reel-card .scrim{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;opacity:.85}
+  border:1px dashed color-mix(in srgb,var(--txt) 28%,transparent);color:var(--txt);cursor:pointer}
+.reel-card .scrim{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--txt);opacity:.9}
 .reel-card .scrim input{flex:1}
-.reel-card .rstat{font-size:12px;opacity:.75;min-height:16px}
-.reel-card .rbar{height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
-.reel-card .rbar i{display:block;height:100%;width:0;background:#F0D49B;transition:width .2s}
+.reel-card .rstat{font-size:12px;color:var(--dim);min-height:16px}
+.reel-card .rbar{height:4px;border-radius:99px;background:color-mix(in srgb,var(--txt) 14%,transparent);overflow:hidden}
+.reel-card .rbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
 .reel-card .rvid{width:100%;border-radius:14px;margin-top:10px;background:#000}
+.reel-pad{height:calc(56px + env(safe-area-inset-bottom))}
 
 /* شريط القراء المتحرك */
 .hrow.marq{overflow:hidden;position:relative}
@@ -259,5 +262,23 @@ h1,h2,h3{margin:0;font-weight:700}
 .hrow.marq .chip-rec{flex:none}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(50%)}}
 @media (prefers-reduced-motion: reduce){.hrow.marq .marq-in{animation:none}}
-.reel-card label{font-size:13px;opacity:1;color:rgba(255,255,255,.82);display:flex;gap:6px;align-items:baseline}
-.reel-card label .hint{font-size:11px;font-weight:400;opacity:.5}
+
+/* زر «اصنع الريل» وزر التحميل — يبانوا أزرار فعلًا في كل الثيمات */
+.reel-card .play{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:14px 18px;border:0;border-radius:14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;
+  color:var(--on-gold);background:linear-gradient(180deg,var(--gold),var(--gold2));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--gold) 28%,transparent)}
+.reel-card .play:disabled{opacity:.6;box-shadow:none}
+.reel-card a.go{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;
+  padding:13px 18px;border-radius:14px;text-decoration:none;font-weight:700;font-size:14px;
+  color:var(--on-gold);background:linear-gradient(180deg,var(--gold),var(--gold2))}
+
+/* ---------------------------------------------------------------- محطات الكارت الرئيسي */
+.hero .hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hero .hchip{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 72%,transparent);
+  color:var(--dim);border-radius:999px;padding:7px 15px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.hero .hchip.on{color:var(--on-gold);border-color:transparent;background:linear-gradient(180deg,var(--gold),var(--gold2))}
+.hero .play{margin-top:14px}
+
+.hero .play.on{background:color-mix(in srgb,var(--gold) 20%,var(--card));color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+.hero .play:disabled{opacity:.75;cursor:progress}
