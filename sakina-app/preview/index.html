@@ -25,10 +25,10 @@
 <script>
 /* لون شريط المتصفح قبل أول رسم حسب الثيم المحفوظ */
 (function () {
-  var BG = ['#120d07', '#07120f', '#ffffff', '#f6efe1'];
+  var BG = ['#120d07', '#07120f', '#ffffff', '#f6efe1', '#000000'];
   var t = 0;
   try { t = parseInt(localStorage.getItem('sakina.theme') || '0', 10) || 0; } catch (e) {}
-  if (t < 0 || t > 3) t = 0;
+  if (t < 0 || t > 4) t = 0;
   document.documentElement.setAttribute('data-theme', String(t));
   var m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute('content', BG[t]);

@@ -7,8 +7,8 @@
 const APK = 'https://maarifa.rweb.site/get/sakina/sakina-1.0.1-release-arm64.apk';
 const APK_SIZE = '٢٤٫٤ ميجا';
 const SUWAR = ['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الإنفطار','المطففين','الإنشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
-const THEMES = ['داكن ذهبي', 'داكن تركوازي', 'أبيض', 'كريمي'];
-const THEME_BG = ['#120d07', '#07120f', '#ffffff', '#f6efe1'];
+const THEMES = ['داكن ذهبي', 'داكن تركوازي', 'أبيض', 'كريمي', 'أسود'];
+const THEME_BG = ['#120d07', '#07120f', '#ffffff', '#f6efe1', '#000000'];
 const SPEEDS = [1, 1.25, 1.5, 2];
 const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
 const ar = n => String(n).replace(/\d/g, d => AR[+d]);
@@ -160,6 +160,7 @@ function renderPlayerMeta() {
   $('#pFav').textContent = (P.kind === 'surah' && Store.isFav(P.rid, P.surah)) ? '★ في المفضلة' : '☆ مفضلة';
   $('#pSpeed').textContent = ar(Store.speed()) + '×';
   $('#pSeek').disabled = P.kind === 'station';
+  updateMediaSession();
   renderMini();
 }
 
@@ -213,10 +214,54 @@ function renderPlayIcon() {
 }
 
 /* ---------------------------------------------------------------- audio wiring */
+function updateMediaSession() {
+  if (!('mediaSession' in navigator) || !P.audio) return;
+  const { title, sub } = currentLabel();
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: title || 'سكينة',
+      artist: sub || 'سكينة',
+      album: 'سكينة',
+      artwork: [
+        { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+      ],
+    });
+    navigator.mediaSession.playbackState = P.playing ? 'playing' : 'paused';
+  } catch (e) {}
+  try {
+    const a = P.audio;
+    if (P.kind === 'surah' && a.duration && isFinite(a.duration)) {
+      navigator.mediaSession.setPositionState({ duration: a.duration, position: Math.min(a.currentTime, a.duration), playbackRate: a.playbackRate || 1 });
+    }
+  } catch (e) {}
+}
+
+function setupMediaSession() {
+  if (!('mediaSession' in navigator)) return;
+  const ms = navigator.mediaSession;
+  const act = (name, fn) => { try { ms.setActionHandler(name, fn); } catch (e) {} };
+  act('play', () => { const a = au(); a.play().catch(() => {}); });
+  act('pause', () => { au().pause(); });
+  act('stop', () => { au().pause(); });
+  act('previoustrack', () => { if (P.kind === 'surah') nextSurah(-1); });
+  act('nexttrack', () => { if (P.kind === 'surah') nextSurah(1); });
+  act('seekto', (d) => { const a = au(); if (d && typeof d.seekTime === 'number') a.currentTime = d.seekTime; });
+  act('seekbackward', (d) => { const a = au(); a.currentTime = Math.max(0, a.currentTime - ((d && d.seekOffset) || 10)); });
+  act('seekforward', (d) => { const a = au(); a.currentTime = Math.min(a.duration || 1e9, a.currentTime + ((d && d.seekOffset) || 10)); });
+}
+
 function setupAudio() {
   const a = au();
   P.audio = a;
   a.addEventListener('timeupdate', () => {
+    if (P.audio && 'mediaSession' in navigator && P.kind === 'surah') {
+      try {
+        if (a.duration && isFinite(a.duration)) {
+          navigator.mediaSession.setPositionState({ duration: a.duration, position: Math.min(a.currentTime, a.duration), playbackRate: a.playbackRate || 1 });
+        }
+      } catch (e) {}
+    }
     if (!a.duration || !isFinite(a.duration)) return;
     const pct = (a.currentTime / a.duration) * 100;
     $('#miniProg').style.width = pct.toFixed(2) + '%';
@@ -424,6 +469,43 @@ function renderNav() {
   });
 }
 
+const AR_MONTHS_H = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const AR_MONTHS_G = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const AR_DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+function hijriToday(d) {
+  // أم القرى من تقويم المتصفح نفسه — بيشتغل من غير إنترنت
+  try {
+    const f = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
+    const parts = f.formatToParts(d);
+    const get = t => { const x = parts.find(p => p.type === t); return x ? x.value : ''; };
+    const y = parseInt(get('year'), 10), m = parseInt(get('month'), 10), day = parseInt(get('day'), 10);
+    if (y > 1300 && m >= 1 && m <= 12 && day >= 1 && day <= 30) return { y, m, d: day };
+  } catch (e) {}
+  // احتياطي: تقويم حسابي لو المتصفح مش بيدعم أم القرى
+  const jd = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000) + 2440588;
+  const l = jd - 1948440 + 10632;
+  const n = Math.floor((l - 1) / 10631);
+  let l2 = l - 10631 * n + 354;
+  const j = Math.floor((10985 - l2) / 5316) * Math.floor((50 * l2) / 17719) + Math.floor(l2 / 5670) * Math.floor((43 * l2) / 15238);
+  l2 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+  const m = Math.floor((24 * l2) / 709);
+  const day = l2 - Math.floor((709 * m) / 24);
+  const y = 30 * n + j - 30;
+  if (y > 1300 && m >= 1 && m <= 12) return { y, m, d: day };
+  return null;
+}
+
+function dateLineHTML() {
+  const now = new Date();
+  const h = hijriToday(now);
+  const hj = h ? `${ar(h.d)} ${AR_MONTHS_H[h.m - 1]} ${ar(h.y)}هـ` : '';
+  const gr = `${AR_DAYS[now.getDay()]} ${ar(now.getDate())} ${AR_MONTHS_G[now.getMonth()]} ${ar(now.getFullYear())}م`;
+  return `<span class="dl-h">${hj}</span><span class="dl-dot">·</span><span class="dl-g">${gr}</span>`;
+}
+
+let LAST_DAY = '';
+
 function header({ back, title, sub, right }) {
   const hd = el('div', 'hd');
   if (back) {
@@ -443,6 +525,10 @@ function header({ back, title, sub, right }) {
 function screenHome() {
   const p = page(); p.innerHTML = '';
   p.appendChild(header({ title: 'سكينة', sub: 'إذاعة القرآن والقراء' }));
+  const dl = el('div', 'dateline');
+  dl.innerHTML = dateLineHTML();
+  p.appendChild(dl);
+  LAST_DAY = new Date().toDateString();
 
   const radios = CAT.radios || [];
   if (radios.length) {
@@ -574,7 +660,7 @@ function reciterRow(rec) {
 }
 
 function stationRow(s) {
-  const row = el('div', 'row');
+  const row = el('div', 'row st');
   row.innerHTML = `<div class="av"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4"/><path d="M5 5a10 10 0 0 0 0 14M19 19a10 10 0 0 0 0-14"/></svg></div>
     <div class="tx"><b>${esc(s.name_ar)}</b><span>${esc(s.subtitle_ar)}</span></div>
     <span class="act"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>`;
@@ -736,7 +822,7 @@ function screenSettings() {
   const th = el('div', 'themes');
   THEMES.forEach((name, i) => {
     const b = el('button', Store.theme() === i ? 'on' : '');
-    b.innerHTML = `<i style="background:${['linear-gradient(135deg,#e3c07b,#1c1509)','linear-gradient(135deg,#6fd6c0,#0d1f1a)','linear-gradient(135deg,#fff,#e8e2d4)','linear-gradient(135deg,#f6efe1,#d9c8a6)'][i]}"></i><span>${name}</span>`;
+    b.innerHTML = `<i style="background:${['linear-gradient(135deg,#e3c07b,#1c1509)','linear-gradient(135deg,#6fd6c0,#0d1f1a)','linear-gradient(135deg,#fff,#e8e2d4)','linear-gradient(135deg,#f6efe1,#d9c8a6)','linear-gradient(135deg,#3a3a3a,#000)'][i]}"></i><span>${name}</span>`;
     b.addEventListener('click', () => setTheme(i));
     th.appendChild(b);
   });
@@ -748,8 +834,7 @@ function screenSettings() {
     <div class="item"><span>قائمة القراء</span><span class="v">${ar(CAT.reciters.length)}</span></div>
     <div class="item"><span>السرعة الحالية</span><span class="v">${ar(Store.speed())}×</span></div>
     <div class="item"><span>التلاوات</span><span class="v">mp3quran.net</span></div>
-    <div class="item"><span>الموقع</span><span class="v"><a href="https://maarifa.rweb.site" style="color:inherit">maarifa.rweb.site</a></span></div>
-    <div class="item"><span>جيت هاب</span><span class="v"><a href="https://github.com/3laa-aboshosha" style="color:inherit">3laa-aboshosha</a></span></div>`;
+    <div class="item"><span>الموقع</span><span class="v"><a class="site-logo" href="https://maarifa.rweb.site" target="_blank" rel="noopener" aria-label="موسوعة المعرفة"><img src="site-logo.png" alt="موسوعة المعرفة"></a></span></div>`;
   p.appendChild(set);
 
   const sec3 = el('div', 'sec'); sec3.innerHTML = '<h2>التطبيق على تليفونك</h2>'; p.appendChild(sec3);
@@ -1167,6 +1252,7 @@ function screenReel() {
 /* ---------------------------------------------------------------- boot */
 async function boot() {
   setupAudio();
+  setupMediaSession();
   try {
     await loadCatalog();
   } catch (e) {
@@ -1205,7 +1291,13 @@ async function boot() {
     render();
   });
   window.addEventListener('beforeunload', savePos);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) savePos(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { savePos(); return; }
+    if (LAST_DAY && LAST_DAY !== new Date().toDateString() && state.screen === 'home') render();
+  });
+  setInterval(() => {
+    if (LAST_DAY && LAST_DAY !== new Date().toDateString() && state.screen === 'home') render();
+  }, 60000);
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }

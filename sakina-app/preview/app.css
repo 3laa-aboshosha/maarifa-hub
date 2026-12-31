@@ -5,20 +5,30 @@
 :root{
   --bg:#120d07; --bg2:#0b0805; --card:#1c1509; --card2:#241b0d; --line:rgba(227,192,123,.18);
   --txt:#f4ead7; --dim:#b6a07a; --gold:#e3c07b; --gold2:#c79a4a; --on-gold:#241a08;
+  --radio:#7cc0f0; --radio2:#3d84bd; --on-radio:#04202f;
   --shadow:0 18px 40px rgba(0,0,0,.45); --radius:18px;
 }
 html[data-theme="1"]{
   --bg:#07120f; --bg2:#040c0a; --card:#0d1f1a; --card2:#112923; --line:rgba(111,214,192,.20);
   --txt:#e4f3ee; --dim:#8fb5aa; --gold:#6fd6c0; --gold2:#3fa893; --on-gold:#04201a;
+  --radio:#8fb0ff; --radio2:#4a6fd0; --on-radio:#0a1330;
 }
 html[data-theme="2"]{
   --bg:#ffffff; --bg2:#f4f2ec; --card:#f8f6f1; --card2:#efece4; --line:rgba(60,45,20,.14);
   --txt:#1c1710; --dim:#6e6353; --gold:#a9812f; --gold2:#8a6a2f; --on-gold:#fffdf7;
+  --radio:#1c6ea6; --radio2:#14527b; --on-radio:#ffffff;
   --shadow:0 14px 32px rgba(60,45,20,.12);
+}
+html[data-theme="4"]{
+  --bg:#000000; --bg2:#000000; --card:#0b0b0b; --card2:#141414; --line:rgba(227,192,123,.22);
+  --txt:#f6efdf; --dim:#a99b84; --gold:#e3c07b; --gold2:#c79a4a; --on-gold:#241a08;
+  --radio:#7cc0f0; --radio2:#3d84bd; --on-radio:#04202f;
+  --shadow:0 18px 40px rgba(0,0,0,.85); --radius:18px;
 }
 html[data-theme="3"]{
   --bg:#f6efe1; --bg2:#efe6d4; --card:#fffdf7; --card2:#f7f0e2; --line:rgba(90,70,35,.16);
   --txt:#2b2118; --dim:#6b5b45; --gold:#8a6a2f; --gold2:#6e5324; --on-gold:#fffdf7;
+  --radio:#1c6ea6; --radio2:#14527b; --on-radio:#ffffff;
   --shadow:0 14px 32px rgba(90,70,35,.14);
 }
 
@@ -163,8 +173,8 @@ h1,h2,h3{margin:0;font-weight:700}
 .set{display:flex;flex-direction:column;gap:8px}
 .set .item{display:flex;align-items:center;gap:10px;padding:12px 13px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px}
 .set .item .v{margin-inline-start:auto;color:var(--dim);font-size:12px}
-.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
-.themes button{border-radius:14px;border:1px solid var(--line);padding:8px 4px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card)}
+.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}
+.themes button{border-radius:14px;border:1px solid var(--line);padding:8px 2px;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card)}
 .themes button i{width:26px;height:26px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.15)}
 .themes button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 
@@ -282,3 +292,35 @@ h1,h2,h3{margin:0;font-weight:700}
 
 .hero .play.on{background:color-mix(in srgb,var(--gold) 20%,var(--card));color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
 .hero .play:disabled{opacity:.75;cursor:progress}
+
+/* ---------------------------------------------------------------- منع تحديد النص في الواجهة */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,option,[contenteditable="true"],.sel,.selectable{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* no browser tap highlight, no default focus ring; keyboard focus still visible */
+html,body,*{-webkit-tap-highlight-color:transparent;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+a,button,input,select,textarea,summary,[tabindex],.item,.tab,.chip{-webkit-tap-highlight-color:transparent;outline:none}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* ---------------------------------------------------------------- الراديو بلون مختلف عن التشغيل */
+.hero{background:linear-gradient(150deg,color-mix(in srgb,var(--radio) 22%,var(--card)) 0%,var(--card) 55%,var(--bg2) 100%)}
+.hero .live{color:var(--radio);background:color-mix(in srgb,var(--radio) 12%,transparent);border-color:color-mix(in srgb,var(--radio) 34%,transparent)}
+.hero .play{color:var(--on-radio);background:linear-gradient(180deg,var(--radio),var(--radio2));
+  box-shadow:0 8px 20px color-mix(in srgb,var(--radio) 26%,transparent)}
+.hero .play.on{color:var(--radio);background:color-mix(in srgb,var(--radio) 16%,var(--card));
+  border:1px solid color-mix(in srgb,var(--radio) 45%,transparent);box-shadow:none}
+.hero .play:disabled{opacity:.75;box-shadow:none}
+.hero .hchip.on{color:var(--on-radio);background:linear-gradient(180deg,var(--radio),var(--radio2))}
+.row.st .av{color:var(--on-radio);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--radio) 88%,#fff),var(--radio2))}
+
+/* ---------------------------------------------------------------- لوجو الموقع في الإعدادات */
+.set .item .site-logo{display:inline-flex;align-items:center}
+.set .item .site-logo img{height:30px;width:30px;border-radius:9px;display:block;box-shadow:0 4px 12px rgba(30,58,158,.28)}
+
+/* ---------------------------------------------------------------- سطر التاريخ */
+.dateline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;justify-content:center;
+  margin:0 0 10px;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);
+  font-size:12px;line-height:1.5;color:var(--dim)}
+.dateline .dl-h{color:var(--txt);font-weight:600}
+.dateline .dl-dot{opacity:.5}
