@@ -241,14 +241,81 @@ function setupMediaSession() {
   if (!('mediaSession' in navigator)) return;
   const ms = navigator.mediaSession;
   const act = (name, fn) => { try { ms.setActionHandler(name, fn); } catch (e) {} };
-  act('play', () => { const a = au(); a.play().catch(() => {}); });
-  act('pause', () => { au().pause(); });
-  act('stop', () => { au().pause(); });
-  act('previoustrack', () => { if (P.kind === 'surah') nextSurah(-1); });
-  act('nexttrack', () => { if (P.kind === 'surah') nextSurah(1); });
-  act('seekto', (d) => { const a = au(); if (d && typeof d.seekTime === 'number') a.currentTime = d.seekTime; });
-  act('seekbackward', (d) => { const a = au(); a.currentTime = Math.max(0, a.currentTime - ((d && d.seekOffset) || 10)); });
-  act('seekforward', (d) => { const a = au(); a.currentTime = Math.min(a.duration || 1e9, a.currentTime + ((d && d.seekOffset) || 10)); });
+  act('play', () => {
+    if (!P.rid && !P.station) return;
+    const a = au();
+    if (P.kind === 'station' && a.error) { reconnectStation(); return; }
+    a.play().then(() => syncMediaUI()).catch(() => { if (P.kind === 'station') reconnectStation(); });
+  });
+  act('pause', () => { au().pause(); syncMediaUI(); });
+  act('stop', () => { stopPlayback(); });
+  act('previoustrack', () => { if (P.kind === 'station') shiftStation(-1); else nextSurah(-1); });
+  act('nexttrack', () => { if (P.kind === 'station') shiftStation(1); else nextSurah(1); });
+  act('seekto', d => {
+    if (P.kind !== 'surah' || !d || typeof d.seekTime !== 'number') return;
+    const a = au(); a.currentTime = d.seekTime; syncMediaUI();
+  });
+  act('seekbackward', d => {
+    if (P.kind !== 'surah') return;
+    const a = au(); a.currentTime = Math.max(0, a.currentTime - ((d && d.seekOffset) || 10)); syncMediaUI();
+  });
+  act('seekforward', d => {
+    if (P.kind !== 'surah') return;
+    const a = au(); a.currentTime = Math.min(a.duration || 1e9, a.currentTime + ((d && d.seekOffset) || 10)); syncMediaUI();
+  });
+}
+
+/* إيقاف نهائي: بيقفل الصوت وبيشيل إشعار الوسائط من الشريط خلاص */
+const MS_ACTIONS = ['play', 'pause', 'stop', 'previoustrack', 'nexttrack', 'seekto', 'seekbackward', 'seekforward'];
+function stopPlayback(opts = {}) {
+  const a = au();
+  stopStationWatch();
+  try { a.pause(); } catch (e) {}
+  try { a.removeAttribute('src'); a.load(); } catch (e) {}
+  destroyHls();
+  P.playing = false; P.rid = null; P.surah = null; P.station = null; P.loadStation = null;
+  try {
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.playbackState = 'none';
+      navigator.mediaSession.metadata = null;
+      MS_ACTIONS.forEach(n => { try { navigator.mediaSession.setActionHandler(n, null); } catch (e) {} });
+    }
+  } catch (e) {}
+  const mini = $('#mini'); if (mini) mini.hidden = true;
+  const app = document.querySelector('.app'); if (app) app.classList.remove('has-mini');
+  const pl = $('#player');
+  const wasOpen = pl && !pl.hidden;
+  if (pl) pl.hidden = true;
+  syncPlayerChrome(false);
+  setDiscSpinning(false);
+  $('#pCur').textContent = '٠:٠٠'; $('#pDur').textContent = '٠:٠٠';
+  const sk = $('#pSeek'); if (sk) sk.value = '0';
+  renderHeroState(); renderNav(); renderMini();
+  if (state.screen === 'home' || state.screen === 'stations' || state.screen === 'library') render();
+  if (wasOpen) { try { if (history.state && history.state.p) history.back(); } catch (e) {} }
+  if (!opts.silent) toast('اتوقف التشغيل');
+}
+
+/* حالة الإشعار (أيقونة التشغيل/الإيقاف) تتبع المشغل الحقيقي في كل مرة */
+function syncMediaUI() {
+  updateMediaSession();
+  renderPlayIcon();
+  renderMini();
+  renderHeroState();
+}
+
+/* تبديل المحطة من أزرار الإشعار (التالي/السابق) */
+function shiftStation(dir) {
+  const list = CAT.radios || [];
+  if (!list.length) return;
+  let i = list.findIndex(r => r.id === P.station);
+  if (i < 0) i = 0;
+  const j = (i + dir + list.length) % list.length;
+  const st = list[j];
+  Store.setStation(st.id);
+  LIVE.tries = 0; LIVE.noted = false;
+  playStation(st.id, { open: false });
+  toast('المحطة: ' + st.name_ar);
 }
 
 function setupAudio() {
@@ -276,16 +343,29 @@ function setupAudio() {
     $('#pSeek').value = '0';
     a.playbackRate = Store.speed();
   });
-  a.addEventListener('play', () => { P.playing = true; setDiscSpinning(true); renderPlayIcon(); renderMini(); });
-  a.addEventListener('pause', () => { P.playing = false; setDiscSpinning(false); renderPlayIcon(); renderMini(); savePos(); });
+  a.addEventListener('play', () => {
+    P.playing = true; setDiscSpinning(true); renderPlayIcon(); renderMini();
+    setupMediaSession();
+    updateMediaSession();
+    if (P.kind === 'station') { LIVE.tries = 0; LIVE.lastT = a.currentTime; LIVE.last = Date.now(); startStationWatch(); }
+    else stopStationWatch();
+  });
+  a.addEventListener('pause', () => {
+    P.playing = false; setDiscSpinning(false); renderPlayIcon(); renderMini(); savePos();
+    updateMediaSession(); stopStationWatch();
+  });
   a.addEventListener('ended', () => {
     if (P.sleep.mode === 'surah') { clearSleep(true); toast('انتهت السورة — المؤقت خلص'); return; }
+    if (P.kind === 'station') { reconnectStation(); return; }
     if (P.kind === 'surah') nextSurah(1);
   });
   a.addEventListener('error', () => {
-    if (P.kind === 'surah') toast('مش قادر أشغّل «' + (SUWAR[P.surah - 1] || 'السورة') + '». جرّب تاني.');
-    else toast('المحطة مش بترد دلوقتي. جرّب محطة تانية.');
+    if (P.kind === 'surah') { toast('مش قادر أشغّل «' + (SUWAR[P.surah - 1] || 'السورة') + '». جرّب تاني.'); return; }
+    // البث المباشر بيروح ويتيجي — بنعيد الاتصال لوحده بدل ما يعلّق
+    reconnectStation();
   });
+  a.addEventListener('stalled', () => { if (P.kind === 'station') scheduleStallCheck(); });
+  a.addEventListener('waiting', () => { if (P.kind === 'station') scheduleStallCheck(); });
   $('#pSeek').addEventListener('input', e => {
     const a2 = au();
     if (!a2.duration || !isFinite(a2.duration)) return;
@@ -294,11 +374,7 @@ function setupAudio() {
   $('#pPlay').addEventListener('click', togglePlay);
   $('#miniPlay').addEventListener('click', e => { e.stopPropagation(); togglePlay(); });
   $('#miniOpen').addEventListener('click', () => openPlayer());
-  $('#miniClose').addEventListener('click', () => {
-    au().pause();
-    P.rid = null; P.surah = null; P.station = null;
-    $('#mini').hidden = true;
-  });
+  $('#miniClose').addEventListener('click', () => { stopPlayback(); });
   $('#pDown').addEventListener('click', () => {
     $('#player').hidden = true;
     syncPlayerChrome(false);
@@ -321,6 +397,9 @@ function setupAudio() {
     $('#pSpeed').textContent = ar(next) + '×';
     toast('السرعة ' + ar(next) + '×');
   });
+  $('#pStop').addEventListener('click', () => stopPlayback());
+  const stopChip = $('#pStopChip');
+  if (stopChip) stopChip.addEventListener('click', () => stopPlayback());
   $('#pSleep').addEventListener('click', openSleepSheet);
   $('#pShare').addEventListener('click', async () => {
     const { title, sub } = currentLabel();
@@ -408,6 +487,61 @@ function playStation(id, opts = {}) {
   a.play().then(() => { P.loadStation = null; renderPlayerMeta(); renderPlayIcon(); renderHeroState(); if (opts.open !== false) openPlayer(); }).catch(() => { P.loadStation = null; renderHeroState(); toast('المحطة مش بترد دلوقتي. جرّب محطة تانية.'); });
 }
 function destroyHls() { if (P.hls) { try { P.hls.destroy(); } catch (e) {} P.hls = null; } }
+
+/* ---------------------------------------------------------------- live station watch */
+/* البث المباشر بيروح ويتيجي (قفل الشاشة / النت / سيرفر المحطة) — بنراقبه وبنعيد الاتصال لوحده */
+const LIVE = { tries: 0, timer: null, last: 0, lastT: 0, noted: false, stall: null };
+
+function stationSrc() {
+  const st = (CAT.radios || []).find(x => x.id === P.station);
+  return st ? ((st.urls && st.urls[0]) || '') : '';
+}
+function stopStationWatch() {
+  if (LIVE.timer) { clearInterval(LIVE.timer); LIVE.timer = null; }
+  if (LIVE.stall) { clearTimeout(LIVE.stall); LIVE.stall = null; }
+}
+function startStationWatch() {
+  stopStationWatch();
+  const a = au();
+  LIVE.lastT = a.currentTime; LIVE.last = Date.now();
+  LIVE.timer = setInterval(() => {
+    if (P.kind !== 'station') { stopStationWatch(); return; }
+    const el = au();
+    if (el.paused || el.seeking) return;
+    if (el.currentTime !== LIVE.lastT) { LIVE.lastT = el.currentTime; LIVE.last = Date.now(); return; }
+    if (Date.now() - LIVE.last > 12000) reconnectStation();
+  }, 4000);
+}
+function scheduleStallCheck() {
+  if (LIVE.stall) clearTimeout(LIVE.stall);
+  LIVE.stall = setTimeout(() => {
+    LIVE.stall = null;
+    if (P.kind !== 'station') return;
+    const el = au();
+    if (!el.paused && el.readyState < 3) reconnectStation();
+  }, 7000);
+}
+function reconnectStation() {
+  if (P.kind !== 'station' || !P.station) return;
+  const a = au();
+  if (LIVE.tries >= 6) { toast('المحطة مش بترد. جرّب محطة تانية.'); return; }
+  LIVE.tries++;
+  if (!LIVE.noted) { LIVE.noted = true; toast('بنعيد الاتصال بالمحطة…'); }
+  const st = (CAT.radios || []).find(x => x.id === P.station);
+  if (st && st.type === 'hls') { playStation(st.id, { open: false }); return; }
+  const src = stationSrc();
+  if (!src) return;
+  destroyHls();
+  a.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + '_r=' + Date.now();
+  try { a.load(); } catch (e) {}
+  a.play().then(() => {
+    LIVE.tries = 0; LIVE.lastT = a.currentTime; LIVE.last = Date.now();
+    if (LIVE.noted) { LIVE.noted = false; toast('رجعت تعمل'); }
+    syncMediaUI();
+  }).catch(() => {
+    setTimeout(() => { if (P.kind === 'station' && !au().paused) reconnectStation(); }, Math.min(3000 * LIVE.tries, 20000));
+  });
+}
 
 /* ---------------------------------------------------------------- sleep timer */
 function openSleepSheet() {
@@ -1311,10 +1445,22 @@ async function boot() {
     render();
   });
   window.addEventListener('beforeunload', savePos);
+  // الرجوع للتطبيق: منوقفش الصوت، بس بنتأكد إن البث لسه شغال فعلاً
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { savePos(); return; }
     if (LAST_DAY && LAST_DAY !== new Date().toDateString() && state.screen === 'home') render();
+    if (P.kind === 'station') {
+      const a = au();
+      if (!a.paused && (a.readyState < 3 || a.error)) reconnectStation();
+      else syncMediaUI();
+    }
   });
+  window.addEventListener('pageshow', () => {
+    if (P.kind === 'station') { const a = au(); if (!a.paused && a.readyState < 3) reconnectStation(); }
+  });
+  document.addEventListener('resume', () => {
+    if (P.kind === 'station') { const a = au(); if (!a.paused && a.readyState < 3) reconnectStation(); }
+  }, true);
   setInterval(() => {
     if (LAST_DAY && LAST_DAY !== new Date().toDateString() && state.screen === 'home') render();
   }, 60000);
