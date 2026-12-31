@@ -1,5 +1,5 @@
 /* سكينة — بيحفظ هيكل الصفحة عشان تفتح من غير إنترنت. الصوت بيتجاب من الشبكة لحظة التشغيل. */
-const CACHE = 'sakina-v3-preview';
+const CACHE = 'sakina-v4-preview';
 const SHELL = ['./', './index.html', './app.css', './app.js', './photos.js', './quran.json.gz', './catalog.json', './manifest.webmanifest',
                './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png',
                './ReadexPro.ttf', './ArefRuqaa-Bold.ttf'];

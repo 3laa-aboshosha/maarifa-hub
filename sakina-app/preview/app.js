@@ -254,7 +254,10 @@ function setupAudio() {
     P.rid = null; P.surah = null; P.station = null;
     $('#mini').hidden = true;
   });
-  $('#pDown').addEventListener('click', () => { $('#player').hidden = true; });
+  $('#pDown').addEventListener('click', () => {
+    $('#player').hidden = true;
+    try { if (history.state && history.state.p) history.back(); } catch (e) {}
+  });
   $('#pPrev').addEventListener('click', () => nextSurah(-1));
   $('#pNext').addEventListener('click', () => nextSurah(1));
   $('#pFav').addEventListener('click', () => {
@@ -285,7 +288,11 @@ function setupAudio() {
 
 function openPlayer() {
   if (!P.rid && !P.station) return;
+  const wasHidden = $('#player').hidden;
   $('#player').hidden = false;
+  if (wasHidden) {
+    try { history.pushState({ s: state.screen, a: state.reciter == null ? null : state.reciter, p: 1 }, '', location.hash || '#' + state.screen); } catch (e) {}
+  }
   renderPlayerMeta();
   renderPlayIcon();
   if (P.kind === 'station') { $('#pCur').textContent = 'مباشر'; $('#pDur').textContent = '—'; }
@@ -503,8 +510,8 @@ function screenHome() {
       row.innerHTML = '';
       picked.forEach(rec => {
         const b = el('button', 'chip-rec');
+        b.dataset.rid = String(rec.id);
         b.innerHTML = avatarHTML(rec) + `<span>${esc(rec.name_ar)}</span>`;
-        b.addEventListener('click', () => go('surahs', rec.id));
         row.appendChild(b);
       });
     };
@@ -515,8 +522,15 @@ function screenHome() {
     inner.innerHTML += inner.innerHTML;      // نسخة تانية عشان اللفة تبقى سلسة
     row.appendChild(inner);
     const stop = () => { inner.style.animationPlayState = 'paused'; };
-    row.addEventListener('pointerdown', stop, { once: true });
-    row.addEventListener('mouseenter', stop, { once: true });
+    row.addEventListener('pointerdown', stop);
+    row.addEventListener('mouseenter', stop);
+    // التفويض على الشريط نفسه: المحتوى بيتكرر وبالتالي مستمعات العناصر بتضيع
+    row.addEventListener('click', (e) => {
+      const b = e.target.closest('.chip-rec');
+      if (!b || !b.dataset.rid) return;
+      const rec = picked.find(x => String(x.id) === b.dataset.rid);
+      if (rec) go('surahs', rec.id);
+    });
     p.appendChild(row);
   }
 
@@ -637,7 +651,7 @@ function screenSurahs() {
   const back = el('button', 'ic');
   back.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
   back.setAttribute('aria-label', 'رجوع');
-  back.addEventListener('click', () => go('reciters'));
+  back.addEventListener('click', () => { try { if (history.state && history.state.s === 'surahs') { history.back(); return; } } catch (e) {} go('reciters'); });
   p.appendChild(header({ back, title: rec.name_ar, sub: ar(rec.surah_count) + ' سورة · ' + (rec.surah_count >= 114 ? 'مصحف كامل' : 'مصحف جزئي') }));
 
   const list = surahList(rec);
@@ -1181,6 +1195,9 @@ async function boot() {
   window.addEventListener('popstate', (e) => {
     const st = e.state || {};
     const screen = st.s || 'home';
+    if (!$('#player').hidden && !st.p) $('#player').hidden = true;
+    const sameA = (st.a == null) ? (state.reciter == null) : (st.a === state.reciter);
+    if (screen === state.screen && sameA) return;
     state.screen = screen;
     if (screen === 'surahs') { state.reciter = st.a == null ? state.reciter : st.a; state.surahChunk = 60; }
     renderNav();
