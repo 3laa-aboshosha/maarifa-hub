@@ -33,7 +33,7 @@ html[data-theme="3"]{
 }
 
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;background:var(--bg)}
 body{
   background:var(--bg); color:var(--txt); font-family:'Readex Pro',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;
   -webkit-font-smoothing:antialiased; overscroll-behavior-y:none;
@@ -44,7 +44,8 @@ bdi{unicode-bidi:isolate}
 
 /* ---------------------------------------------------------------- shell */
 .app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:720px;margin:0 auto;
-  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--gold) 8%,var(--bg)) 0%,var(--bg) 60%)}
+  background-color:var(--bg);
+  background-image:radial-gradient(90% 24% at 50% 28%,color-mix(in srgb,var(--gold) 9%,transparent) 0%,transparent 72%)}
 .scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 .page{padding:14px 16px calc(104px + env(safe-area-inset-bottom))}
@@ -183,9 +184,18 @@ h1,h2,h3{margin:0;font-weight:700}
 .foot a{color:var(--dim);text-decoration:underline}
 
 /* ---------------------------------------------------------------- player */
-.player{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;gap:0;
-  padding:14px 20px calc(20px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto;
-  background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--gold) 16%,var(--bg)) 0%,var(--bg) 55%,var(--bg2) 100%)}
+.player{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:40;
+  display:flex;flex-direction:column;align-items:center;gap:0;
+  height:100vh;height:100dvh;min-height:100vh;min-height:100dvh;
+  padding:max(14px, env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
+  max-width:720px;margin:0 auto;
+  background-color:var(--bg);
+  background-image:radial-gradient(62% 30% at 50% 42%,color-mix(in srgb,var(--gold) 14%,transparent) 0%,transparent 70%);
+  overscroll-behavior:contain}
+/* لون الثيم يمتد تحت المنطقة الآمنة (home indicator) ومفيش أي حاجة من ورا المشغل */
+.player::before{content:'';position:fixed;left:0;right:0;bottom:0;top:0;
+  height:100vh;height:100dvh;background:var(--bg);z-index:-1;pointer-events:none}
+.player > *{position:relative;z-index:1}
 .player[hidden]{display:none}
 .p-top{width:100%;display:flex;align-items:center;gap:8px}
 .p-kind{flex:1;text-align:center;font-size:11.5px;color:var(--dim);letter-spacing:.02em}

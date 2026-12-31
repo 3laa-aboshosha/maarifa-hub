@@ -301,6 +301,7 @@ function setupAudio() {
   });
   $('#pDown').addEventListener('click', () => {
     $('#player').hidden = true;
+    syncPlayerChrome(false);
     try { if (history.state && history.state.p) history.back(); } catch (e) {}
   });
   $('#pPrev').addEventListener('click', () => nextSurah(-1));
@@ -335,6 +336,7 @@ function openPlayer() {
   if (!P.rid && !P.station) return;
   const wasHidden = $('#player').hidden;
   $('#player').hidden = false;
+  syncPlayerChrome(true);
   if (wasHidden) {
     try { history.pushState({ s: state.screen, a: state.reciter == null ? null : state.reciter, p: 1 }, '', location.hash || '#' + state.screen); } catch (e) {}
   }
@@ -853,6 +855,24 @@ function setTheme(i) {
   if (state.screen === 'settings') render();
 }
 
+/* ---------------------------------------------------------------- player chrome */
+/* شريط حالة الموبايل ياخد لون المشغل وهو مفتوح، ويرجع للون الصفحة لما يتقفل */
+const THEME_GOLD = ['#e3c07b', '#6fd6c0', '#a9812f', '#8a6a2f', '#e3c07b'];
+function mixHex(a, b, k) {
+  const h = x => { const v = (x || '').replace('#', ''); return [parseInt(v.slice(0, 2), 16) || 0, parseInt(v.slice(2, 4), 16) || 0, parseInt(v.slice(4, 6), 16) || 0]; };
+  const [r1, g1, b1] = h(a), [r2, g2, b2] = h(b);
+  const m = (x, y) => Math.round(x * k + y * (1 - k)).toString(16).padStart(2, '0');
+  return '#' + m(r1, r2) + m(g1, g2) + m(b1, b2);
+}
+function playerMetaColor(i) { return mixHex(THEME_GOLD[i] || THEME_GOLD[0], THEME_BG[i] || THEME_BG[0], 0.16); }
+function syncPlayerChrome(open) {
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (!m) return;
+  const i = Store.theme() | 0;
+  m.setAttribute('content', THEME_BG[i] || THEME_BG[0]);
+  document.documentElement.classList.toggle('in-player', !!open);
+}
+
 /* ---------------------------------------------------------------- install */
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
@@ -1281,7 +1301,7 @@ async function boot() {
   window.addEventListener('popstate', (e) => {
     const st = e.state || {};
     const screen = st.s || 'home';
-    if (!$('#player').hidden && !st.p) $('#player').hidden = true;
+    if (!$('#player').hidden && !st.p) { $('#player').hidden = true; syncPlayerChrome(false); }
     const sameA = (st.a == null) ? (state.reciter == null) : (st.a === state.reciter);
     if (screen === state.screen && sameA) return;
     state.screen = screen;
