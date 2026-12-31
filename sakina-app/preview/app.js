@@ -121,7 +121,21 @@ const P = {
   sleep: { mode: null, until: 0, timer: null },
   hls: null
 };
-const au = () => $('#au');
+/* عنصر الصوت: بيتشال من الصفحة عند الإيقاف النهائي وبيرجع جديد عند التشغيل (كروم بيمسح إشعار الوسائط لما العنصر يختفي) */
+function ensureAudio() {
+  let a = document.getElementById('au');
+  if (!a) {
+    a = document.createElement('audio');
+    a.id = 'au';
+    a.preload = 'auto';
+    a.setAttribute('playsinline', '');
+    document.body.appendChild(a);
+  }
+  if (!a.__wired) { a.__wired = true; wireAudio(a); }
+  P.audio = a;
+  return a;
+}
+const au = () => ensureAudio();
 
 function setDiscSpinning(on) {
   const d = $('#pDisc'), m = $('#miniDisc');
@@ -130,7 +144,7 @@ function setDiscSpinning(on) {
 }
 
 function savePos() {
-  const a = au();
+  const a = P.audio || document.getElementById('au');
   if (P.kind !== 'surah' || !P.rid || !P.surah || !a) return;
   if (!a.duration || !isFinite(a.duration)) return;
   Store.setLast({ r: P.rid, s: P.surah, pos: Math.floor(a.currentTime || 0), at: Date.now() });
@@ -268,12 +282,20 @@ function setupMediaSession() {
 /* إيقاف نهائي: بيقفل الصوت وبيشيل إشعار الوسائط من الشريط خلاص */
 const MS_ACTIONS = ['play', 'pause', 'stop', 'previoustrack', 'nexttrack', 'seekto', 'seekbackward', 'seekforward'];
 function stopPlayback(opts = {}) {
-  const a = au();
   stopStationWatch();
-  try { a.pause(); } catch (e) {}
-  try { a.removeAttribute('src'); a.load(); } catch (e) {}
-  destroyHls();
+  if (P.sleep && P.sleep.timer) clearSleep(true);
+  // الحالة الأول عشان مفيش أي مراقب يعيد التشغيل وهو شايف إن فيه محطة شغالة
   P.playing = false; P.rid = null; P.surah = null; P.station = null; P.loadStation = null;
+  // 1) وقف 2) فضي المصدر 3) شيل العنصر من الصفحة — كده كروم بيشيل الإشعار فوراً
+  const els = Array.prototype.slice.call(document.querySelectorAll('audio'));
+  if (P.audio && els.indexOf(P.audio) < 0) els.push(P.audio);
+  els.forEach(el => {
+    try { el.pause(); } catch (e) {}
+    try { el.removeAttribute('src'); el.src = ''; el.load(); } catch (e) {}
+    try { el.remove(); } catch (e) {}
+  });
+  P.audio = null;
+  destroyHls();
   try {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.playbackState = 'none';
@@ -318,9 +340,7 @@ function shiftStation(dir) {
   toast('المحطة: ' + st.name_ar);
 }
 
-function setupAudio() {
-  const a = au();
-  P.audio = a;
+function wireAudio(a) {
   a.addEventListener('timeupdate', () => {
     if (P.audio && 'mediaSession' in navigator && P.kind === 'surah') {
       try {
@@ -366,6 +386,10 @@ function setupAudio() {
   });
   a.addEventListener('stalled', () => { if (P.kind === 'station') scheduleStallCheck(); });
   a.addEventListener('waiting', () => { if (P.kind === 'station') scheduleStallCheck(); });
+}
+
+function setupAudio() {
+  ensureAudio();
   $('#pSeek').addEventListener('input', e => {
     const a2 = au();
     if (!a2.duration || !isFinite(a2.duration)) return;
@@ -560,7 +584,7 @@ function setSleep(mode) {
   if (mode === 'surah') { P.sleep = { mode: 'surah', until: 0, timer: null }; $('#pSleep').classList.add('on'); $('#pNote').hidden = false; $('#pNote').textContent = 'المؤقت: نهاية السورة'; toast('هيقف في نهاية السورة'); return; }
   const mins = Number(mode);
   P.sleep = { mode: mins, until: Date.now() + mins * 60000, timer: setTimeout(() => {
-    au().pause(); clearSleep(true); toast('المؤقت خلص — وقف التشغيل');
+    if (P.audio) P.audio.pause(); clearSleep(true); toast('المؤقت خلص — وقف التشغيل');
   }, mins * 60000) };
   $('#pSleep').classList.add('on');
   $('#pNote').hidden = false;
@@ -698,8 +722,7 @@ function screenHome() {
     }));
     hero.querySelector('#heroBtn').addEventListener('click', () => {
       const id = Store.station();
-      const a = au();
-      if (P.kind === 'station' && P.station === id && P.playing) { a.pause(); return; }
+      if (P.kind === 'station' && P.station === id && P.playing) { const a = P.audio; if (a) a.pause(); return; }
       playStation(id, { open: false });
     });
     p.appendChild(hero);
