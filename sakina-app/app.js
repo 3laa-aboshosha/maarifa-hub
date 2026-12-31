@@ -421,7 +421,6 @@ function setupAudio() {
     $('#pSpeed').textContent = ar(next) + '×';
     toast('السرعة ' + ar(next) + '×');
   });
-  $('#pStop').addEventListener('click', () => stopPlayback());
   const stopChip = $('#pStopChip');
   if (stopChip) stopChip.addEventListener('click', () => stopPlayback());
   $('#pSleep').addEventListener('click', openSleepSheet);
