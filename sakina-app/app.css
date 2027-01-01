@@ -94,6 +94,9 @@ h1,h2,h3{margin:0;font-weight:700}
 .hd .brand img{width:34px;height:34px;border-radius:10px}
 .hd .brand b{font-family:'Aref Ruqaa',serif;font-size:20px;line-height:1.5;display:inline-block;padding-top:3px}
 .hd .brand span{font-size:11px;color:var(--dim)}
+/* السطر الصغير تحت اللوجو: لون أغمق في الثيمات الفاتحة عشان يبان */
+html[data-theme="2"] .hd .brand span{color:#4a4034}
+html[data-theme="3"] .hd .brand span{color:#4a3d2b}
 .hd .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--txt)}
 .sec{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px}
 .sec h2{font-size:15px}
