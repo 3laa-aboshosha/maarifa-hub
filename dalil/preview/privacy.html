@@ -150,14 +150,38 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 .dlcard b{display:block;font-size:var(--fs-lead)}
 .dlcard small{color:var(--mut);font-size:var(--fs-sm)}
 .dlcard .btn{margin:0}
-.sfoot{margin:var(--s5) auto 0;padding-top:var(--s3);border-top:1px solid var(--line);color:var(--foot);font-size:var(--fs-sm);line-height:1.9;max-width:var(--max)}
+.sfoot{margin:var(--s5) auto 0;color:var(--foot);font-size:var(--fs-sm);line-height:1.9;max-width:var(--max)}
 .sfoot a{color:var(--foot-a)}
-.sfoot .fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin:0 0 var(--s3);text-align:start}
+.sfoot .frule{height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#c8932f 14%,#f0c877 50%,#c8932f 86%,transparent);opacity:.95;margin:0 0 var(--s4)}
+.sfoot .fbrand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.sfoot .fmono{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-weight:700;font-size:17px;box-shadow:0 0 0 3px rgba(37,99,235,.16);margin:0 0 var(--s1)}
+.sfoot .fwho small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--foot)}
+.sfoot .fwho b{display:block;font-size:16px;color:var(--ink);letter-spacing:.2px;line-height:1.7}
+.sfoot .fname{display:flex;align-items:center;justify-content:center;gap:10px;margin:var(--s2) 0 2px}
+.sfoot .fapp{width:46px;height:46px;border-radius:13px;display:block;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.sfoot .fbname{font-family:'TitleC',serif;font-weight:400;font-size:clamp(25px,7vw,34px);line-height:1.4;letter-spacing:.5px;color:#c8932f;background:linear-gradient(180deg,#fdf1d3 0%,#f2c46b 48%,#c8932f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+[data-theme="light"] .sfoot .fbname{background:linear-gradient(180deg,#b8871f 0%,#8d6410 55%,#6d4c09 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sfoot .ftag{margin:0;font-size:var(--fs-sm);color:var(--foot)}
+.sfoot .fsep{display:flex;align-items:center;gap:10px;margin:var(--s3) 0}
+.sfoot .fd{width:7px;height:7px;background:linear-gradient(135deg,#f0c877,#c8932f);transform:rotate(45deg);border-radius:1px;flex:none;display:block}
+.sfoot .fsep::before,.sfoot .fsep::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.sfoot .fvc{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:0 auto;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;background:var(--panel2);color:var(--mut);font-size:13px}
+.sfoot .fvc[hidden]{display:none}
+.sfoot .fvc b{color:var(--ink)}
+.sfoot .fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin:0 auto;max-width:760px;text-align:start}
 .sfoot h5{margin:0 0 var(--s1);font-size:var(--fs-sm);color:var(--ink);font-weight:700}
 .sfoot .fcols a{display:block;padding:3px 0;font-size:var(--fs-sm)}
-.sfoot .legal{border-top:1px solid var(--line);padding-top:var(--s2);max-width:70ch}
+.sfoot .legal{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:var(--s3);margin:0}
 .sfoot .legal p{font-size:var(--fs-sm);line-height:1.8;margin:0 0 var(--s1)}
-.sfoot .copyright{margin:var(--s2) 0 0;font-size:var(--fs-sm);color:var(--foot)}
+.sfoot .legal p:last-child{margin:0}
+.sfoot .fkh{margin:var(--s2) 0 0;font-family:'AmiriFooter',serif;font-size:clamp(11px,3.6vw,14px);line-height:1.9;color:var(--foot);text-align:center}
+.sfoot .copyright{margin:var(--s1) 0 0;font-size:var(--fs-sm);color:var(--foot);text-align:center}
+.sfoot .copyright div{margin:2px 0}
+[data-theme="light"] .sfoot .frule{background:linear-gradient(90deg,transparent,#b8871f 14%,#d9a83f 50%,#b8871f 86%,transparent)}
+[data-theme="light"] .sfoot .fd{background:linear-gradient(135deg,#c8952a,#8d6410)}
+[data-theme="dark"] .sfoot .legal p{color:#9fb2d6}
+[data-theme="dark"] .sfoot .copyright{color:#8ea0c6}
+
 .form{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s3);max-width:680px;margin:var(--s2) 0 0}
 .form label{display:block;margin:0 0 var(--s2);font-size:var(--fs-base);color:var(--body-ink)}
 .form label span{color:var(--bad-ink)}
@@ -170,6 +194,10 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 @media(max-width:1023px){.cards,.rows,.grid,.govstrip,.specgrid,.svcgrid{grid-template-columns:repeat(2,1fr)}
 .svcgrid>:last-child:nth-child(odd),.govstrip>:last-child:nth-child(odd){grid-column:1 / -1}}
 @media(max-width:639px){.sfoot .fcols{grid-template-columns:1fr 1fr}
+.sfoot .fcols>:last-child{grid-column:1/-1}
+.sfoot .fapp{width:40px;height:40px;border-radius:11px}
+.sfoot .fmono{width:48px;height:48px;font-size:15px}
+.sfoot .legal{padding:var(--s2)}
 .wrap{padding:0 var(--s2) var(--s4)}
 .cards,.rows,.grid,.govstrip,.specgrid,.svcgrid{grid-template-columns:1fr}
 .hero{padding:var(--s3) var(--s2)}
@@ -201,17 +229,29 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 <p>لو انت طبيب أو صاحب مركز وعايز تعدّل بياناتك أو تشيلها من الدليل، كلمنا وهنراجع الطلب وننفذه. مش بنعرض أي بيانات مش موجودة في مصادرنا، ومفيش عندنا إعلانات مدفوعة بتغيّر ترتيب النتايج.</p>
 <h2>التواصل</h2>
 <p>لأي طلب تعديل أو حذف أو استفسار، راسلنا على صفحتنا على فيسبوك.</p><footer class="sfoot">
+<div class="frule"></div>
+<div class="fbrand">
+<span class="fmono">AA</span>
+<div class="fwho"><small>Curated &amp; created by</small><b dir="ltr">Alaa Aboshosha</b></div>
+<div class="fname"><img class="fapp" src="/assets/2-appicon512.png" width="46" height="46" alt="" decoding="async"><b class="fbname">موسوعة المعرفة</b></div>
+<p class="ftag">شروحات تقنية وحماية بالعربي</p>
+</div>
+<div class="fsep" aria-hidden="true"><i class="fd"></i></div>
+<div class="fvc" id="fvc" hidden aria-label="عدد الزوار"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>عدد الزوار</span><b id="fvcn"></b></div>
+<div class="fsep" aria-hidden="true"><i class="fd"></i></div>
 <div class="fcols">
 <div><h5>الدليل</h5><a href="https://maarifa.rweb.site/dalil/preview/">الرئيسية</a><a href="https://maarifa.rweb.site/dalil/preview/g/qena/">قنا</a><a href="https://maarifa.rweb.site/dalil/preview/g/sohag/">سوهاج</a><a href="https://maarifa.rweb.site/dalil/preview/g/asyout/">أسيوط</a></div>
 <div><h5>الصفحات</h5><a href="https://maarifa.rweb.site/dalil/preview/register.html">سجل عيادتك</a><a href="https://maarifa.rweb.site/dalil/preview/free-check.html">طلب كشف مجاني</a><a href="https://maarifa.rweb.site/dalil/preview/insurance.html">حجز التأمين الصحي</a><a href="/doctors-app/">تطبيق دليل الأطباء</a></div>
 <div><h5>تواصل</h5><a href="https://www.facebook.com/Alaa.AbOshOsha12" rel="noopener" target="_blank">فيسبوك</a><a href="https://maarifa.rweb.site/dalil/preview/privacy.html">سياسة الخصوصية</a><a href="https://maarifa.rweb.site/dalil/preview/terms.html">شروط الاستخدام</a><a href="/">موسوعة المعرفة</a></div>
 </div>
+<div class="fsep" aria-hidden="true"><i class="fd"></i></div>
 <div class="legal">
 <p>البيانات متجمّعة من مصادر عامة منشورة، وآخر تحديث لها: 1 يناير 2027. الأرقام اللي جنبها «متأكد من أكتر من مصدر» اتطابقت من أكتر من مصدر، وغيرها مكتوب جنبه حالته. المواعيد والأرقام ممكن تتغير؛ كلم المكان قبل ما تروح.</p>
 <p>الصفحة دليل معلومات للوصول للعنوان والرقم، ومش بديل عن استشارة طبيب. لو لقيت معلومة غلط، ابعتلنا تصحيح.</p>
 </div>
-<div class="copyright">© 2027 موسوعة المعرفة — دليل الأطباء</div>
-</footer>
+<p class="fkh">أُنشئ هذا الموقع لنفع الناس، دون إعلانات ودون مقابل.</p>
+<div class="copyright"><div>إعداد وتطوير: مهندس علاء أبوشوشة</div><div>© 2027 موسوعة المعرفة — دليل الأطباء</div></div>
+</footer><script>(function(){var v=document.getElementById('fvc'),n=document.getElementById('fvcn');if(!v||!n)return;fetch("https://alaa-maarif.goatcounter.com/counter/TOTAL.json").then(function(r){return r.ok?r.json():Promise.reject();}).then(function(j){var x=parseInt(String(j.count).replace(/[^0-9]/g,""),10);if(isNaN(x))return;n.textContent=x.toLocaleString("ar-EG");v.hidden=false;}).catch(function(){});})();</script>
 </div>
 <script>(function(){var b=document.getElementById('themebtn');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);try{localStorage.setItem('dalil.theme',n);}catch(e){}});})();</script>
 </body>
