@@ -138,13 +138,13 @@
   <script>
   /* شريط الحالة/اللون العلوي بيتبع الثيم المختار بدل ما يفضل ثابت. */
   (function () {
-    var SEED = {green:['#0E8F83','#0B3A34'], blue:['#1D4ED8','#12266B'], violet:['#7C3AED','#3B1D75'],
-                amber:['#B45309','#5A2A04'], rose:['#BE123C','#5E0920'], slate:['#334155','#1A2233']};
+    /* لون الثيم نفسه — نفس تدرّج الهيدر في التطبيق، في الوضعين النهاري والليلي */
+    var SEED = {green:'#0E8F83', blue:'#1D4ED8', violet:'#7C3AED', amber:'#B45309', rose:'#BE123C', slate:'#334155'};
     function raw(k){ try { var v = localStorage.getItem('flutter.' + k); if(!v) return null; v = v.replace(/^"|"$/g,''); return v; } catch(e){ return null; } }
     function dark(){ var m = raw('theme.mode'); if (m === 'dark') return true; if (m === 'light') return false; return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
     function apply(){
-      var id = raw('theme.id') || 'green'; var pair = SEED[id] || SEED.green;
-      var c = dark() ? pair[1] : pair[0];
+      var id = raw('theme.id') || 'green'; var c = SEED[id] || SEED.green;
+      document.documentElement.setAttribute('data-theme-mode', dark() ? 'dark' : 'light');
       var ms = document.querySelectorAll('meta[name="theme-color"]');
       if (!ms.length) { var m = document.createElement('meta'); m.setAttribute('name','theme-color'); document.head.appendChild(m); ms = [m]; }
       for (var i=0;i<ms.length;i++) ms[i].setAttribute('content', c);
