@@ -1,0 +1,42 @@
+{
+ "removed_on": "2027-01-01",
+ "reason": "طلب المالك: شيل الأقصر من كله",
+ "governorate": "الأقصر",
+ "cities": [
+  "إسنا"
+ ],
+ "from_version": 19,
+ "entries": [
+  {
+   "city": "إسنا",
+   "name": "د. أحمد محمود مسعود",
+   "specialties": [
+    "باطنة"
+   ],
+   "kind": "doctor",
+   "clinics": [
+    {
+     "address": "إسنا، خلف مستشفى الرمد القديمة، بجوار صيدلية",
+     "phones": [
+      {
+       "number": "01149885368",
+       "callable": true,
+       "flags": [],
+       "sources": [
+        "ehgez-doctorak.com"
+       ],
+       "status": "confirmed"
+      }
+     ],
+     "noaddr": false
+    }
+   ],
+   "tier": "guide",
+   "id": 4633,
+   "phone_status": "confirmed",
+   "source": "ehgez-doctorak.com",
+   "source_url": "https://ehgez-doctorak.com/doctor.php?id=948",
+   "added_note": "2027-01-01: مضاف مع إضافة محافظة الأقصر ومدينة إسنا — متأكد من ehgez-doctorak (نفس الاسم والتخصص والرقم والعنوان، ومكتوب المحافظة الأقصر)."
+  }
+ ]
+}

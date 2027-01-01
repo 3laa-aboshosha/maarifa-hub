@@ -460,7 +460,7 @@ def fburl(u):
     if u.lower().startswith("facebook.com/"):
         u = "https://www." + u
     return urllib.parse.quote(u, safe=":/?#[]@!$&'()*+,;=%~")
-GOV_SLUG = {"قنا": "qena", "سوهاج": "sohag", "أسيوط": "asyout", "الأقصر": "luxor"}
+GOV_SLUG = {"قنا": "qena", "سوهاج": "sohag", "أسيوط": "asyout"}
 
 
 def header():
