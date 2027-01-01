@@ -6318,7 +6318,7 @@
    "name_ar": "إذاعة القرآن من مكة",
    "subtitle_ar": "الحرم المكي · بث مباشر",
    "urls": [
-    "https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8"
+    "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-mp4a_145600_ara=3.m3u8"
    ],
    "type": "hls"
   },
@@ -6327,7 +6327,7 @@
    "name_ar": "إذاعة القرآن من المدينة",
    "subtitle_ar": "المسجد النبوي · بث مباشر",
    "urls": [
-    "https://cdn-globecast.akamaized.net/live/eds/saudi_quran/hls_roku/saudi_quran-mp4a_145600_ara=3.m3u8"
+    "https://cdn-globecast.akamaized.net/live/eds/saudi_sunnah/hls_roku/saudi_sunnah-mp4a_145600_ara=3.m3u8"
    ],
    "type": "hls"
   }
