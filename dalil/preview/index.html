@@ -15,6 +15,7 @@
 <meta name="theme-color" content="#050a18">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "دليل موسوعة المعرفة الطبي", "url": "https://maarifa.rweb.site/dalil/preview/", "inLanguage": "ar", "potentialAction": {"@type": "SearchAction", "target": "https://maarifa.rweb.site/dalil/preview/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script><script>
 (function(){
+ function init(){
  var q=document.getElementById('q'),res=document.getElementById('res'),go=document.getElementById('go'),data=null,loading=false;
  function load(){if(data||loading)return;loading=true;fetch('search.json').then(function(r){return r.json();}).then(function(j){data=j;run();}).catch(function(){loading=false;});}
  function run(){
@@ -27,6 +28,8 @@
  }
  q.addEventListener('focus',load);q.addEventListener('input',function(){load();run();});
  go.addEventListener('click',function(){load();run();});
+ }
+ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
 })();
 </script>
 <script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){t=localStorage.getItem('dalil.theme');}if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
