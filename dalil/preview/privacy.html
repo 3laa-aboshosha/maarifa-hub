@@ -171,6 +171,8 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 .sfoot .fcols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin:0 auto;max-width:760px;text-align:start}
 .sfoot h5{margin:0 0 var(--s1);font-size:var(--fs-sm);color:var(--ink);font-weight:700}
 .sfoot .fcols a{display:block;padding:3px 0;font-size:var(--fs-sm)}
+.sfoot .fcols a.fbf{display:inline-flex;align-items:center;gap:6px}
+.sfoot .fcols a.fbf svg{flex:none;opacity:.9;vertical-align:-2px}
 .sfoot .legal{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:var(--s3);margin:0}
 .sfoot .legal p{font-size:var(--fs-sm);line-height:1.8;margin:0 0 var(--s1)}
 .sfoot .legal p:last-child{margin:0}
@@ -224,6 +226,13 @@ animation:gshine 7s linear infinite}
 background-size:240% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
 -webkit-text-stroke:.4px rgba(109,76,9,.4);filter:drop-shadow(0 1px 4px rgba(109,76,9,.16))}
 @keyframes gshine{0%{background-position:0% 50%}100%{background-position:240% 50%}}
+.sfoot .fcols h5{font-family:'CairoBlack','TitleC',serif;font-weight:900;font-size:17px;line-height:1.7;margin:0 0 var(--s1);color:#c8932f;
+background:linear-gradient(100deg,#f2c46b 0%,#fdf1d3 16%,#f2c46b 32%,#c8932f 48%,#f2c46b 64%,#fdf1d3 80%,#f2c46b 100%);
+background-size:240% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+animation:gshine 7s linear infinite}
+[data-theme="light"] .sfoot .fcols h5{background:linear-gradient(100deg,#a87a1c 0%,#d9a83f 16%,#b8871f 30%,#8d6410 46%,#b8871f 62%,#d9a83f 78%,#a87a1c 90%,#8d6410 100%);
+background-size:240% 100%;background-position:0% 50%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+@media(prefers-reduced-motion:reduce){.sfoot .fcols h5{animation:none}}
 @media(prefers-reduced-motion:reduce){h1.gtitle{animation:none}}
 .search #go{background:linear-gradient(100deg,#f2c46b 0%,#f7dc9e 18%,#f2c46b 34%,#e3b95f 50%,#f2c46b 66%,#f7dc9e 82%,#f2c46b 100%);
 background-size:260% 100%;background-position:0% 50%;color:#241804;border-color:transparent;font-weight:800;
@@ -234,33 +243,38 @@ background-size:260% 100%;background-position:0% 50%;color:#2a1c00}
 @keyframes gshinebtn{0%{background-position:0% 50%}100%{background-position:260% 50%}}
 @media(prefers-reduced-motion:reduce){.search #go{animation:none}}
 </style><script>(function(){
+function tw(h){var r=document.createRange();r.selectNodeContents(h);var b=r.getBoundingClientRect();return b.width;}
 function fit(){
- var hs=document.querySelectorAll('h1.gtitle'),i,h,avail,base,lo,hi,mid,best,txt,ls;
+ var hs=document.querySelectorAll('h1.gtitle'),i,h,avail,base,lo,hi,mid,best,pad=4;
  for(i=0;i<hs.length;i++){
   h=hs[i];
   h.style.fontSize='';h.style.letterSpacing='';h.style.whiteSpace='';
-  avail=h.clientWidth;base=parseFloat(getComputedStyle(h).fontSize);
-  if(!avail||!base)continue;
+  avail=Math.round(h.getBoundingClientRect().width);
+  base=parseFloat(getComputedStyle(h).fontSize);
+  if(!avail||!base||avail<80){continue;}
   h.style.whiteSpace='nowrap';
-  txt=h.scrollWidth;
-  if(txt<=avail+0.5){h.style.whiteSpace='';continue;}
+  if(tw(h)<=avail-pad){continue;}
   lo=16;hi=base;best=0;
-  while(hi-lo>0.4){
+  while(hi-lo>0.2){
    mid=(lo+hi)/2;h.style.fontSize=mid+'px';
-   if(h.scrollWidth<=avail+0.5){best=mid;lo=mid;}else{hi=mid;}
+   if(tw(h)<=avail-pad){best=mid;lo=mid;}else{hi=mid;}
   }
-  if(best){h.style.fontSize=best.toFixed(1)+'px';h.style.whiteSpace='';}
-  else{
-   h.style.fontSize='16px';h.style.letterSpacing='-.3px';
-   if(h.scrollWidth<=avail+0.5){h.style.whiteSpace='';}
-   else{h.style.whiteSpace='';h.style.letterSpacing='';}
-  }
+  if(best){h.style.fontSize=(best-0.1).toFixed(1)+'px';continue;}
+  h.style.fontSize='16px';h.style.letterSpacing='-.3px';
+  if(tw(h)>avail-pad){h.style.whiteSpace='';h.style.letterSpacing='';}
  }
 }
-function go(){fit();}
+function go(){try{fit();}catch(e){}}
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);}
-var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,150);});
+if(document.fonts){
+ if(document.fonts.load){try{document.fonts.load('900 24px CairoBlack').then(go).catch(go);}catch(e){}}
+ if(document.fonts.ready){document.fonts.ready.then(go).catch(go);}
+}
+window.addEventListener('load',go);
+setTimeout(go,250);setTimeout(go,900);setTimeout(go,2200);
+var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,120);});
+window.addEventListener('orientationchange',function(){setTimeout(go,300);});
+document.addEventListener('visibilitychange',function(){if(!document.hidden){go();}});
 })();</script>
 </head>
 <body>
@@ -293,7 +307,7 @@ var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(g
 <div class="fcols">
 <div><h5>الدليل</h5><a href="https://maarifa.rweb.site/dalil/preview/">الرئيسية</a><a href="https://maarifa.rweb.site/dalil/preview/g/qena/">قنا</a><a href="https://maarifa.rweb.site/dalil/preview/g/sohag/">سوهاج</a><a href="https://maarifa.rweb.site/dalil/preview/g/asyout/">أسيوط</a></div>
 <div><h5>الصفحات</h5><a href="https://maarifa.rweb.site/dalil/preview/register.html">سجل عيادتك</a><a href="https://maarifa.rweb.site/dalil/preview/free-check.html">طلب كشف مجاني</a><a href="https://maarifa.rweb.site/dalil/preview/insurance.html">حجز التأمين الصحي</a><a href="/doctors-app/">تطبيق دليل الأطباء</a></div>
-<div><h5>تواصل</h5><a href="https://www.facebook.com/Alaa.AbOshOsha12" rel="noopener" target="_blank">فيسبوك</a><a href="https://maarifa.rweb.site/dalil/preview/privacy.html">سياسة الخصوصية</a><a href="https://maarifa.rweb.site/dalil/preview/terms.html">شروط الاستخدام</a><a href="/">موسوعة المعرفة</a></div>
+<div><h5>تواصل معانا</h5><a class="fbf" href="https://www.facebook.com/Alaa.AbOshOsha12" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>فيسبوك</a><a href="https://maarifa.rweb.site/dalil/preview/privacy.html">سياسة الخصوصية</a><a href="https://maarifa.rweb.site/dalil/preview/terms.html">شروط الاستخدام</a><a href="/">موسوعة المعرفة</a></div>
 </div>
 <div class="fsep" aria-hidden="true"><i class="fd"></i></div>
 <div class="legal">
