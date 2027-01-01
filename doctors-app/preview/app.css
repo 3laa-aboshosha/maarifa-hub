@@ -108,6 +108,7 @@ select.sel.on{border-color:var(--teal);color:var(--teal);font-weight:700}
 .pill.teal{color:var(--teal);border-color:rgba(15,107,98,.35)}
 .pill.gold{color:#7a5a12;border-color:rgba(217,168,58,.5);background:rgba(217,168,58,.14)}
 html[data-theme="dark"] .pill.gold{color:var(--gold)}
+html[data-theme="dark"] .pill.teal{color:#6fe0cf;border-color:rgba(111,224,207,.4)}
 .doc .acts{display:flex;flex-direction:column;gap:6px;align-items:center}
 .star{
   border:1px solid var(--line);background:var(--card2);border-radius:11px;width:36px;height:36px;

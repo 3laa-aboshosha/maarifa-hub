@@ -51,11 +51,25 @@ function waNumber(raw) {
   if (d.length === 10 && d.startsWith('1')) return '20' + d;
   return d;
 }
+const initial = name => {
+  let t = String(name || '').trim()
+    .replace(/^[\-–—\s]+/, '')
+    .replace(/^(أ\.?\s*د\.?|د\.?|الدكتور|دكتور|أ\.|م\.|الاستشاري)\s*/u, '')
+    .replace(/^[\-–—\s]+/, '')
+    .trim();
+  return t.charAt(0) || '؟';
+};
 const firstPhone = e => {
   for (const c of e.clinics || []) for (const p of c.phones || []) if (p && p.number) return p;
   return null;
 };
 const hasHours = e => !!(e.hours || e.hours_source_value);
+const MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function prettyDate(iso) {
+  const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return iso || '';
+  return `${ar(Number(m[3]))} ${MONTHS[Number(m[2]) - 1] || ''} ${ar(m[1])}`;
+}
 const ratingOf = e => (typeof e.rating === 'number' ? e.rating : (e.rating && typeof e.rating === 'object' ? Number(e.rating.value) || 0 : 0));
 
 /* ------------------------------------------------------------------ theme */
@@ -162,12 +176,12 @@ function renderList(view) {
       <select class="sel" id="citySel" aria-label="المدينة"></select>
       <select class="sel" id="specSel" aria-label="التخصص"></select>
       <select class="sel" id="kindSel" aria-label="النوع">
-        <option value="">الكل (دكاترة ومراكز)</option>
-        <option value="doctor">دكاترة بس</option>
-        <option value="center">مراكز ومعامل بس</option>
+        <option value="">الكل</option>
+        <option value="doctor">دكاترة</option>
+        <option value="center">مراكز ومعامل</option>
       </select>
       <select class="sel" id="sortSel" aria-label="الترتيب">
-        ${Object.entries(SORT_AR).map(([k, v]) => `<option value="${k}"${k === S.sort ? ' selected' : ''}>ترتيب: ${v}</option>`).join('')}
+        ${Object.entries(SORT_AR).map(([k, v]) => `<option value="${k}"${k === S.sort ? ' selected' : ''}>${v}</option>`).join('')}
       </select>
       <button class="sel${S.onlyHours ? ' on' : ''}" id="hoursChip" type="button">عندها مواعيد</button>
     </div>`);
@@ -176,7 +190,7 @@ function renderList(view) {
   $('#citySel').value = S.city; $('#specSel').value = S.spec; $('#kindSel').value = S.kind;
 
   const rows = filtered();
-  const line = el('div', 'result-line', `<span>${ar(rows.length)} نتيجة</span><span>${S.updated ? 'البيانات: ' + esc(S.updated) : ''}</span>`);
+  const line = el('div', 'result-line', `<span>${ar(rows.length)} نتيجة</span><span>${S.updated ? 'البيانات: ' + esc(prettyDate(S.updated)) : ''}</span>`);
   view.appendChild(line);
 
   const list = el('div', 'list');
@@ -207,7 +221,7 @@ function docCard(e) {
   const specs = (e.specialties || []).slice(0, 2).map(s => `<span class="pill teal">${esc(s)}</span>`).join(' ');
   const rating = ratingOf(e);
   const card = el('article', 'doc', `
-    <div class="av">${esc(String(e.name || '؟').replace(/^(دكتور|د\.|الدكتور)\s*/, '').trim().charAt(0) || '؟')}</div>
+    <div class="av">${esc(initial(e.name))}</div>
     <div class="body">
       <h3 class="name">${esc(e.name)}</h3>
       <div class="meta">
@@ -339,7 +353,9 @@ function renderSos(view) {
 function wire() {
   $$('.tab').forEach(t => t.onclick = () => {
     $$('.tab').forEach(x => x.classList.toggle('on', x === t));
-    S.tab = t.dataset.tab; S.shown = PAGE; render();
+    S.tab = t.dataset.tab; S.shown = PAGE;
+    document.querySelector('.search').style.display = S.tab === 'sos' ? 'none' : '';
+    render();
     window.scrollTo({ top: 0 });
   });
   $('#themeBtn').onclick = cycleTheme;
@@ -366,6 +382,7 @@ async function boot() {
     $('#view').innerHTML = `<div class="empty">مش قادر أحمّل بيانات الدليل.<br><span style="font-size:12px">${esc(err.message)}</span></div>`;
     return;
   }
+  document.querySelector('.search').style.display = S.tab === 'sos' ? 'none' : '';
   render();
 }
 boot();
