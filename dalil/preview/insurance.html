@@ -198,6 +198,10 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 .okbox{margin:var(--s2) 0 0;background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:var(--r);padding:var(--s2);font-size:var(--fs-base);color:var(--ok-ink)}
 .okbox p{margin:4px 0;color:var(--body-ink);font-size:var(--fs-sm)}
 .okbox ul{margin:var(--s1) 0 0;padding:0 18px 0 0;color:var(--body-ink);font-size:var(--fs-sm)}
+.okbox.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-ink)}
+.okbox.bad p{color:var(--bad-ink)}
+.okbox.bad a{color:var(--bad-ink);text-decoration:underline}
+.btn[disabled]{opacity:.75;cursor:progress}
 @media(max-width:1023px){.cards,.rows,.grid,.govstrip,.specgrid,.svcgrid{grid-template-columns:repeat(2,1fr)}
 .svcgrid>:last-child:nth-child(odd),.govstrip>:last-child:nth-child(odd){grid-column:1 / -1}}
 @media(min-width:640px){.sfoot .legal{max-width:72ch;margin-inline:auto}}
@@ -301,14 +305,28 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){go(
 </form>
 <script>
 (function(){
- var f=document.getElementById('req'),ok=document.getElementById('ok'),K='dalil.req.ins';
- function render(){var a=[];try{a=JSON.parse(localStorage.getItem(K)||'[]');}catch(e){}
-  if(!a.length){ok.hidden=true;return;}
-  ok.hidden=false;ok.innerHTML='<b>وصلنا طلبك — شكرًا.</b><p>هنكلمك على الرقم اللي كتبته.</p><ul>'+a.map(function(r){return '<li>'+r.name+' — '+(r.spec||'')+(r.city?' · '+r.city:'')+' <small>('+r.at+')</small></li>';}).join('')+'</ul>';}
- f.addEventListener('submit',function(ev){ev.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
-  d.at=new Date().toLocaleDateString('ar-EG');var a=[];try{a=JSON.parse(localStorage.getItem(K)||'[]');}catch(e){}
-  a.unshift(d);localStorage.setItem(K,JSON.stringify(a.slice(0,20)));f.reset();render();ok.scrollIntoView({behavior:'smooth',block:'center'});});
- render();})();
+ var EP='https://script.google.com/macros/s/AKfycbxGzxFFSVS6nrgLhizegIlLVhICzs6f1msZKHM5iNa3L2WkLEcsgk2A1JKOUJbcsmiQvA/exec';
+ var WA='https://wa.me/201013651365';
+ var f=document.getElementById('req'),ok=document.getElementById('ok'),btn=f.querySelector('button[type=submit]');
+ var busy=false,label=btn.textContent;
+ function show(html,cls){ok.hidden=false;ok.className='okbox'+(cls?' '+cls:'');ok.innerHTML=html;ok.scrollIntoView({behavior:'smooth',block:'center'});}
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  if(busy){return;}
+  var d={form:'insurance'};
+  new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
+  busy=true;btn.disabled=true;btn.textContent='بيتبعت…';
+  fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+   .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
+   .then(function(j){
+     if(!j||j.ok!==true){throw new Error('bad');}
+     try{var a=JSON.parse(localStorage.getItem('dalil.requests')||'[]');a.unshift(d);localStorage.setItem('dalil.requests',JSON.stringify(a.slice(0,20)));}catch(e){}
+     f.reset();show('<b>وصلنا طلب حجز التأمين — شكرًا.</b><p>هنراجع الطلب ونتواصل معاك على الرقم اللي كتبته.</p>');
+   })
+   .catch(function(){show('<b>الطلب مابعتش للأسف.</b><p>اتأكد من النت وجرّب تاني، أو ابعتلنا على واتساب من <a href="'+WA+'" target="_blank" rel="noopener">الرابط ده</a>.</p>','bad');})
+   .then(function(){busy=false;btn.disabled=false;btn.textContent=label;});
+ });
+})();
 </script><footer class="sfoot">
 <div class="frule"></div>
 <div class="fbrand">

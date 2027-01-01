@@ -421,6 +421,10 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 .okbox{margin:var(--s2) 0 0;background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:var(--r);padding:var(--s2);font-size:var(--fs-base);color:var(--ok-ink)}
 .okbox p{margin:4px 0;color:var(--body-ink);font-size:var(--fs-sm)}
 .okbox ul{margin:var(--s1) 0 0;padding:0 18px 0 0;color:var(--body-ink);font-size:var(--fs-sm)}
+.okbox.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad-ink)}
+.okbox.bad p{color:var(--bad-ink)}
+.okbox.bad a{color:var(--bad-ink);text-decoration:underline}
+.btn[disabled]{opacity:.75;cursor:progress}
 @media(max-width:1023px){.cards,.rows,.grid,.govstrip,.specgrid,.svcgrid{grid-template-columns:repeat(2,1fr)}
 .svcgrid>:last-child:nth-child(odd),.govstrip>:last-child:nth-child(odd){grid-column:1 / -1}}
 @media(min-width:640px){.sfoot .legal{max-width:72ch;margin-inline:auto}}
@@ -895,6 +899,37 @@ def render_governorate(data, gov, gm, counts, has_page, gov_order):
 
 
 
+FORM_JS = """<script>
+(function(){
+ var EP='https://script.google.com/macros/s/AKfycbxGzxFFSVS6nrgLhizegIlLVhICzs6f1msZKHM5iNa3L2WkLEcsgk2A1JKOUJbcsmiQvA/exec';
+ var WA='https://wa.me/201013651365';
+ var f=document.getElementById('__FID__'),ok=document.getElementById('ok'),btn=f.querySelector('button[type=submit]');
+ var busy=false,label=btn.textContent;
+ function show(html,cls){ok.hidden=false;ok.className='okbox'+(cls?' '+cls:'');ok.innerHTML=html;ok.scrollIntoView({behavior:'smooth',block:'center'});}
+ f.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  if(busy){return;}
+  var d={form:'__KIND__'};
+  new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
+  busy=true;btn.disabled=true;btn.textContent='بيتبعت…';
+  fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+   .then(function(r){return r.json().catch(function(){return {ok:r.ok};});})
+   .then(function(j){
+     if(!j||j.ok!==true){throw new Error('bad');}
+     try{var a=JSON.parse(localStorage.getItem('dalil.requests')||'[]');a.unshift(d);localStorage.setItem('dalil.requests',JSON.stringify(a.slice(0,20)));}catch(e){}
+     f.reset();show('<b>__OKTITLE__</b><p>__OKBODY__</p>');
+   })
+   .catch(function(){show('<b>الطلب مابعتش للأسف.</b><p>اتأكد من النت وجرّب تاني، أو ابعتلنا على واتساب من <a href="'+WA+'" target="_blank" rel="noopener">الرابط ده</a>.</p>','bad');})
+   .then(function(){busy=false;btn.disabled=false;btn.textContent=label;});
+ });
+})();
+</script>"""
+
+def form_js(fid, kind, oktitle, okbody):
+    return (FORM_JS.replace("__FID__", fid).replace("__KIND__", kind)
+            .replace("__OKTITLE__", oktitle).replace("__OKBODY__", okbody))
+
+
 def request_body(kind, title, lead, fields_note, home, specs, cities):
     tpl = """<nav class="crumb"><a href="__HOME__">الدليل</a><span class="sep">›</span><span>__TITLE__</span></nav>
 <h1 class="gtitle">__TITLE__</h1>
@@ -911,19 +946,13 @@ def request_body(kind, title, lead, fields_note, home, specs, cities):
 <p class="note">__NOTE__</p>
 <div id="ok" class="okbox" hidden></div>
 </form>
-<script>
-(function(){
- var f=document.getElementById('req'),ok=document.getElementById('ok'),K='dalil.req.__KIND__';
- function render(){var a=[];try{a=JSON.parse(localStorage.getItem(K)||'[]');}catch(e){}
-  if(!a.length){ok.hidden=true;return;}
-  ok.hidden=false;ok.innerHTML='<b>وصلنا طلبك — شكرًا.</b><p>هنكلمك على الرقم اللي كتبته.</p><ul>'+a.map(function(r){return '<li>'+r.name+' — '+(r.spec||'')+(r.city?' · '+r.city:'')+' <small>('+r.at+')</small></li>';}).join('')+'</ul>';}
- f.addEventListener('submit',function(ev){ev.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim();});
-  d.at=new Date().toLocaleDateString('ar-EG');var a=[];try{a=JSON.parse(localStorage.getItem(K)||'[]');}catch(e){}
-  a.unshift(d);localStorage.setItem(K,JSON.stringify(a.slice(0,20)));f.reset();render();ok.scrollIntoView({behavior:'smooth',block:'center'});});
- render();})();
-</script>"""
+__FORMJS__"""
     out = tpl
-    for k_, v_ in (("__HOME__", home), ("__TITLE__", title), ("__LEAD__", lead), ("__NOTE__", fields_note), ("__SPECS__", specs), ("__CITIES__", cities), ("__KIND__", kind)):
+    _fid = "req"
+    _kind = {"free": "free-check", "ins": "insurance"}.get(kind, kind)
+    _ok = {"free-check": ("وصلنا طلب الكشف المجاني — شكرًا.", "هنراجع الطلب ونتواصل معاك على الرقم اللي كتبته."),
+           "insurance": ("وصلنا طلب حجز التأمين — شكرًا.", "هنراجع الطلب ونتواصل معاك على الرقم اللي كتبته.")}.get(_kind, ("وصلنا طلبك — شكرًا.", "هنكلمك على الرقم اللي كتبته."))
+    for k_, v_ in (("__HOME__", home), ("__TITLE__", title), ("__LEAD__", lead), ("__NOTE__", fields_note), ("__SPECS__", specs), ("__CITIES__", cities), ("__KIND__", kind), ("__FORMJS__", form_js(_fid, _kind, _ok[0], _ok[1]))):
         out = out.replace(k_, v_)
     return out
 
@@ -941,19 +970,10 @@ REGISTER_BODY = """<nav class="crumb"><a href="{home}">الدليل</a><span cla
 <label>التليفون <input name="phone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
 <label>ملاحظات <textarea name="notes" rows="3" placeholder="مواعيد العمل، صفحة فيسبوك، أي تفاصيل تحب تضيفها"></textarea></label>
 <button type="submit" class="btn primary">ابعت الطلب</button>
-<p class="note">نسخة تجريبية: الطلبات بتتحفظ على جهازك في الصفحة دي بس، لحد ما نحدد مكان استقبال الطلبات.</p>
+<p class="note">الطلبات بتوصلنا على طول، وبنراجعها قبل ما تظهر في الدليل.</p>
 <div id="ok" class="okbox" hidden></div>
 </form>
-<script>
-(function(){{var f=document.getElementById('reg'),ok=document.getElementById('ok');
-function render(){{var a=[];try{{a=JSON.parse(localStorage.getItem('dalil.requests')||'[]');}}catch(e){{}}
- if(!a.length){{ok.hidden=true;return;}}
- ok.hidden=false;ok.innerHTML='<b>تم استلام طلبك — شكرًا.</b><p>هيتراجع قبل ما يظهر في الدليل.</p><ul>'+a.map(function(r){{return '<li>'+r.name+' — '+r.spec+' · '+r.city+' <small>('+r.at+')</small></li>';}}).join('')+'</ul>';}}
-f.addEventListener('submit',function(ev){{ev.preventDefault();var d={{}};new FormData(f).forEach(function(v,k){{d[k]=String(v).trim();}});
- d.at=new Date().toLocaleDateString('ar-EG');var a=[];try{{a=JSON.parse(localStorage.getItem('dalil.requests')||'[]');}}catch(e){{}}
- a.unshift(d);localStorage.setItem('dalil.requests',JSON.stringify(a.slice(0,20)));f.reset();render();ok.scrollIntoView({{behavior:'smooth',block:'center'}});}});
-render();}})();
-</script>"""
+__FORMJS__"""
 
 PRIVACY_BODY = """<nav class="crumb"><a href="{home}">الدليل</a><span class="sep">›</span><span>سياسة الخصوصية</span></nav>
 <h1 class="gtitle">سياسة الخصوصية</h1>
@@ -1130,7 +1150,7 @@ def main():
     cities_opts = "".join(f"<option value=\"{esc(c)}\">" for c in sorted({e["city"] for e in data["entries"]}))
     render_static(data, "register.html", "سجل عيادتك في دليل الأطباء | موسوعة المعرفة",
                   "فورم بسيط لتسجيل عيادة أو مركز في دليل الأطباء: الاسم والتخصص والمدينة والعنوان والتليفون.",
-                  REGISTER_BODY.format(home=url(), specs=specs_opts, cities=cities_opts))
+                  REGISTER_BODY.format(home=url(), specs=specs_opts, cities=cities_opts).replace('__FORMJS__', form_js('reg', 'register', 'تم استلام طلبك — شكرًا.', 'هيتراجع قبل ما يظهر في الدليل.')))
     render_static(data, "privacy.html", "سياسة الخصوصية | دليل موسوعة المعرفة الطبي",
                   "إيه البيانات اللي بيعرضها دليل الأطباء، منين جت، وإيه حقوق الأطباء في التعديل أو الحذف.",
                   PRIVACY_BODY.format(home=url()))
