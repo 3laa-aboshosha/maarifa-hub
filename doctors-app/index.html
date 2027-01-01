@@ -135,6 +135,27 @@
   font-size:13.5px;font-weight:700;padding:11px 14px;border-radius:12px}
 #dp-sheet .note{margin-top:8px;font-size:11.5px;color:#8fa5c4;line-height:1.6}
 </style>
+  <script>
+  /* شريط الحالة/اللون العلوي بيتبع الثيم المختار بدل ما يفضل ثابت. */
+  (function () {
+    var SEED = {green:['#0E8F83','#0B3A34'], blue:['#1D4ED8','#12266B'], violet:['#7C3AED','#3B1D75'],
+                amber:['#B45309','#5A2A04'], rose:['#BE123C','#5E0920'], slate:['#334155','#1A2233']};
+    function raw(k){ try { var v = localStorage.getItem('flutter.' + k); if(!v) return null; v = v.replace(/^"|"$/g,''); return v; } catch(e){ return null; } }
+    function dark(){ var m = raw('theme.mode'); if (m === 'dark') return true; if (m === 'light') return false; return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); }
+    function apply(){
+      var id = raw('theme.id') || 'green'; var pair = SEED[id] || SEED.green;
+      var c = dark() ? pair[1] : pair[0];
+      var ms = document.querySelectorAll('meta[name="theme-color"]');
+      if (!ms.length) { var m = document.createElement('meta'); m.setAttribute('name','theme-color'); document.head.appendChild(m); ms = [m]; }
+      for (var i=0;i<ms.length;i++) ms[i].setAttribute('content', c);
+      document.documentElement.style.backgroundColor = c;
+    }
+    apply();
+    if (window.matchMedia) { try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', apply); } catch(e){} }
+    window.addEventListener('storage', apply);
+    setInterval(apply, 1500);
+  })();
+  </script>
 </head>
 <body>
   <!--
@@ -158,7 +179,7 @@
       });
     }
   </script>
-  <script src="flutter_bootstrap.js" async></script>
+  <script src="flutter_bootstrap.js?v=09756" async></script>
   <script>
     // iOS detection from the user agent, so the app does not depend on the
     // framework's platform guess inside in-app browsers.
