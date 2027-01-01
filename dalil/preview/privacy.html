@@ -68,6 +68,7 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 .lead.tight{margin:var(--s1) 0 0;font-size:var(--fs-base)}
 .hero{background:linear-gradient(180deg,var(--hero1),var(--hero2));border:1px solid var(--line2);border-radius:var(--r-lg);padding:var(--s4) var(--s3);margin:var(--s2) 0 0;box-shadow:var(--shadow)}
 .hero h1{margin:0 0 var(--s1)}
+
 .hero p{margin:0 0 var(--s2);color:var(--mut);font-size:var(--fs-lead);max-width:720px}
 .search{display:flex;gap:var(--s1);background:var(--panel2);border:1px solid var(--line2);border-radius:var(--r);padding:6px;align-items:center}
 .search input{flex:1;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:var(--fs-lead);padding:12px 14px;min-width:0}
@@ -158,7 +159,6 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 .sfoot .fwho small{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--foot)}
 .sfoot .fwho b{display:block;font-size:16px;color:var(--ink);letter-spacing:.2px;line-height:1.7}
 .sfoot .fname{display:flex;align-items:center;justify-content:center;gap:10px;margin:var(--s2) 0 2px}
-.sfoot .fapp{width:46px;height:46px;border-radius:13px;display:block;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
 .sfoot .fbname{font-family:'TitleC',serif;font-weight:400;font-size:clamp(25px,7vw,34px);line-height:1.4;letter-spacing:.5px;color:#c8932f;background:linear-gradient(180deg,#fdf1d3 0%,#f2c46b 48%,#c8932f 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 [data-theme="light"] .sfoot .fbname{background:linear-gradient(180deg,#b8871f 0%,#8d6410 55%,#6d4c09 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .sfoot .ftag{margin:0;font-size:var(--fs-sm);color:var(--foot)}
@@ -196,7 +196,6 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 @media(min-width:640px){.sfoot .legal{max-width:72ch;margin-inline:auto}}
 @media(max-width:639px){.sfoot .fcols{grid-template-columns:1fr 1fr}
 .sfoot .fcols>:last-child{grid-column:1/-1}
-.sfoot .fapp{width:40px;height:40px;border-radius:11px}
 .sfoot .fmono{width:48px;height:48px;font-size:15px}
 .sfoot .legal{padding:var(--s2)}
 .wrap{padding:0 var(--s2) var(--s4)}
@@ -234,7 +233,7 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 <div class="fbrand">
 <span class="fmono">AA</span>
 <div class="fwho"><small>Curated &amp; created by</small><b dir="ltr">Alaa Aboshosha</b></div>
-<div class="fname"><img class="fapp" src="/assets/2-appicon512.png" width="46" height="46" alt="" decoding="async"><b class="fbname">موسوعة المعرفة</b></div>
+<div class="fname"><b class="fbname">موسوعة المعرفة</b></div>
 <p class="ftag">شروحات تقنية وحماية بالعربي</p>
 </div>
 <div class="fsep" aria-hidden="true"><i class="fd"></i></div>
