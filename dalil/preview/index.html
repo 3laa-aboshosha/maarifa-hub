@@ -212,8 +212,9 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 @media(max-width:1023px){.cards,.rows,.grid,.govstrip,.specgrid,.svcgrid{grid-template-columns:repeat(2,1fr)}
 .svcgrid>:last-child:nth-child(odd),.govstrip>:last-child:nth-child(odd){grid-column:1 / -1}}
 @media(min-width:640px){.sfoot .legal{max-width:72ch;margin-inline:auto}}
-@media(max-width:639px){.sfoot .fcols{grid-template-columns:1fr 1fr}
-.sfoot .fcols>:last-child{grid-column:1/-1}
+@media(max-width:639px){.sfoot .fcols{grid-template-columns:1fr 1fr;gap:var(--s3) var(--s4)}
+.sfoot .fcols>div:last-child{grid-column:1/-1;text-align:center;margin-top:var(--s1);padding-top:var(--s3);border-top:1px solid var(--line2);display:grid;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:28px}
+.sfoot .fcols>div:last-child h5{grid-column:1/-1}
 .sfoot .fmono{width:48px;height:48px;font-size:15px}
 .sfoot .legal{padding:var(--s2)}
 .wrap{padding:0 var(--s2) var(--s4)}
@@ -242,7 +243,43 @@ background-size:240% 100%;background-position:0% 50%;-webkit-background-clip:tex
 -webkit-text-stroke:.4px rgba(109,76,9,.4);filter:drop-shadow(0 1px 4px rgba(109,76,9,.16))}
 @keyframes gshine{0%{background-position:0% 50%}100%{background-position:240% 50%}}
 @media(prefers-reduced-motion:reduce){h1.gtitle{animation:none}}
-</style>
+.search #go{background:linear-gradient(100deg,#f2c46b 0%,#f7dc9e 18%,#f2c46b 34%,#e3b95f 50%,#f2c46b 66%,#f7dc9e 82%,#f2c46b 100%);
+background-size:260% 100%;background-position:0% 50%;color:#241804;border-color:transparent;font-weight:800;
+animation:gshinebtn 9s linear infinite}
+[data-theme="light"] .search #go{background:linear-gradient(100deg,#c8952a 0%,#e2bd72 18%,#d9a83f 34%,#b8871f 50%,#d9a83f 66%,#e2bd72 82%,#c8952a 100%);
+background-size:260% 100%;background-position:0% 50%;color:#2a1c00}
+.search #go:hover{filter:brightness(1.04)}
+@keyframes gshinebtn{0%{background-position:0% 50%}100%{background-position:260% 50%}}
+@media(prefers-reduced-motion:reduce){.search #go{animation:none}}
+</style><script>(function(){
+function fit(){
+ var hs=document.querySelectorAll('h1.gtitle'),i,h,avail,base,lo,hi,mid,best,txt,ls;
+ for(i=0;i<hs.length;i++){
+  h=hs[i];
+  h.style.fontSize='';h.style.letterSpacing='';h.style.whiteSpace='';
+  avail=h.clientWidth;base=parseFloat(getComputedStyle(h).fontSize);
+  if(!avail||!base)continue;
+  h.style.whiteSpace='nowrap';
+  txt=h.scrollWidth;
+  if(txt<=avail+0.5){h.style.whiteSpace='';continue;}
+  lo=16;hi=base;best=0;
+  while(hi-lo>0.4){
+   mid=(lo+hi)/2;h.style.fontSize=mid+'px';
+   if(h.scrollWidth<=avail+0.5){best=mid;lo=mid;}else{hi=mid;}
+  }
+  if(best){h.style.fontSize=best.toFixed(1)+'px';h.style.whiteSpace='';}
+  else{
+   h.style.fontSize='16px';h.style.letterSpacing='-.3px';
+   if(h.scrollWidth<=avail+0.5){h.style.whiteSpace='';}
+   else{h.style.whiteSpace='';h.style.letterSpacing='';}
+  }
+ }
+}
+function go(){fit();}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);}
+var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(go,150);});
+})();</script>
 </head>
 <body>
 <div class="wrap">
