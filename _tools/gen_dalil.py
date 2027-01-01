@@ -257,8 +257,8 @@ CSS = """
 --gray-ink:#475467;--gray-bd:#d5dde9;--gray-bg:#f2f5f9;--kind-ink:#0a6b60;--kind-bd:#bfe0db;--kind-bg:#e9f5f3;--spec-ink:#8a5a06;--spec-bd:#e6d3a4;--spec-bg:#fbf5e6;
 --hero1:#ffffff;--hero2:#f1f6fc;--tel-ink:#0d1526;--body-ink:#26364e;--foot:#5a6a85;--foot-a:#3f5d7a;--primary-ink:#ffffff;--shadow:0 18px 40px -30px rgba(15,42,90,.35)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:var(--fs-base);line-height:1.8;
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:var(--fs-base);line-height:1.8;
 background:var(--bg);background-image:none;color-scheme:dark}
 [data-theme="light"] body{color-scheme:light}
 a{color:var(--acc2);text-decoration:none}
@@ -516,6 +516,7 @@ def page(title, desc, canonical, body, jsonld, extra_head="", variant=""):
 <meta name="robots" content="{robots}">
 <link rel="canonical" href="{canonical}">
 <link rel="icon" href="/assets/1-appicon192.png">
+<link rel="preload" href="/dalil/assets/cairoblack-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/1-site-font.css">
 <link rel="stylesheet" href="/assets/2-footer-font.css">
 <link rel="stylesheet" href="/assets/sitefooter.css">
@@ -526,14 +527,14 @@ def page(title, desc, canonical, body, jsonld, extra_head="", variant=""):
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#050a18">
 {ld}{extra_head}
-<script>(function(){{try{{var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){{t=localStorage.getItem('dalil.theme');}}if(!t){{t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{document.documentElement.setAttribute('data-theme','dark');}}}})();</script>
+<script>(function(){{try{{var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){{t=localStorage.getItem('dalil.theme');}}if(!t){{t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#ffffff':'#050a18');}}catch(e){{document.documentElement.setAttribute('data-theme','dark');}}}})();</script>
 <style>{CSS}</style><style>{TITLE_CSS}</style>{FIT_JS}
 </head>
 <body>
 <div class="wrap">
 {body}
 </div>
-<script>(function(){{var b=document.getElementById('themebtn');if(!b)return;b.addEventListener('click',function(){{var d=document.documentElement,n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);try{{localStorage.setItem('dalil.theme',n);}}catch(e){{}}}});}})();</script>
+<script>(function(){{var b=document.getElementById('themebtn');if(!b)return;b.addEventListener('click',function(){{var d=document.documentElement,n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',n==='light'?'#ffffff':'#050a18');try{{localStorage.setItem('dalil.theme',n);}}catch(e){{}}}});}})();</script>
 </body>
 </html>
 """

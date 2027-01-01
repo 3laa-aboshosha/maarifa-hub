@@ -8,6 +8,7 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://maarifa.rweb.site/dalil/d/2831/">
 <link rel="icon" href="/assets/1-appicon192.png">
+<link rel="preload" href="/dalil/assets/cairoblack-900.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/1-site-font.css">
 <link rel="stylesheet" href="/assets/2-footer-font.css">
 <link rel="stylesheet" href="/assets/sitefooter.css">
@@ -24,7 +25,7 @@
  if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.querySelector('span').textContent='اتنسخ اللينك';setTimeout(function(){b.querySelector('span').textContent='مشاركة الصفحة';},1600);});}
 });})();
 </script>
-<script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){t=localStorage.getItem('dalil.theme');}if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
+<script>(function(){try{var t=new URLSearchParams(location.search).get('theme');if(t!=='light'&&t!=='dark'){t=localStorage.getItem('dalil.theme');}if(!t){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#ffffff':'#050a18');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 :root{
 --fs-sm:13px;--fs-base:15px;--fs-lead:17px;--fs-h2:21px;--fs-h1:clamp(26px,3.4vw,34px);
@@ -40,8 +41,8 @@
 --gray-ink:#475467;--gray-bd:#d5dde9;--gray-bg:#f2f5f9;--kind-ink:#0a6b60;--kind-bd:#bfe0db;--kind-bg:#e9f5f3;--spec-ink:#8a5a06;--spec-bd:#e6d3a4;--spec-bg:#fbf5e6;
 --hero1:#ffffff;--hero2:#f1f6fc;--tel-ink:#0d1526;--body-ink:#26364e;--foot:#5a6a85;--foot-a:#3f5d7a;--primary-ink:#ffffff;--shadow:0 18px 40px -30px rgba(15,42,90,.35)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:var(--fs-base);line-height:1.8;
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:var(--fs-base);line-height:1.8;
 background:var(--bg);background-image:none;color-scheme:dark}
 [data-theme="light"] body{color-scheme:light}
 a{color:var(--acc2);text-decoration:none}
@@ -343,6 +344,6 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){go(
 <div class="copyright"><div>إعداد وتطوير: مهندس علاء أبوشوشة</div><div>© 2027 موسوعة المعرفة — دليل الأطباء</div></div>
 </footer><script>(function(){var v=document.getElementById('fvc'),n=document.getElementById('fvcn');if(!v||!n)return;fetch("https://alaa-maarif.goatcounter.com/counter/TOTAL.json").then(function(r){return r.ok?r.json():Promise.reject();}).then(function(j){var x=parseInt(String(j.count).replace(/[^0-9]/g,""),10);if(isNaN(x))return;n.textContent=x.toLocaleString("ar-EG");v.hidden=false;}).catch(function(){});})();</script>
 </div>
-<script>(function(){var b=document.getElementById('themebtn');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);try{localStorage.setItem('dalil.theme',n);}catch(e){}});})();</script>
+<script>(function(){var b=document.getElementById('themebtn');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement,n=d.getAttribute('data-theme')==='light'?'dark':'light';d.setAttribute('data-theme',n);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',n==='light'?'#ffffff':'#050a18');try{localStorage.setItem('dalil.theme',n);}catch(e){}});})();</script>
 </body>
 </html>
