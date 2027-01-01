@@ -1105,6 +1105,7 @@ def main():
         for f_ in os.listdir(a.fonts_dir):
             if f_.endswith(".woff2"):
                 shutil.copy(os.path.join(a.fonts_dir, f_), os.path.join(dst, f_))
+                shutil.copy(os.path.join(a.fonts_dir, f_), os.path.join(OUT, "assets", f_))
     if os.path.isfile(a.identity_css):
         dst = os.path.join(OUT, "assets")
         os.makedirs(dst, exist_ok=True)
