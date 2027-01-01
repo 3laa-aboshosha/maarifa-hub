@@ -8,7 +8,7 @@
 
 بيطلّع: index.html (الرئيسية) + t/<slug>/ (صفحة لكل تخصص) + d/<id>/ (صفحة لكل دكتور) + sitemap.xml + search.json
 """
-import argparse, json, os, re, html, shutil
+import argparse, json, os, re, html, shutil, urllib.parse
 
 SRC = "/downloads/directory18.json"
 OUT = "/workspace/out"
@@ -276,7 +276,10 @@ header.top{padding:var(--s2) 0 var(--s1)}
 .links a,.links button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--mut);font:inherit;font-size:var(--fs-base);padding:9px 14px;border-radius:12px;cursor:pointer}
 .links a:hover,.links button:hover{color:var(--ink);background:var(--panel2);text-decoration:none}
 .links a.on{color:var(--acc2)}
-.brand{display:flex;align-items:center;gap:var(--s1);font-family:'TajawalC',"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;font-weight:800;font-size:var(--fs-lead);color:var(--ink)}
+.brand{display:flex;align-items:center;gap:var(--s1);flex:1 1 auto;min-width:0;margin:-8px -8px -8px 0;padding:8px;border-radius:14px;cursor:pointer;text-decoration:none;transition:background .16s ease,color .16s ease;font-family:'TajawalC',"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;font-weight:800;font-size:var(--fs-lead);color:var(--ink)}
+.brand:hover,.brand:focus-visible{background:var(--panel2);text-decoration:none}
+.brand:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--line2)}
+.brand:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .brand img{width:36px;height:36px;border-radius:var(--r-sm)}
 .brand span small{display:block;font-weight:400;font-size:var(--fs-sm);color:var(--mut);line-height:1.4}
 .themebtn .sun{display:none}.themebtn .moon{display:block}
@@ -440,12 +443,24 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 """
 
 FB = "https://www.facebook.com/Alaa.AbOshOsha12"
+
+def fburl(u):
+    """ينضّف لينكات فيسبوك اللي البيانات بقت بتحط اسمها جوه اللينك، وبيرمّي أي زوائد."""
+    if not u:
+        return u
+    u = str(u).strip()
+    m = re.match(r"^(https?://(?:[a-z0-9-]+\.)?facebook\.com/(?:profile\.php\?id=\d+|[A-Za-z0-9_.\-]+/?)(?:[?&](?:mibextid|rdid|share_url)=[A-Za-z0-9_\-%]+)?)", u, re.I)
+    if m:
+        return m.group(1)
+    if u.lower().startswith("facebook.com/"):
+        u = "https://www." + u
+    return urllib.parse.quote(u, safe=":/?#[]@!$&'()*+,;=%~")
 GOV_SLUG = {"قنا": "qena", "سوهاج": "sohag", "أسيوط": "asyout"}
 
 
 def header():
     return (f'<header class="top"><div class="nav">'
-            f'<a class="brand" href="{url()}"><img src="/assets/1-appicon192.png" alt=""><span>موسوعة المعرفة<small>دليل الأطباء والمراكز الطبية</small></span></a>'
+            f'<a class="brand" href="/" title="موسوعة المعرفة — الرئيسية"><img src="/assets/1-appicon192.png" alt="موسوعة المعرفة"><span>موسوعة المعرفة<small>دليل الأطباء والمراكز الطبية</small></span></a>'
             f'<div class="links"><a href="{url()}">الدليل</a><a href="/doctors-app/">التطبيق</a>'
             f'<a href="{FB}" rel="noopener" target="_blank">فيسبوك</a>'
             f'<button type="button" class="themebtn" id="themebtn" aria-label="تبديل الوضع الليلي والنهاري">'
@@ -549,7 +564,7 @@ def doctor_card(e, has_page):
     if e.get("rating"):
         rows.append(f'<div class="row"><span class="lbl">التقييم (منقول من المصدر)</span>{esc(e["rating"])}</div>')
     if e.get("facebook"):
-        rows.append(f'<div class="row"><span class="lbl">فيسبوك</span><a href="{esc(e["facebook"])}" rel="nofollow noopener" target="_blank">صفحة فيسبوك</a></div>')
+        rows.append(f'<div class="row"><span class="lbl">فيسبوك</span><a href="{esc(fburl(e["facebook"]))}" rel="nofollow noopener" target="_blank">صفحة فيسبوك</a></div>')
     more = (f'<div class="row"><a class="cta ghost" href="{url("d/" + str(e["id"]) + "/")}">التفاصيل ←</a></div>' if has_page else "")
     return f'<article class="card" id="e{e["id"]}">{h}<div class="badges">{"".join(bs)}</div>{"".join(rows)}{more}</article>'
 
@@ -638,8 +653,8 @@ def render_doctor(data, e, gm, same):
     desc = f"بيانات {name}: تخصص {spec or ''}، {e['city']}" + (f" · {first_addr}" if first_addr else "") + " — من دليل الأطباء في موسوعة المعرفة."
     phones = [p["number"] for c in e.get("clinics") or [] for p in (c.get("phones") or []) if p.get("number") and p.get("callable")]
     tel_href = f"tel:{digits(phones[0])}" if phones else None
-    maps = "https://www.google.com/maps/search/?api=1&query=" + html.escape(
-        (name + " " + e["city"] + " " + (first_addr or "")).strip()).replace(" ", "+")
+    maps = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote_plus(
+        (name + " " + e["city"] + " " + (first_addr or "")).strip())
 
     body = [f'<a class="back" href="{url()}"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg>الرئيسية</a>',
             f'<nav class="crumb"><a href="{url()}">الدليل</a><span class="sep">›</span>'
@@ -687,7 +702,7 @@ def render_doctor(data, e, gm, same):
 
     extra = [("المدينة", esc(e["city"]) + (f" — محافظة {esc(gov)}" if gov else ""))]
     if e.get("facebook"):
-        extra.append(("فيسبوك", f'<a href="{esc(e["facebook"])}" rel="nofollow noopener" target="_blank">صفحة فيسبوك</a>'))
+        extra.append(("فيسبوك", f'<a href="{esc(fburl(e["facebook"]))}" rel="nofollow noopener" target="_blank">صفحة فيسبوك</a>'))
     if e.get("source"):
         src = esc(e["source"])
         if e.get("source_url"):
@@ -721,7 +736,7 @@ def render_doctor(data, e, gm, same):
     if phones:
         entity["telephone"] = e164(phones[0])
     if e.get("facebook"):
-        entity["sameAs"] = [e["facebook"]]
+        entity["sameAs"] = [fburl(e["facebook"])]
     if e.get("source_url"):
         entity["isBasedOn"] = e["source_url"]
     crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
