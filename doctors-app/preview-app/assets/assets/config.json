@@ -1,0 +1,4 @@
+{
+  "reportChannel": { "type": "telegram", "value": "Alaa_Aboshosha12" },
+  "_help": "type: whatsapp | telegram | email | url. value: phone with country code (whatsapp), username (telegram), address (email) or full https link (url). Empty = button shows 'coming soon'."
+}
