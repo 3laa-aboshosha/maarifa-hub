@@ -180,10 +180,10 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 .acts{display:flex;flex-wrap:wrap;gap:var(--s1);margin:var(--s2) 0 0}
 .dlcard{display:flex;gap:var(--s2);align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line2);border-radius:var(--r-lg);padding:var(--s3);margin:var(--s3) 0 0}
 .svcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2)}
-.svccard{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);height:100%}
+.svccard{display:flex;flex-direction:column;align-items:flex-start;text-align:right;gap:var(--s1);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:var(--s3);height:100%}
 .svccard b{font-size:var(--fs-lead);line-height:1.5}
-.svccard p{margin:0;color:var(--mut);font-size:var(--fs-sm);line-height:1.8;flex:1}
-.svccard .btn{margin-top:var(--s1)}
+.svccard p{margin:0 0 var(--s2);color:var(--mut);font-size:var(--fs-sm);line-height:1.8;flex:1}
+.svccard .btn{align-self:flex-start;margin:auto 0 0}
 .dlacts{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
 .tlink{font-size:var(--fs-sm);color:var(--acc2)}
 .dlcard b{display:block;font-size:var(--fs-lead)}
@@ -206,7 +206,8 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 .okbox{margin:var(--s2) 0 0;background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:var(--r);padding:var(--s2);font-size:var(--fs-base);color:var(--ok-ink)}
 .okbox p{margin:4px 0;color:var(--body-ink);font-size:var(--fs-sm)}
 .okbox ul{margin:var(--s1) 0 0;padding:0 18px 0 0;color:var(--body-ink);font-size:var(--fs-sm)}
-@media(max-width:1023px){.cards,.rows,.grid,.govstrip,.specgrid,.svcgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1023px){.cards,.rows,.grid,.govstrip,.specgrid,.svcgrid{grid-template-columns:repeat(2,1fr)}
+.svcgrid>:last-child:nth-child(odd),.govstrip>:last-child:nth-child(odd){grid-column:1 / -1}}
 @media(max-width:639px){.sfoot .fcols{grid-template-columns:1fr 1fr}
 .wrap{padding:0 var(--s2) var(--s4)}
 .cards,.rows,.grid,.govstrip,.specgrid,.svcgrid{grid-template-columns:1fr}
@@ -275,7 +276,7 @@ nav.crumb .sep{margin:0 6px;opacity:.6}
 <a class="cat" href="https://maarifa.rweb.site/dalil/preview/t/hadanat/"><span class="ci" style="--g:linear-gradient(135deg,#0891b2,#2563eb)"><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/><path d="M10 8h.01M14 8h.01"/></svg></span><span class="cn">حضانات</span><span class="cc">10</span></a>
 <a class="cat" href="https://maarifa.rweb.site/dalil/preview/t/tamrid/"><span class="ci" style="--g:linear-gradient(135deg,#0ea5e9,#22c55e)"><svg class="ico2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-3.5-6-8a3.5 3.5 0 0 1 6-2.3A3.5 3.5 0 0 1 18 13c0 4.5-6 8-6 8Z"/><path d="M12 9v4M10 11h4"/></svg></span><span class="cn">خدمات تمريض</span><span class="cc">2</span></a>
 </div></div>
-<h2>خدمات</h2><div class="svcgrid"><div class="svccard"><span class="sico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span><b>طلب كشف مجاني</b><p>اكتب اسمك ورقمك والتخصص، وهنراجع الطلب ونتواصل معاك.</p><a class="btn" href="https://maarifa.rweb.site/dalil/preview/free-check.html">اطلب</a></div><div class="svccard"><span class="sico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span><b>حجز التأمين الصحي الشامل</b><p>سيب بياناتك والتخصص، وهنراجع طلب الحجز ونتواصل معاك.</p><a class="btn" href="https://maarifa.rweb.site/dalil/preview/insurance.html">اطلب</a></div><div class="svccard"><span class="sico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v15"/><path d="M9 21v-5h6v5"/><path d="M12 7v4M10 9h4"/></svg></span><b>سجل عيادتك في الدليل</b><p>لو عندك عيادة أو مركز، ضيف بياناتك وهنراجعها قبل النشر.</p><a class="btn ghost" href="https://maarifa.rweb.site/dalil/preview/register.html">سجّل</a></div></div>
+<h2>خدمات</h2><div class="svcgrid"><div class="svccard"><span class="sico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span><b>طلب كشف مجاني</b><p>اكتب اسمك ورقمك والتخصص، وهنراجع الطلب ونتواصل معاك.</p><a class="btn" href="https://maarifa.rweb.site/dalil/preview/free-check.html">اطلب</a></div><div class="svccard"><span class="sico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg></span><b>حجز التأمين الصحي الشامل</b><p>سيب بياناتك والتخصص، وهنراجع طلب الحجز ونتواصل معاك.</p><a class="btn" href="https://maarifa.rweb.site/dalil/preview/insurance.html">اطلب</a></div><div class="svccard"><span class="sico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v15"/><path d="M9 21v-5h6v5"/><path d="M12 7v4M10 9h4"/></svg></span><b>سجل عيادتك في الدليل</b><p>لو عندك عيادة أو مركز، ضيف بياناتك وهنراجعها قبل النشر.</p><a class="btn" href="https://maarifa.rweb.site/dalil/preview/register.html">سجّل</a></div></div>
 <div class="dlcard"><div><b>تطبيق دليل الأطباء</b><small>نفس البيانات على الموبايل، وشغال من غير نت بعد أول فتح.</small></div><div class="dlacts"><a class="btn" href="/get/doctors/">حمّل التطبيق</a><a class="tlink" href="/doctors-app/">أو افتح نسخة المتصفح</a></div></div><footer class="sfoot">
 <div class="fcols">
 <div><h5>الدليل</h5><a href="https://maarifa.rweb.site/dalil/preview/">الرئيسية</a><a href="https://maarifa.rweb.site/dalil/preview/g/qena/">قنا</a><a href="https://maarifa.rweb.site/dalil/preview/g/sohag/">سوهاج</a><a href="https://maarifa.rweb.site/dalil/preview/g/asyout/">أسيوط</a></div>
